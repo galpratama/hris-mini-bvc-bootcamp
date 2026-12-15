@@ -1,0 +1,49 @@
+import { createHash, randomBytes } from "node:crypto";
+import { cache } from "react";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { and, eq, gt } from "drizzle-orm";
+import { db } from "@/db";
+import { sessions, users, type User } from "@/db/schema";
+
+const COOKIE = "session";
+const SESSION_MS = 7 * 24 * 60 * 60 * 1000;
+
+const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
+
+export async function createSession(userId: number) {
+  const token = randomBytes(32).toString("base64url");
+  const expiresAt = Date.now() + SESSION_MS;
+  await db.insert(sessions).values({ id: hashToken(token), userId, expiresAt });
+  (await cookies()).set(COOKIE, token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    expires: new Date(expiresAt),
+  });
+}
+
+export async function deleteSession() {
+  const store = await cookies();
+  const token = store.get(COOKIE)?.value;
+  if (token) await db.delete(sessions).where(eq(sessions.id, hashToken(token)));
+  store.delete(COOKIE);
+}
+
+export const getCurrentUser = cache(async (): Promise<User | null> => {
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token) return null;
+  const [row] = await db
+    .select({ user: users })
+    .from(sessions)
+    .innerJoin(users, eq(sessions.userId, users.id))
+    .where(and(eq(sessions.id, hashToken(token)), gt(sessions.expiresAt, Date.now())));
+  return row?.user ?? null;
+});
+
+export async function requireUser(): Promise<User> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  return user;
+}
