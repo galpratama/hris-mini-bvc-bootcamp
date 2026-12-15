@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alur pengajuan cuti</title>
+<meta name="claude:search" content="Visual PRD untuk modul pengajuan cuti di aplikasi HRIS mini: diagram alur status, langkah per role, mockup layar, kalkulator hari cuti interaktif, jenis cuti, aturan bisnis, model data dan stack. Halaman putih kontras tinggi dengan diagram node dan satu aksen hijau. Mirip dokumen spesifikasi produk atau flowchart aplikasi cuti karyawan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#0a0a0a,#f4f4f5);--mute:light-dark(#525252,#a1a1aa);--line:light-dark(#e5e5e5,#2a2a2e);--soft:light-dark(#f7f7f7,#141416);--acc:light-dark(#15803d,#22c55e);--on:light-dark(#fff,#04210f);--tint:light-dark(#f0fdf4,#0c2416);--bad:light-dark(#b91c1c,#f87171)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:.9em}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-top:1px solid var(--line);background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0}
+.facts b{font-size:28px;display:block;line-height:1.1}
+.facts span{font-size:14px;color:var(--mute)}
+figure{margin:24px 0 0}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:80ch}
+.fig{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+svg{display:block;width:100%;height:auto;color:var(--ink)}
+svg text{font-family:Geist,system-ui,sans-serif;fill:currentColor}
+.n rect{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.st rect{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.ok rect{fill:var(--acc);stroke:var(--acc)}.ok text{fill:var(--on)}
+.cx rect{stroke-dasharray:5 4;stroke:var(--mute)}
+.t{font-size:14px;font-weight:600}.s{font-size:11.5px}.lab{font-size:12px;font-weight:500}
+.e{fill:none;stroke:currentColor;stroke-width:1.5}
+.ea{fill:none;stroke:var(--acc);stroke-width:2}
+.ed{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4}
+.acct{fill:var(--acc)!important}.mt{fill:var(--mute)!important}
+.steps{display:grid;gap:0;margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 16px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.step.sys{background:var(--soft)}
+.step.atasan{background:var(--tint)}
+.who{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);align-self:start;justify-self:start;background:var(--bg)}
+.atasan .who{border-color:var(--acc);color:var(--acc)}
+.step h3{margin:0 0 2px}.step p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:560px){.step{grid-template-columns:1fr;gap:6px}}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;margin-top:20px}
+.win{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line),0 12px 32px -18px rgb(0 0 0/.25)}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--soft);border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.bar .url{margin-left:8px;padding:2px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-family:"Geist Mono",monospace;font-size:12px}
+.app{padding:16px}
+.apphead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.apphead b{font-size:15px}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.pill.g{border-color:var(--acc);color:var(--acc)}
+.pill.r{border-color:var(--bad);color:var(--bad)}
+.pill.p{border-color:var(--ink)}
+.pill.c{border-style:dashed;color:var(--mute)}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px}
+.big{font-size:40px;font-weight:700;line-height:1}
+.meter{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--soft);border:1px solid var(--line);margin:10px 0 6px}
+.meter .u{background:var(--ink)}.meter .pd{background:repeating-linear-gradient(45deg,var(--mute) 0 3px,transparent 3px 6px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:8px;font:600 14px Geist,sans-serif;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.row:first-child{border-top:0}
+.fld{margin-bottom:10px}.fld label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.fake{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.note{border:1px dashed var(--acc);background:var(--tint);border-radius:8px;padding:8px 10px;font-size:14px}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+@media(max-width:800px){.calc{grid-template-columns:1fr}}
+.calc label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+.calc select,.calc input[type=date]{width:100%;min-height:44px;font:16px Geist,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:14px}
+.calc input:disabled{opacity:.6}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.days{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.d{width:30px;height:34px;border-radius:6px;display:grid;place-items:center;font-size:12px;background:var(--acc);color:var(--on);font-weight:600}
+.d.we{background:var(--soft);color:var(--mute);border:1px solid var(--line);font-weight:400;text-decoration:line-through}
+.res{font-size:44px;font-weight:700;line-height:1}
+.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;font-size:15px}
+.checks .y{color:var(--acc);font-weight:700}.checks .x{color:var(--bad);font-weight:700}
+.verdict{margin-top:14px;padding:10px 12px;border-radius:8px;font-weight:600}
+.verdict.ok{background:var(--tint);color:var(--acc);border:1px solid var(--acc)}
+.verdict.no{color:var(--bad);border:1px solid var(--bad)}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.y{color:var(--acc);font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:20px}
+.rules ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.rules li{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.rules li b{font-family:"Geist Mono",monospace;font-size:12px;color:var(--acc);margin-right:6px}
+.cmp{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp .r{display:grid;grid-template-columns:120px minmax(0,1fr) 28px minmax(0,1fr);gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:center;font-size:15px}
+.cmp .r:first-child{border-top:0;font-size:13px;color:var(--mute);background:var(--soft)}
+.cmp .r.same{color:var(--mute)}
+.cmp .r .to{color:var(--acc);font-weight:600}
+.cmp .ar{color:var(--acc);text-align:center}
+@media(max-width:560px){.cmp .r{grid-template-columns:1fr;gap:2px}.cmp .ar{display:none}.cmp .r .to::before{content:"→ "}.cmp .r:first-child{display:none}.cmp .r b{font-size:13px;color:var(--mute)}}
+.out{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.out span{border:1px dashed var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mute)}
+.uat{columns:2 360px;column-gap:32px;margin-top:16px;padding:0;list-style:none}
+.uat li{break-inside:avoid;display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.uat li::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:4px;margin-top:3px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="border-top:0">
+<div class="wrap">
+<p class="small">HRIS Mini · PRD modul cuti · Draft v2 · 15 Des 2026 · demo bootcamp Belajar Vibe Coding</p>
+<h1>Alur pengajuan cuti</h1>
+<p class="lead">Karyawan mengajukan, sistem memvalidasi, atasan langsung memutuskan. Saldo cuti tahunan terpotong otomatis saat disetujui.</p>
+<div class="facts">
+<div><b>2 role</b><span>karyawan dan atasan</span></div>
+<div><b>4 jenis cuti</b><span>tahunan, sakit, izin, melahirkan</span></div>
+<div><b>1 level</b><span>approval oleh atasan langsung</span></div>
+<div><b>12 hari</b><span>saldo tahunan, reset 1 Januari</span></div>
+</div>
+
+<figure>
+<div class="fig scroll">
+<svg viewBox="0 0 960 370" role="img" aria-label="Diagram status: karyawan isi form, sistem validasi, lalu status pending yang bisa menjadi approved, rejected atau cancelled. Karyawan tanpa atasan langsung approved. Validasi gagal kembali ke form." style="min-width:720px">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker>
+<marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker>
+</defs>
+
+<path class="ea" d="M325 164V22H850V44" marker-end="url(#ahg)"/>
+<text class="lab acct" x="588" y="15" text-anchor="middle">tanpa atasan (Direktur): langsung approved</text>
+
+<path class="e" d="M180 192H236" marker-end="url(#ah)"/>
+<text class="lab" x="208" y="183" text-anchor="middle">submit</text>
+<path class="e" d="M410 192H476" marker-end="url(#ah)"/>
+<text class="lab" x="443" y="183" text-anchor="middle">lolos</text>
+
+<path class="ea" d="M610 184H665V76H756" marker-end="url(#ahg)"/>
+<text class="lab acct" x="710" y="68" text-anchor="middle">approve</text>
+<path class="e" d="M610 192H756" marker-end="url(#ah)"/>
+<text class="lab" x="710" y="184" text-anchor="middle">tolak</text>
+<path class="ed" d="M610 200H665V308H756" marker-end="url(#ahm)"/>
+<text class="lab mt" x="710" y="300" text-anchor="middle">batal</text>
+
+<path class="ed" d="M325 220V352H100V224" marker-end="url(#ahm)"/>
+<text class="lab mt" x="212" y="344" text-anchor="middle">gagal validasi: error tampil di form</text>
+
+<text class="s mt" x="20" y="156">Karyawan</text>
+<g class="n"><rect x="20" y="164" width="160" height="56" rx="6"/><text class="t" x="100" y="188" text-anchor="middle">Isi form cuti</text><text class="s" x="100" y="207" text-anchor="middle">jenis, tanggal, alasan</text></g>
+<text class="s mt" x="240" y="156">Sistem</text>
+<g class="n"><rect x="240" y="164" width="170" height="56" rx="6"/><text class="t" x="325" y="188" text-anchor="middle">Validasi</text><text class="s" x="325" y="207" text-anchor="middle">tanggal · saldo · bentrok</text></g>
+<text class="s mt" x="480" y="156">Status</text>
+<g class="st"><rect x="480" y="164" width="130" height="56" rx="28"/><text class="t" x="545" y="188" text-anchor="middle">pending</text><text class="s" x="545" y="207" text-anchor="middle">menunggu atasan</text></g>
+<g class="st ok"><rect x="760" y="48" width="180" height="56" rx="28"/><text class="t" x="850" y="72" text-anchor="middle">approved</text><text class="s" x="850" y="91" text-anchor="middle">saldo tahunan terpotong</text></g>
+<g class="st"><rect x="760" y="164" width="180" height="56" rx="28"/><text class="t" x="850" y="188" text-anchor="middle">rejected</text><text class="s" x="850" y="207" text-anchor="middle">alasan wajib diisi</text></g>
+<g class="st cx"><rect x="760" y="280" width="180" height="56" rx="28"/><text class="t" x="850" y="304" text-anchor="middle">cancelled</text><text class="s" x="850" y="323" text-anchor="middle">dibatalkan karyawan</text></g>
+</svg>
+</div>
+<figcaption>Kotak siku adalah aksi, kotak bulat adalah status. Hanya <code>pending</code> yang bisa berubah; <code>approved</code>, <code>rejected</code> dan <code>cancelled</code> final di v1.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Bagian">
+<a href="#langkah">Langkah</a><a href="#layar">Layar</a><a href="#hitung">Hitung hari</a><a href="#jenis">Jenis cuti</a><a href="#aturan">Aturan</a><a href="#data">Data</a><a href="#stack">Stack</a><a href="#uji">Skenario uji</a>
+</nav>
+
+<section class="band" id="langkah">
+<div class="wrap">
+<h2>Satu pengajuan, dari form sampai saldo terpotong</h2>
+<p class="mute">Siapa melakukan apa, berurutan. Baris abu-abu dikerjakan sistem, baris hijau oleh atasan.</p>
+<div class="steps" id="steps"></div>
+<p class="small" style="margin-top:12px">Atasan juga karyawan: cutinya diputuskan atasannya sendiri. Nggak ada yang bisa approve pengajuannya sendiri.</p>
+</div>
+</section>
+
+<section class="band" id="layar">
+<div class="wrap">
+<h2>Lima layar, empat yang dipakai tiap hari</h2>
+<p class="mute">Gambaran tampilan aplikasinya. Login pakai username + password; akun awal disiapkan lewat seed.</p>
+<div class="screens">
+
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><span class="url">/</span> Dashboard</div>
+<div class="app">
+<div class="apphead"><b>HRIS Mini</b><span class="pill">Andi Pratama · Staf</span></div>
+<div class="card">
+<div class="small">Sisa cuti tahunan 2026</div>
+<div class="big">8 <span style="font-size:18px;font-weight:500">hari</span></div>
+<div class="meter" aria-hidden="true"><div class="u" style="width:33.3%"></div><div class="pd" style="width:25%"></div></div>
+<div class="small">4 terpakai · 3 menunggu approval · 12 per tahun</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px"><b style="font-size:14px">Pengajuan terakhir</b><span class="btn pri">Ajukan cuti</span></div>
+<div class="row"><span>Tahunan · 24–28 Des · 3 hari</span><span class="pill p">pending</span></div>
+<div class="row"><span>Sakit · 3–4 Nov · 2 hari</span><span class="pill g">approved</span></div>
+<div class="row"><span>Tahunan · 13–16 Okt · 4 hari</span><span class="pill g">approved</span></div>
+</div>
+</div>
+
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><span class="url">/cuti/baru</span> Form pengajuan</div>
+<div class="app">
+<div class="apphead"><b>Ajukan cuti</b><span class="pill">Andi Pratama</span></div>
+<div class="fld"><label>Jenis cuti</label><div class="fake">Cuti tahunan</div></div>
+<div class="two">
+<div class="fld"><label>Mulai</label><div class="fake">Kam, 24 Des 2026</div></div>
+<div class="fld"><label>Selesai</label><div class="fake">Sen, 28 Des 2026</div></div>
+</div>
+<div class="fld"><label>Alasan</label><div class="fake">Libur akhir tahun bareng keluarga</div></div>
+<div class="note">Terhitung <b>3 hari kerja</b> (Sabtu–Minggu nggak dihitung). Sisa saldo setelah approve: 5 hari.</div>
+<div style="margin-top:12px;display:flex;gap:8px"><span class="btn pri">Kirim pengajuan</span><span class="btn">Batal</span></div>
+</div>
+</div>
+
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><span class="url">/approval</span> Khusus atasan</div>
+<div class="app">
+<div class="apphead"><b>Menunggu keputusanmu</b><span class="pill">Budi Santoso · Manager</span></div>
+<div class="row"><div><b>Andi Pratama</b><div class="small">Tahunan · 24–28 Des · 3 hari · sisa 8</div></div><div style="display:flex;gap:6px"><span class="btn pri">Approve</span><span class="btn">Tolak</span></div></div>
+<div class="row"><div><b>Dewi Anggraini</b><div class="small">Izin · 18 Des · 1 hari</div></div><div style="display:flex;gap:6px"><span class="btn pri">Approve</span><span class="btn">Tolak</span></div></div>
+<div class="row" style="display:block"><div><b>Fajar Nugroho</b><div class="small">Tahunan · 21–23 Des · 3 hari · sisa 2</div></div>
+<div class="fld" style="margin-top:8px"><label>Alasan penolakan (wajib)</label><div class="fake">Saldo nggak cukup, ajukan ulang 2 hari</div></div>
+<span class="btn" style="border-color:var(--bad);color:var(--bad)">Konfirmasi tolak</span></div>
+</div>
+</div>
+
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><span class="url">/cuti</span> Riwayat</div>
+<div class="app">
+<div class="apphead"><b>Riwayat pengajuan</b><span class="pill">Andi Pratama</span></div>
+<div class="row"><span>Tahunan · 24–28 Des · 3 hari</span><span style="display:flex;gap:6px;align-items:center"><span class="pill p">pending</span><span class="btn" style="min-height:30px">Batalkan</span></span></div>
+<div class="row"><span>Izin · 1 Des · 1 hari</span><span class="pill c">cancelled</span></div>
+<div class="row"><span>Sakit · 3–4 Nov · 2 hari · surat dokter</span><span class="pill g">approved</span></div>
+<div class="row"><div>Tahunan · 22–24 Okt · 3 hari<div class="small" style="color:var(--bad)">Ditolak: bentrok jadwal rilis</div></div><span class="pill r">rejected</span></div>
+<div class="row"><span>Tahunan · 13–16 Okt · 4 hari</span><span class="pill g">approved</span></div>
+</div>
+</div>
+
+</div>
+<p class="small" style="margin-top:12px">Nama dan tanggal di atas contoh data seed. Halaman login (<code>/login</code>) berisi form username dan password.</p>
+</div>
+</section>
+
+<section class="band" id="hitung">
+<div class="wrap">
+<h2>Coba hitung: berapa hari yang terpotong?</h2>
+<p class="mute">Simulasi aturan hitung hari dan validasi form untuk karyawan dengan sisa saldo 8 hari. Ganti jenis dan tanggal untuk melihat hasilnya.</p>
+<div class="calc">
+<form id="f">
+<label for="jenis">Jenis cuti</label>
+<select id="jenis">
+<option value="annual">Cuti tahunan</option>
+<option value="sick">Cuti sakit</option>
+<option value="unpaid">Izin (tidak dibayar)</option>
+<option value="maternity">Cuti melahirkan</option>
+</select>
+<label for="mulai">Tanggal mulai</label>
+<input type="date" id="mulai" value="2026-12-24">
+<label for="selesai">Tanggal selesai</label>
+<input type="date" id="selesai" value="2026-12-28">
+<div id="lampWrap" hidden><label class="chk"><input type="checkbox" id="lamp"> Surat dokter sudah diunggah</label></div>
+</form>
+<div class="card" aria-live="polite">
+<div class="res" id="res">0</div>
+<div class="mute" id="unit">hari kerja</div>
+<div class="days" id="days"></div>
+<div id="saldo" class="small"></div>
+<ul class="checks" id="checks"></ul>
+<div class="verdict" id="verdict"></div>
+</div>
+</div>
+<p class="small" style="margin-top:12px">Cek tanggal bentrok (R7) butuh data pengajuan lain, jadi nggak disimulasikan di sini.</p>
+</div>
+</section>
+
+<section class="band" id="jenis">
+<div class="wrap">
+<h2>Hanya cuti tahunan yang memotong saldo</h2>
+<table class="stack">
+<thead><tr><th>Jenis</th><th>Potong saldo</th><th>Lampiran</th><th>Durasi</th></tr></thead>
+<tbody>
+<tr><td><b>Cuti tahunan</b></td><td class="y">Ya</td><td>Tidak</td><td>Bebas, maksimal sisa saldo</td></tr>
+<tr><td><b>Cuti sakit</b></td><td>Tidak</td><td><b>Wajib</b>: surat dokter JPG/PNG/PDF, maks 2 MB</td><td>Bebas</td></tr>
+<tr><td><b>Izin (tidak dibayar)</b></td><td>Tidak</td><td>Tidak</td><td>Bebas</td></tr>
+<tr><td><b>Cuti melahirkan</b></td><td>Tidak</td><td>Tidak</td><td>Tetap 3 bulan, tanggal selesai otomatis, dihitung hari kalender</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="aturan">
+<div class="wrap">
+<h2>Sembilan aturan, dicek di tiga momen</h2>
+<div class="rules">
+<div><h3>Saat menghitung</h3><ol>
+<li><b>R1</b>Hari kerja Senin–Jumat, inklusif. Cuti melahirkan pakai hari kalender.</li>
+<li><b>R2</b>Saldo 12 hari per tahun, reset 1 Januari, sisa hangus.</li>
+<li><b>R3</b>Sisa = 12 − hari cuti tahunan <code>approved</code> tahun ini.</li>
+</ol></div>
+<div><h3>Saat submit</h3><ol>
+<li><b>R4</b>Hari diminta ≤ sisa − hari tahunan yang masih <code>pending</code>.</li>
+<li><b>R6</b>Selesai ≥ mulai, tahun sama (kecuali cuti melahirkan), minimal 1 hari terhitung.</li>
+<li><b>R7</b>Nggak boleh bentrok dengan pengajuan <code>pending</code>/<code>approved</code> sendiri.</li>
+</ol></div>
+<div><h3>Saat diputuskan</h3><ol>
+<li><b>R5</b>Saldo dicek ulang; kalau sudah nggak cukup, approve gagal.</li>
+<li><b>R8</b>Menolak wajib menulis alasan.</li>
+<li><b>R9</b>Hanya atasan langsung, dan bukan pengajuannya sendiri.</li>
+</ol></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="data">
+<div class="wrap">
+<div class="cols">
+<div>
+<h2>Dua tabel utama, satu tabel sesi</h2>
+<p>Semua pengajuan masuk ke <code>leave_requests</code>. Siapa atasan siapa tersimpan di <code>users.manager_id</code>, jadi halaman approval cukup mencari pengajuan yang <code>user_id</code>-nya punya <code>manager_id</code> = user yang login.</p>
+<p>Tabel <code>sessions</code> menyimpan token login (berlaku 7 hari) yang dicocokkan dengan cookie. Nggak butuh layanan auth luar.</p>
+<p>Saldo sengaja nggak punya kolom. Dihitung ulang dari riwayat setiap kali dibuka, jadi nggak mungkin selisih dengan data pengajuan.</p>
+<h3 style="margin-top:20px">Seed data</h3>
+<p class="mute">1 Direktur tanpa atasan, 2 Manager di bawah Direktur, 5 Staf dibagi ke dua Manager, plus beberapa pengajuan contoh dengan status campuran.</p>
+</div>
+<figure style="margin:0">
+<div class="fig scroll">
+<svg viewBox="0 0 760 400" role="img" aria-label="Relasi tabel: leave_requests.user_id dan reviewer_id merujuk ke users.id, users.manager_id merujuk ke users.id sendiri." style="min-width:560px">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ahg2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>
+<g id="erd"></g>
+<path class="e" d="M460 112H380V88H304" marker-end="url(#ah2)"/>
+<text class="lab" x="420" y="104" text-anchor="middle">diajukan oleh</text>
+<path class="e" d="M460 304H350V96H304" marker-end="url(#ah2)"/>
+<text class="lab" x="405" y="296" text-anchor="middle">diputuskan oleh</text>
+<path class="ea" d="M70 232H44V88H66" marker-end="url(#ahg2)"/>
+<text class="lab acct" x="32" y="160" text-anchor="middle" transform="rotate(-90 32 160)">atasan</text>
+<rect x="70" y="262" width="230" height="96" rx="8" fill="var(--tint)" stroke="var(--acc)" stroke-dasharray="5 4"/>
+<text class="t" x="86" y="288">Saldo tidak disimpan</text>
+<text class="s" x="86" y="312">sisa = 12 − jumlah days</text>
+<text class="s" x="86" y="330">type annual, status approved,</text>
+<text class="s" x="86" y="348">start_date di tahun ini</text>
+</svg>
+</div>
+<figcaption>Panah menunjuk ke kolom yang dirujuk. <code>manager_id</code> merujuk ke tabelnya sendiri.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="stack">
+<div class="wrap">
+<h2>Pindah ke Turso cukup ganti alamat database</h2>
+<p class="mute">Driver libSQL yang sama jalan untuk file lokal dan Turso. Skema, halaman, login dan aturan tetap.</p>
+<div class="cmp" id="cmp"></div>
+</div>
+</section>
+
+<section class="band" id="uji">
+<div class="wrap">
+<div class="cols">
+<div>
+<h2>Selesai kalau 16 skenario ini lolos</h2>
+<p class="mute">Bisa dipakai sebagai urutan demo di kelas.</p>
+<ul class="uat" id="uat" style="columns:1"></ul>
+</div>
+<div>
+<h2>Sengaja belum dikerjakan</h2>
+<p class="mute">Bahan untuk pertemuan berikutnya.</p>
+<div class="out" id="out"></div>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const steps=[
+['','Karyawan','Login','Masuk dengan username dan password. Password disimpan sebagai hash, sesi di cookie httpOnly.'],
+['','Karyawan','Lihat dashboard','Sisa saldo tahunan dan 5 pengajuan terakhir, lalu klik Ajukan cuti.'],
+['','Karyawan','Isi form','Pilih jenis, tanggal mulai dan selesai, tulis alasan. Cuti sakit wajib unggah surat dokter. Jumlah hari langsung terlihat sebelum kirim.'],
+['sys','Sistem','Validasi','Tanggal masuk akal dan di tahun yang sama, minimal 1 hari kerja, saldo cukup untuk cuti tahunan, nggak bentrok, lampiran ada untuk cuti sakit. Kalau gagal, error tampil di form.'],
+['sys','Sistem','Simpan sebagai pending','Kalau karyawan nggak punya atasan, status langsung approved.'],
+['atasan','Atasan','Buka halaman approval','Hanya pengajuan pending dari bawahan langsung yang muncul.'],
+['atasan','Atasan','Approve atau tolak','Approve mengecek saldo sekali lagi. Tolak wajib disertai alasan.'],
+['','Karyawan','Lihat hasil','Status di riwayat berubah, sisa saldo di dashboard ikut turun. Selama masih pending, pengajuan bisa dibatalkan.']
+];
+document.getElementById('steps').innerHTML=steps.map(([c,w,t,d])=>`<div class="step ${c}"><span class="who">${w}</span><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+const cmp=[
+['Bagian','Pertemuan 1 (hari ini)','Pertemuan berikutnya',0],
+['Framework','Next.js App Router + TypeScript','Tetap',0],
+['UI','Tailwind, komponen sendiri','Tetap',0],
+['Login','Username + password, tabel sessions','Tetap',0],
+['Hak akses','Dicek di server','Tetap',0],
+['Database','SQLite file lokal (libSQL + Drizzle)','Turso: ganti DATABASE_URL + token',1],
+['Lampiran','Folder lokal uploads/','Penyimpanan file (R2/S3), menyusul',1],
+['Deploy','Jalan di laptop saja','Hosting Node.js apa saja',1]
+];
+document.getElementById('cmp').innerHTML=cmp.map(([a,b,c,x],i)=>i===0?`<div class="r"><span>${a}</span><span>${b}</span><span></span><span>${c}</span></div>`:`<div class="r ${x?'':'same'}"><b>${a}</b><span>${b}</span><span class="ar">${x?'→':''}</span><span class="${x?'to':''}">${c}</span></div>`).join('');
+
+const uat=['Password salah ditolak dengan pesan umum.','Tanpa login, semua halaman dialihkan ke /login.','Logout menghapus sesi.','Login sebagai Staf baru: dashboard menampilkan sisa saldo 12.','Cuti tahunan Jumat–Senin terhitung 2 hari.','Cuti tahunan melebihi sisa saldo ditolak dengan pesan jelas.','Cuti sakit tanpa lampiran ditolak.','Tanggal bentrok dengan pengajuan pending ditolak.','Cuti melahirkan mulai 1 Maret selesai otomatis 31 Mei.','Cuti melahirkan mulai 1 November (lewat tahun) tetap diterima.','Manager di /approval hanya melihat bawahan langsung.','Approve cuti tahunan 2 hari: saldo turun jadi 10.','Tolak tanpa alasan nggak bisa.','Staf membuka /approval ditolak atau dialihkan.','Direktur mengajukan cuti: langsung approved.','Batalkan pengajuan pending: status cancelled, saldo tetap.'];
+document.getElementById('uat').innerHTML=uat.map(t=>`<li>${t}</li>`).join('');
+
+const out=['Libur nasional & cuti bersama','Approval 2 level (atasan → HR)','Role HR/Admin, kelola karyawan','Notifikasi email/WA','Carry-over saldo','Syarat masa kerja 12 bulan','Cuti setengah hari','Cuti lintas tahun (kecuali melahirkan)','Edit pengajuan','Deploy online'];
+document.getElementById('out').innerHTML=out.map(t=>`<span>${t}</span>`).join('');
+
+const tbl=(x,y,w,name,cols,hl)=>{const h=36+cols.length*24;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M${x} ${y+36}H${x+w}" stroke="currentColor"/><text class="t" x="${x+14}" y="${y+23}">${name}</text>`+cols.map(([c,t],i)=>`<text x="${x+14}" y="${y+36+i*24+16}" style="font:12px 'Geist Mono',monospace" class="${hl.includes(c)?'acct':''}">${c}</text><text class="s mt" x="${x+w-12}" y="${y+36+i*24+16}" text-anchor="end">${t}</text>`).join('')};
+document.getElementById('erd').innerHTML=
+tbl(70,40,230,'users',[['id','PK'],['name','text'],['username','unique'],['password_hash','scrypt'],['job_title','text'],['department','text'],['manager_id','FK, boleh kosong']],['id','manager_id'])+
+tbl(460,40,280,'leave_requests',[['id','PK'],['user_id','FK users'],['type','annual|sick|unpaid|maternity'],['start_date','YYYY-MM-DD'],['end_date','YYYY-MM-DD'],['days','hasil R1'],['reason','text'],['attachment_path','wajib jika sick'],['status','pending|approved|…'],['reviewer_id','FK users'],['review_note','alasan tolak'],['created_at','text'],['reviewed_at','text']],['user_id','reviewer_id']);
+
+const $=id=>document.getElementById(id);
+const SISA=8;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const DN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+function calc(){
+const t=$('jenis').value,mat=t==='maternity';
+if(mat&&$('mulai').value){const a=parse($('mulai').value);$('selesai').value=fmt(new Date(a.getFullYear(),a.getMonth()+3,a.getDate()-1))}
+$('selesai').disabled=mat;
+$('lampWrap').hidden=t!=='sick';
+const s=$('mulai').value,e=$('selesai').value;
+if(!s||!e){$('res').textContent='–';$('days').innerHTML='';$('checks').innerHTML='';$('saldo').textContent='';$('verdict').textContent='Isi kedua tanggal.';$('verdict').className='verdict no';return}
+const a=parse(s),b=parse(e),days=[];
+for(const d=new Date(a);d<=b&&days.length<400;d.setDate(d.getDate()+1))days.push(new Date(d));
+const n=mat?days.length:days.filter(d=>d.getDay()%6!==0).length;
+$('res').textContent=n;
+$('unit').textContent=mat?'hari kalender':'hari kerja';
+const shown=days.slice(0,mat?0:62);
+$('days').innerHTML=shown.map(d=>`<span class="d ${!mat&&d.getDay()%6===0?'we':''}" title="${DN[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}">${d.getDate()}</span>`).join('')+(days.length>shown.length&&!mat?`<span class="small">+${days.length-shown.length} hari lagi</span>`:'');
+$('saldo').textContent=t==='annual'?(n<=SISA?`Sisa saldo setelah approve: ${SISA-n} hari`:`Sisa saldo cuma ${SISA} hari`):`Tidak memotong saldo · ${fmt(a)} s/d ${fmt(b)}`;
+const ck=[['Tanggal selesai ≥ tanggal mulai',b>=a],['Mulai dan selesai di tahun yang sama',mat||a.getFullYear()===b.getFullYear()],['Minimal 1 hari terhitung',n>=1]];
+if(t==='annual')ck.push([`Saldo cukup (sisa ${SISA} hari)`,n<=SISA]);
+if(t==='sick')ck.push(['Lampiran surat dokter ada',$('lamp').checked]);
+$('checks').innerHTML=ck.map(([l,ok])=>`<li><span class="${ok?'y':'x'}">${ok?'✓':'✗'}</span>${l}</li>`).join('');
+const pass=ck.every(c=>c[1]);
+$('verdict').textContent=pass?'Lolos validasi → tersimpan sebagai pending':'Ditolak di form, belum tersimpan';
+$('verdict').className='verdict '+(pass?'ok':'no');
+}
+['jenis','mulai','selesai','lamp'].forEach(id=>$(id).addEventListener('input',calc));
+$('f').addEventListener('submit',e=>e.preventDefault());
+calc();
+}
+</script>
+</body>
+</html>
