@@ -1,0 +1,24 @@
+import { requireUser } from "@/lib/auth";
+import { countPendingForManager, countSubordinates, getDepartments } from "@/lib/data";
+import { Sidebar } from "./sidebar";
+
+export default async function AppLayout({ children }: LayoutProps<"/">) {
+  const user = await requireUser();
+  const [subordinates, pending, departments] = await Promise.all([
+    countSubordinates(user.id),
+    countPendingForManager(user.id),
+    getDepartments(),
+  ]);
+
+  return (
+    <div className="mx-auto flex max-w-[1440px] flex-col gap-4 p-3 sm:p-4 lg:flex-row lg:gap-6 lg:p-6">
+      <Sidebar
+        user={{ id: user.id, name: user.name, jobTitle: user.jobTitle }}
+        isManager={subordinates > 0}
+        pendingCount={pending}
+        departments={departments}
+      />
+      <main className="min-w-0 flex-1">{children}</main>
+    </div>
+  );
+}

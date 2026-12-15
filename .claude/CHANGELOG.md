@@ -5,3 +5,4 @@
 - Tambah `docs/prd-cuti.md`: PRD modul pengajuan cuti (SQLite + Drizzle untuk pertemuan 1, approval 1 level, 4 jenis cuti, weekend dikecualikan).
 - Tambah `docs/prd-cuti-visual.html`: versi visual PRD (diagram status, langkah per role, mockup layar, kalkulator hari, ERD, stack), dipublish sebagai artefak "Alur pengajuan cuti".
 - PRD v2: login username + password (scrypt, tabel sessions), database libSQL agar bisa pindah ke Turso, cuti melahirkan dikecualikan dari aturan tahun sama, UI pakai Tailwind tanpa shadcn.
+- Scaffold aplikasi: Next.js 16 + Tailwind 4 + Drizzle/libSQL. Login username/password (scrypt, tabel sessions), dashboard, form pengajuan dengan preview hari, riwayat + batal, approval atasan (setujui/tolak dengan alasan), lampiran surat dokter dengan cek akses, seed 8 karyawan. `cacheComponents` dimatikan agar pola baca cookie tetap sederhana. UI mengikuti desain referensi dashboard HR.

@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --color-page: #f4f5f7;
+  --color-line: #e7e8ec;
+  --color-ink: #111318;
+  --color-muted: #6b7080;
+  --color-primary: #3b3be3;
+  --color-primary-soft: #ecebfd;
+  --color-primary-line: #c9c8f6;
+  --color-ok: #15803d;
+  --color-ok-soft: #d9f6e6;
+  --color-ok-ink: #14532d;
+  --color-bad: #dc2626;
+  --color-bad-soft: #fde4e4;
+  --color-bad-ink: #9f1239;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base outline-none transition focus:border-primary focus:ring-4 focus:ring-primary-soft disabled:bg-page disabled:text-muted;
+}
+
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-soft disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn border-primary bg-primary text-white hover:bg-[#2f2fd0];
+}
+
+@utility btn-outline {
+  @apply btn border-line bg-white text-ink hover:border-ink;
+}
+
+@utility btn-ok {
+  @apply btn border-ok bg-white text-ok hover:bg-ok-soft;
+}
+
+@utility btn-bad {
+  @apply btn border-bad bg-white text-bad hover:bg-bad-soft;
+}
