@@ -4,7 +4,22 @@ import { startTransition, useActionState, useState } from "react";
 import Link from "next/link";
 import { submitLeave } from "@/app/actions";
 import { Card } from "@/components/ui";
-import { LEAVE_TYPES, countDays, maternityEnd, validateLeave, type LeaveType } from "@/lib/leave";
+import {
+  ATTACHMENT_TYPES,
+  LEAVE_TYPES,
+  MAX_ATTACHMENT_BYTES,
+  countDays,
+  maternityEnd,
+  validateLeave,
+  type LeaveType,
+} from "@/lib/leave";
+
+function checkFile(file: File | undefined) {
+  if (!file) return null;
+  if (!ATTACHMENT_TYPES[file.type]) return "Lampiran harus JPG, PNG atau PDF.";
+  if (file.size > MAX_ATTACHMENT_BYTES) return `Lampiran ${(file.size / 1024 / 1024).toFixed(1)} MB, maksimal 2 MB.`;
+  return null;
+}
 
 export function LeaveForm({ annualAvailable }: { annualAvailable: number }) {
   const [state, action, pending] = useActionState(submitLeave, undefined);
@@ -12,17 +27,22 @@ export function LeaveForm({ annualAvailable }: { annualAvailable: number }) {
   const [start, setStart] = useState("");
   const [endInput, setEndInput] = useState("");
   const [hasFile, setHasFile] = useState(false);
+  const [fileError, setFileError] = useState<string | null>(null);
 
   const isMaternity = type === "maternity";
   const end = isMaternity ? (maternityEnd(start) ?? "") : endInput;
   const days = countDays(type, start, end);
-  const problem = start && end ? validateLeave({ type, start, end, hasAttachment: hasFile, annualAvailable }) : null;
+  const needsFile = LEAVE_TYPES[type].needsAttachment;
+  const problem =
+    (needsFile && fileError) ||
+    (start && end ? validateLeave({ type, start, end, hasAttachment: hasFile, annualAvailable }) : null);
   const deducts = LEAVE_TYPES[type].deductsBalance;
 
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault();
+        if (needsFile && fileError) return;
         const data = new FormData(event.currentTarget);
         startTransition(() => action(data));
       }}
@@ -83,9 +103,17 @@ export function LeaveForm({ annualAvailable }: { annualAvailable: number }) {
                 type="file"
                 accept="image/jpeg,image/png,application/pdf"
                 className="input file:mr-3 file:rounded-lg file:border-0 file:bg-primary-soft file:px-3 file:py-1.5 file:font-medium file:text-primary"
-                onChange={(e) => setHasFile(Boolean(e.target.files?.length))}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  setHasFile(Boolean(file));
+                  setFileError(checkFile(file));
+                }}
               />
-              <p className="mt-1 text-sm text-muted">JPG, PNG atau PDF, maksimal 2 MB.</p>
+              {fileError ? (
+                <p role="alert" className="mt-1 text-sm text-bad">{fileError}</p>
+              ) : (
+                <p className="mt-1 text-sm text-muted">JPG, PNG atau PDF, maksimal 2 MB.</p>
+              )}
             </div>
           )}
 
@@ -94,7 +122,7 @@ export function LeaveForm({ annualAvailable }: { annualAvailable: number }) {
           )}
 
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" disabled={pending}>{pending ? "Mengirim…" : "Kirim pengajuan"}</button>
+            <button className="btn-primary" disabled={pending || Boolean(needsFile && fileError)}>{pending ? "Mengirim…" : "Kirim pengajuan"}</button>
             <Link href="/" className="btn-outline">Batal</Link>
           </div>
         </div>
