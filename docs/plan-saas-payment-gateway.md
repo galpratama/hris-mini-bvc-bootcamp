@@ -127,8 +127,7 @@ Setiap fase bisa diserahkan ke engineer atau agent yang berbeda.
 | Fase | Isi | Bergantung pada | Estimasi |
 |---|---|---|---|
 | **0. Keputusan bisnis** | Harga & paket (per karyawan? minimum?), lama trial, badan usaha penjual, daftar & verifikasi akun Mayar (sandbox + production) | – | Galih |
-| **1. Multi-tenant** | Tabel `companies`, `company_id` di users, semua query difilter per perusahaan, migrasi data demo jadi 1 perusahaan, test bahwa data antar-perusahaan tidak bocor | – | 3–4 hari |
-| **2. Signup & admin** | Daftar perusahaan, peran admin, kelola karyawan, undangan via email, reset password | 1 | 4–5 hari |
+| **1–2. Multi-tenant, signup & admin** | Detail lengkap di [prd-multi-tenant.md](prd-multi-tenant.md): `companies` + `company_id` di users, login email, daftar perusahaan, kelola karyawan oleh admin, test isolasi. Undangan via email ditunda | – | ~4 hari |
 | **3. Inti billing** | Tabel billing, status langganan, trial, pembatasan fitur saat `suspended`, halaman Tagihan, provider `manual` | 1 | 3–4 hari |
 | **4. Adapter Mayar** | `createInvoice` + webhook (token + cek ulang API + idempotensi), tes di sandbox | 3 | 1–2 hari |
 | **5. Perpanjangan & pengingat** | Job harian (Vercel Schedules), invoice H-7, `past_due`, grace period, email pengingat | 3, 4 | 2–3 hari |
