@@ -1,6 +1,6 @@
 # PRD: Multi-tenant (banyak perusahaan dalam satu aplikasi)
 
-Status: Draft v1 · 2026-12-17
+Status: Draft v2 · 2026-12-17 (sudah direvisi setelah review independen)
 Prasyarat untuk: integrasi payment gateway ([plan-saas-payment-gateway.md](plan-saas-payment-gateway.md), Fase 1–2)
 Konteks: aplikasi demo bootcamp. **Pilih yang paling sederhana dan tetap aman.**
 
@@ -54,10 +54,11 @@ Semua query di `lib/data.ts`, `app/actions.ts` dan `app/lampiran/[id]/route.ts` 
 | `reviewLeave` (setujui/tolak) | cek `managerId === user.id` | Tidak (T4) | – |
 | `cancelLeave` | cek pemilik | Tidak | – |
 | `/lampiran/[id]` | pemilik atau atasannya | Tidak (T4) | – |
-| **`getLeavesInRange`** (dashboard "Siapa cuti bulan ini?") | **tidak ada** | **Ya, semua perusahaan** | Tambah filter `company_id` |
-| **`getDepartments`** (sidebar) | **tidak ada** | **Ya, semua perusahaan** | Tambah filter `company_id` |
+| **`getCurrentUser`** (`lib/auth.ts`) | sesi + user | Tidak lintas perusahaan, **tapi belum mengecek `active`** | Tambah syarat `users.active = 1` di query sesi (T8) |
+| **`getLeavesInRange`** (dashboard "Siapa cuti bulan ini?") | **tidak ada** | **Ya, semua perusahaan** | Tambah filter `company_id` dan `active = 1` |
+| **`getDepartments`** (sidebar) | **tidak ada** | **Ya, semua perusahaan** | Tambah filter `company_id` dan `active = 1` |
 | **`login`** | `username` global | Ya, bentrok nama | Ganti ke email |
-| `db/seed.ts` | – | – | Seed 2 perusahaan |
+| `db/seed.ts` | menghapus **semua** tabel | Bahaya setelah ada pelanggan sungguhan | Seed 2 perusahaan + pengaman database production (§11) |
 
 **Kesimpulan:** isolasi data cukup dijaga dengan dua hal:
 
@@ -70,6 +71,7 @@ Semua query di `lib/data.ts`, `app/actions.ts` dan `app/lampiran/[id]/route.ts` 
 companies                        -- BARU
   id            integer PK
   name          text NOT NULL
+  owner_user_id integer, nullable                       -- admin pertama, penerima tagihan nanti
   created_at    text NOT NULL
 
 users                            -- DIUBAH
@@ -125,12 +127,20 @@ Isi form:
 Hasilnya:
 - User pertama: `role = admin`, `manager_id = null`, departemen "Manajemen".
 - Karena tidak punya atasan, cutinya langsung disetujui (aturan yang sudah ada).
+- `companies.owner_user_id` diisi dengan user ini.
 - Pembuatan company dan user dilakukan dalam **satu transaksi**, supaya tidak ada perusahaan tanpa admin.
+- Email dinormalkan (`trim().toLowerCase()`) lewat **satu fungsi bersama** yang juga dipakai di login, tambah/edit karyawan dan seed.
+- Cek "email sudah dipakai" dilakukan sebelum simpan, **dan** error `UNIQUE` dari database juga ditangkap dan diberi pesan yang sama. Dengan begitu, dua pendaftaran bersamaan dengan email yang sama tetap aman.
+- Konsekuensi yang diterima untuk demo: karena email unik di seluruh aplikasi, pesan "email sudah dipakai" ikut membocorkan bahwa email itu terdaftar di perusahaan lain.
 
 ### 7.2 Login
 
 - Field: **email** + password. Rate limit yang sudah ada tetap dipakai, kuncinya diganti dari username ke email.
 - User nonaktif ditolak dengan pesan yang sama seperti password salah: "Email atau password salah."
+  - Pengecekan `active` dilakukan **setelah** `verifyPassword`, supaya waktu responsnya sama.
+  - Percobaan ini juga dicatat sebagai gagal di rate limit.
+- Log login gagal mencatat **ID user** (bukan email/username) kalau akunnya ada, atau "(tidak terdaftar)" kalau tidak ada.
+- `getCurrentUser` hanya menerima sesi milik user yang `active = 1`. Jadi kalau penghapusan sesi terlewat, user nonaktif tetap tidak bisa masuk.
 
 ### 7.3 Admin menambah karyawan
 
@@ -151,7 +161,7 @@ Hasilnya:
 ### 7.4 Admin mengedit karyawan
 
 - Field sama seperti 7.3, kecuali password.
-- Reset password lewat tombol terpisah: isi password baru, lalu semua sesi user itu dihapus.
+- Reset password lewat tombol terpisah: isi password baru, lalu semua sesi user itu dihapus. Kalau admin me-reset **password dirinya sendiri**, dia ikut keluar dan harus login lagi. Ini ditampilkan sebagai konfirmasi sebelum disimpan.
 
 ### 7.5 Admin menonaktifkan karyawan
 
@@ -163,7 +173,8 @@ Hasilnya:
   - `active = 0`.
   - Semua sesinya dihapus.
   - Pengajuan cutinya yang masih `pending` jadi `cancelled`.
-- Mengaktifkan lagi: `active = 1`. Password dan atasan tetap seperti sebelumnya.
+- Mengaktifkan lagi: `active = 1`, password tetap seperti sebelumnya.
+  - Atasan **dicek ulang (T4)**. Kalau atasan lamanya sudah nonaktif, aktivasi ditolak dengan pesan "Pilih atasan baru dulu", dan form edit menampilkan pilihan atasan.
 
 ## 8. Halaman
 
@@ -187,29 +198,46 @@ Gaya UI: sama dengan halaman yang sudah ada (kartu putih, aksen biru, tabel sepe
 - **T2:** Email unik di seluruh aplikasi, disimpan huruf kecil dan tanpa spasi di awal/akhir.
 - **T3:** Perusahaan diambil **hanya dari user yang login di server**, tidak pernah dari form, URL atau cookie lain.
 - **T4:** `manager_id` wajib user **aktif di perusahaan yang sama**. Dicek di server setiap kali tambah/edit.
-- **T5:** Atasan tidak boleh membentuk lingkaran (A atasan B, B atasan A, dan seterusnya), dan user tidak boleh jadi atasan dirinya sendiri. Dicek dengan menelusuri rantai atasan saat menyimpan.
-- **T6:** Setiap halaman/aksi `/karyawan` mengecek `role = admin` **dan** bahwa user yang diedit ada di perusahaan yang sama. Kalau tidak, hasilnya 404, bukan 403, supaya keberadaan data perusahaan lain tidak terungkap.
-- **T7:** Minimal satu admin aktif per perusahaan (lihat 7.5).
-- **T8:** User nonaktif tidak bisa login, sesinya dihapus, dan tidak muncul sebagai pilihan atasan.
+- **T5:** User tidak boleh jadi atasan dirinya sendiri, karena itu berarti dia bisa menyetujui cutinya sendiri. Dua orang yang saling jadi atasan sengaja tidak diblok: kasus ini tidak membuka celah baru dibanding dua atasan yang saling menyetujui.
+- **T6:** Pengecekan admin ada di **setiap halaman `/karyawan*` dan setiap server action karyawan**. Tidak cukup di layout, karena layout tidak dijalankan untuk server action dan bisa dipakai ulang saat navigasi.
+  - Yang dicek: `role = admin` **dan** user yang diedit ada di perusahaan yang sama.
+  - Kalau salah satu gagal, termasuk karyawan biasa yang membuka `/karyawan`, hasilnya **404**. Dengan begitu keberadaan halaman dan data perusahaan lain tidak terungkap.
+- **T7:** Minimal satu admin aktif per perusahaan. Berlaku untuk menonaktifkan (lihat 7.5) **dan** untuk mengubah peran admin jadi karyawan, termasuk admin yang mengubah perannya sendiri.
+- **T8:** User nonaktif tidak bisa login, sesinya dihapus, tidak lolos `getCurrentUser`, tidak muncul sebagai pilihan atasan, tidak dihitung di daftar departemen, dan tidak muncul di "Siapa cuti bulan ini".
 - **T9:** Password baru (daftar, tambah, reset) minimal 8 karakter dan di-hash dengan scrypt seperti sekarang.
-- **T10:** Admin yang menurunkan perannya sendiri jadi karyawan tetap tunduk pada T7.
 
 ## 10. Aturan isolasi data (wajib diikuti setiap kode baru)
 
 1. Query yang mengambil **banyak user** (daftar karyawan, departemen, "siapa cuti", pilihan atasan) **wajib** memakai `where users.company_id = currentUser.companyId`.
 2. Query yang mengambil **satu record berdasarkan id dari request** (karyawan, pengajuan, lampiran) **wajib** dicek kepemilikan atau perusahaannya sebelum dipakai.
 3. Fungsi di `lib/data.ts` yang butuh filter perusahaan menerima `companyId` sebagai parameter wajib, bukan opsional.
-4. Ada **test isolasi otomatis**:
-   - Buat 2 perusahaan.
-   - Panggil setiap fungsi data sebagai user perusahaan A.
-   - Pastikan tidak ada data perusahaan B yang ikut terbawa.
+4. Pengecekan hak akses (admin, dan nanti status langganan) dilakukan di `requireUser()` atau di dalam setiap page **dan** setiap server action/route, tidak di layout.
+5. Ada **test isolasi otomatis** (`npm run test:db`, terpisah dari `npm test` yang hanya berisi test logika murni):
+   - Set `DATABASE_URL=file:<folder sementara>/test.db` **sebelum** modul `db` di-import.
+   - Jalankan `drizzle-kit push --force` ke database itu.
+   - Isi 2 perusahaan, masing-masing dengan atasan, bawahan, cuti disetujui dan cuti pending.
+   - Panggil `getLeavesInRange`, `getDepartments` dan fungsi daftar karyawan sebagai perusahaan A. Pastikan tidak ada satu pun baris milik perusahaan B.
+   - Hapus file database setelah selesai.
 
 ## 11. Migrasi & data demo
 
-Ini aplikasi demo, jadi **data direset lewat seed**, tanpa skrip migrasi data:
+Ini aplikasi demo, jadi **data direset**, tanpa skrip migrasi data.
 
-1. Ubah skema, lalu `npm run db:push`. Kolom `NOT NULL` baru di tabel yang sudah berisi akan memicu peringatan kehilangan data, jadi konfirmasi.
-2. `npm run db:seed` dengan 2 perusahaan:
+**Jangan `db:push` langsung ke database yang sudah berisi data.** Mengganti `username` jadi `email` membuat drizzle-kit bertanya secara interaktif apakah kolomnya diganti nama. Menambah kolom wajib `company_id` di SQLite juga membuat tabel `users` dibangun ulang. Proses itu bisa gagal di tengah, atau mengosongkan tabel tanpa ikut menghapus sesi dan cuti yang terkait. Kode lama juga tidak bisa jalan di skema baru.
+
+Urutan pindah (lokal dulu, lalu production):
+
+1. Merge kode multi-tenant, tapi **tahan deploy production** dulu. Isi env var production tetap seperti sekarang.
+2. **Kosongkan database:** hapus semua tabel (lokal: hapus `local.db`; Turso: `drop table` semua tabel lewat shell Turso, atau buat database baru dan ganti `DATABASE_URL`).
+3. `npm run db:push`, lalu `npm run db:seed -- --force` ke database itu.
+4. **Langsung deploy production.** Jeda layanan diperkirakan beberapa menit, antara langkah 2 dan 4.
+
+**Pengaman seed (wajib):**
+- `db:seed` **menolak jalan** kalau `DATABASE_URL` bukan `file:` (yaitu database Turso/production), kecuali dijalankan dengan `--force`.
+- Urutan hapus di seed disesuaikan: `sessions`, `attachments`, `login_failures`, `leave_requests`, `users`, lalu `companies`.
+- Setelah ada pelanggan sungguhan, `--force` ke production **tidak boleh** dipakai lagi, karena akan menghapus semua perusahaan.
+
+Data seed: 2 perusahaan.
 
 | Perusahaan | User | Catatan |
 |---|---|---|
@@ -227,6 +255,7 @@ Ini aplikasi demo, jadi **data direset lewat seed**, tanpa skrip migrasi data:
 - [ ] Daftar dengan email yang sudah dipakai (termasuk beda huruf besar-kecil) ditolak.
 - [ ] Login pakai email berhasil. Login dengan username lama tidak bisa.
 - [ ] User nonaktif tidak bisa login, dan pesannya sama dengan password salah.
+- [ ] `npm run db:seed` dengan `DATABASE_URL` Turso ditolak tanpa `--force`.
 
 **Isolasi**
 - [ ] Login sebagai `lina@sinarabadi.test`: dashboard "Siapa cuti" hanya berisi orang CV Sinar Abadi.
@@ -234,16 +263,18 @@ Ini aplikasi demo, jadi **data direset lewat seed**, tanpa skrip migrasi data:
 - [ ] Admin PT Maju Jaya membuka `/karyawan/<id user CV Sinar Abadi>`: hasilnya 404.
 - [ ] Admin mengirim form edit dengan `manager_id` milik perusahaan lain (lewat devtools): ditolak.
 - [ ] `/lampiran/<id>` milik perusahaan lain: 404.
-- [ ] Test isolasi otomatis lolos.
+- [ ] Test isolasi otomatis (`npm run test:db`) lolos.
 
 **Kelola karyawan**
 - [ ] Admin menambah karyawan, karyawan itu bisa login dan mengajukan cuti ke atasan yang dipilih.
-- [ ] Karyawan biasa membuka `/karyawan`: dialihkan ke dashboard.
-- [ ] Membuat lingkaran atasan ditolak.
+- [ ] Karyawan biasa membuka `/karyawan` atau mengirim server action karyawan: **404**.
+- [ ] Memilih diri sendiri sebagai atasan ditolak.
+- [ ] Mengubah peran admin aktif terakhir jadi karyawan ditolak.
 - [ ] Menonaktifkan karyawan yang masih punya bawahan aktif ditolak.
 - [ ] Menonaktifkan diri sendiri atau admin terakhir ditolak.
-- [ ] Setelah dinonaktifkan: tidak bisa login, cuti pending-nya jadi `cancelled`, dan dia tidak muncul di pilihan atasan.
-- [ ] Reset password: password lama tidak berlaku, dan sesi aktif user itu ikut keluar.
+- [ ] Setelah dinonaktifkan: tidak bisa login, sesi yang sedang terbuka langsung tidak berlaku, cuti pending-nya jadi `cancelled`, dan dia tidak muncul di pilihan atasan, daftar departemen, maupun "Siapa cuti".
+- [ ] Mengaktifkan lagi karyawan yang atasannya sudah nonaktif ditolak dengan pesan "Pilih atasan baru dulu".
+- [ ] Reset password: password lama tidak berlaku, dan sesi aktif user itu ikut keluar. Admin yang me-reset password dirinya sendiri juga ikut keluar.
 
 **Tidak ada regresi**
 - [ ] Semua kriteria di [prd-cuti.md](prd-cuti.md) tetap lolos.
@@ -253,15 +284,16 @@ Ini aplikasi demo, jadi **data direset lewat seed**, tanpa skrip migrasi data:
 
 | Langkah | Isi | Estimasi |
 |---|---|---|
-| 1 | Skema: `companies`, kolom baru di `users`. Seed 2 perusahaan. `db:push` | 0,5 hari |
-| 2 | Login pakai email. Rate limit berbasis email | 0,25 hari |
-| 3 | Filter `company_id` di `getLeavesInRange` & `getDepartments`. Test isolasi otomatis | 0,5 hari |
+| 1 | Skema: `companies`, kolom baru di `users`. Seed 2 perusahaan + pengaman `--force`. Pindah database lokal sesuai §11 | 0,5 hari |
+| 2 | Login pakai email, fungsi normalisasi email, `getCurrentUser` cek `active`. Rate limit berbasis email | 0,25 hari |
+| 3 | Filter `company_id` + `active` di `getLeavesInRange` & `getDepartments`. Test isolasi otomatis dengan database sementara | 0,75 hari |
 | 4 | Halaman `/daftar` + aksi daftar (transaksi) | 0,5 hari |
-| 5 | Halaman `/karyawan` (daftar, tambah, edit, reset password, nonaktifkan) + aturan T4–T8 | 1,5 hari |
+| 5 | Halaman `/karyawan` (daftar, tambah, edit, reset password, nonaktifkan/aktifkan) + aturan T4–T8, cek admin di setiap page **dan** action | 1,5 hari |
 | 6 | Sidebar (nama perusahaan, menu admin), kartu ajakan di dashboard | 0,25 hari |
 | 7 | Uji semua kriteria di browser, audit keamanan ulang untuk bagian baru | 0,5 hari |
+| 8 | Pindah production sesuai §11 (kosongkan Turso → push → seed `--force` → deploy) | 0,25 hari |
 
-**Total: sekitar 4 hari kerja.** Langkah 3 dan 4 bisa paralel setelah langkah 1–2. Langkah 5 butuh langkah 1.
+**Total: sekitar 4,5 hari kerja.** Langkah 3 dan 4 bisa paralel setelah langkah 1–2. Langkah 5 butuh langkah 1.
 
 ## 14. Di luar scope (v1)
 
@@ -278,6 +310,7 @@ Ini aplikasi demo, jadi **data direset lewat seed**, tanpa skrip migrasi data:
 
 Setelah PRD ini selesai, billing cukup:
 - Menambah tabel `subscriptions` dan `billing_invoices` yang merujuk `companies.id`.
-- Satu pengecekan status langganan di layout aplikasi.
+- Menambah pengecekan status langganan di `requireUser()`, **bukan di layout**, supaya server action dan `/lampiran` ikut terlindungi.
+- Mengirim tagihan dan pengingat ke `companies.owner_user_id`.
 
 Jumlah "seat" untuk tagihan = jumlah user **aktif** per `company_id`. Itu sebabnya fitur nonaktifkan karyawan (bukan hapus) dibuat sekarang.

@@ -11,3 +11,4 @@
 - Audit keamanan OWASP Top 10 (`docs/security-audit-owasp.md`): password demo publik dirotasi di Turso, rate limit login, cek magic bytes lampiran, security headers, sembunyikan jenis cuti orang lain, batas panjang alasan tolak, purge sesi kedaluwarsa, log login gagal.
 - Tambah `docs/plan-saas-payment-gateway.md`: riset payment gateway (Mayar, DOKU, Midtrans, Xendit) dan rencana fase SaaS multi-tenant + billing.
 - Tambah `docs/prd-multi-tenant.md`: PRD multi-tenant sederhana (company_id di users, login email, daftar perusahaan, admin kelola karyawan, aturan isolasi T1–T10, seed 2 perusahaan, kriteria diterima).
+- PRD multi-tenant v2: terapkan hasil review independen (prosedur pindah Turso tanpa push langsung, pengaman seed --force, cek active di getCurrentUser, aktivasi ulang cek atasan, cek admin di page+action, 404 konsisten, test isolasi dengan DB sementara, race email unik, owner_user_id; T5 disederhanakan, T10 digabung ke T7).
