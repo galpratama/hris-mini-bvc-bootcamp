@@ -35,21 +35,20 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
   const password = String(formData.get("password") ?? "");
   if (!username || !password) return { error: "Username dan password wajib diisi." };
 
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  const key = `${username}|${ip}`;
-  if (await isLocked(key)) {
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "local";
+  if (await isLocked(username, ip)) {
     return { error: "Terlalu banyak percobaan gagal. Coba lagi 15 menit lagi.", username };
   }
 
   const [user] = await db.select().from(users).where(eq(users.username, username));
   const valid = verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
   if (!user || !valid) {
-    await recordFailure(key);
-    console.warn(`login gagal: username=${JSON.stringify(username)} ip=${ip}`);
+    await recordFailure(username, ip);
+    console.warn(`login gagal: akun=${user ? user.username : "(tidak terdaftar)"} ip=${ip}`);
     return { error: "Username atau password salah.", username };
   }
 
-  await clearFailures(key);
+  await clearFailures(username, ip);
   await createSession(user.id);
   redirect("/");
 }

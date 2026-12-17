@@ -26,7 +26,10 @@ Tanggal: 2026-12-17 · Cakupan: seluruh kode di repo, konfigurasi Next.js, datab
 ### 2. Tinggi: login tanpa batas percobaan (A07, A04 Insecure Design)
 
 - **Masalah:** password bisa ditebak terus-menerus (brute force).
-- **Perbaikan:** tabel `login_failures` + `lib/login-guard.ts`. Maksimal 5 gagal per kombinasi username + IP dalam 15 menit. Dihitung per username + IP, supaya orang lain tidak bisa mengunci akun korban dari IP mereka sendiri.
+- **Perbaikan:** tabel `login_failures` + `lib/login-guard.ts`, dengan dua batas dalam jendela 15 menit:
+  - Maksimal 5 gagal per username + IP. Ini membatasi satu penyerang.
+  - Maksimal 30 gagal per username dari IP mana pun. Ini membatasi serangan dari banyak IP, dan batasnya sengaja longgar supaya akun korban tidak gampang dikunci orang lain.
+- **Catatan IP:** di Vercel, header `x-forwarded-for` ditulis ulang oleh Vercel sendiri, jadi IP tidak bisa dipalsukan dari client. Di luar Vercel, IP harus diambil dari proxy yang dipercaya.
 
 ### 3. Sedang: jenis cuti sakit terlihat oleh semua karyawan (A01 Broken Access Control, data kesehatan / UU PDP)
 
@@ -57,7 +60,7 @@ Tanggal: 2026-12-17 · Cakupan: seluruh kode di repo, konfigurasi Next.js, datab
 
 ### 8. Rendah: login gagal tidak tercatat (A09 Security Logging & Monitoring Failures)
 
-- **Perbaikan:** setiap login gagal dicatat (`console.warn`, berisi username + IP, tanpa password) dan terlihat di runtime log Vercel.
+- **Perbaikan:** setiap login gagal dicatat (`console.warn`) dan terlihat di runtime log Vercel. Username hanya dicatat kalau akunnya terdaftar, karena orang kadang salah mengetik password di kolom username. Password tidak pernah dicatat.
 
 ## Sudah aman (tidak perlu diubah)
 
