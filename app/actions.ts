@@ -1,12 +1,14 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
+import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { leaveRequests, users } from "@/db/schema";
 import { createSession, deleteSession, requireUser } from "@/lib/auth";
+import { clearFailures, isLocked, recordFailure } from "@/lib/login-guard";
 import { getAnnualUsage, hasOverlap } from "@/lib/data";
 import {
   ANNUAL_QUOTA,
@@ -14,6 +16,7 @@ import {
   LEAVE_TYPES,
   MAX_ATTACHMENT_BYTES,
   countDays,
+  detectAttachmentType,
   isLeaveType,
   maternityEnd,
   validateLeave,
@@ -32,10 +35,21 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
   const password = String(formData.get("password") ?? "");
   if (!username || !password) return { error: "Username dan password wajib diisi." };
 
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  const key = `${username}|${ip}`;
+  if (await isLocked(key)) {
+    return { error: "Terlalu banyak percobaan gagal. Coba lagi 15 menit lagi.", username };
+  }
+
   const [user] = await db.select().from(users).where(eq(users.username, username));
   const valid = verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
-  if (!user || !valid) return { error: "Username atau password salah.", username };
+  if (!user || !valid) {
+    await recordFailure(key);
+    console.warn(`login gagal: username=${JSON.stringify(username)} ip=${ip}`);
+    return { error: "Username atau password salah.", username };
+  }
 
+  await clearFailures(key);
   await createSession(user.id);
   redirect("/");
 }
@@ -45,10 +59,9 @@ export async function logout() {
   redirect("/login");
 }
 
-async function saveAttachment(file: File) {
-  const ext = ATTACHMENT_TYPES[file.type];
-  const name = `${randomUUID()}.${ext}`;
-  await saveUpload(name, Buffer.from(await file.arrayBuffer()));
+async function saveAttachment(data: Buffer, mime: string) {
+  const name = `${randomUUID()}.${ATTACHMENT_TYPES[mime]}`;
+  await saveUpload(name, data);
   return name;
 }
 
@@ -64,14 +77,18 @@ export async function submitLeave(_: FormState, formData: FormData): Promise<For
   if (reason.length > 500) return { error: "Alasan maksimal 500 karakter." };
 
   const upload = formData.get("attachment");
-  const file = upload instanceof File && upload.size > 0 ? upload : null;
-  if (file && LEAVE_TYPES[type].needsAttachment) {
-    if (!ATTACHMENT_TYPES[file.type]) return { error: "Lampiran harus JPG, PNG atau PDF." };
+  const file = LEAVE_TYPES[type].needsAttachment && upload instanceof File && upload.size > 0 ? upload : null;
+  let attachment: { data: Buffer; mime: string } | null = null;
+  if (file) {
     if (file.size > MAX_ATTACHMENT_BYTES) return { error: "Lampiran maksimal 2 MB." };
+    const data = Buffer.from(await file.arrayBuffer());
+    const mime = detectAttachmentType(data);
+    if (!mime) return { error: "Lampiran harus file JPG, PNG atau PDF yang valid." };
+    attachment = { data, mime };
   }
 
   const usage = await getAnnualUsage(user.id, Number(start.slice(0, 4)) || new Date().getFullYear());
-  const error = validateLeave({ type, start, end, hasAttachment: Boolean(file), annualAvailable: usage.available });
+  const error = validateLeave({ type, start, end, hasAttachment: Boolean(attachment), annualAvailable: usage.available });
   if (error) return { error };
   if (await hasOverlap(user.id, start, end)) {
     return { error: "Tanggal ini bentrok dengan pengajuan lain yang masih menunggu atau sudah disetujui." };
@@ -86,7 +103,7 @@ export async function submitLeave(_: FormState, formData: FormData): Promise<For
     endDate: end,
     days: countDays(type, start, end),
     reason,
-    attachmentPath: file && LEAVE_TYPES[type].needsAttachment ? await saveAttachment(file) : null,
+    attachmentPath: attachment ? await saveAttachment(attachment.data, attachment.mime) : null,
     status: autoApprove ? "approved" : "pending",
     createdAt: now,
     reviewedAt: autoApprove ? now : null,
@@ -121,6 +138,7 @@ export async function reviewLeave(_: FormState, formData: FormData): Promise<For
   if (row.request.status !== "pending") return { error: "Pengajuan ini sudah diproses." };
 
   if (decision === "reject" && !note) return { error: "Alasan penolakan wajib diisi." };
+  if (note.length > 500) return { error: "Alasan maksimal 500 karakter." };
 
   if (decision === "approve" && LEAVE_TYPES[row.request.type].deductsBalance) {
     const usage = await getAnnualUsage(row.request.userId, Number(row.request.startDate.slice(0, 4)));

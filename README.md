@@ -18,7 +18,7 @@ npm run db:setup
 npm run dev
 ```
 
-Buka http://localhost:3000. Password semua akun demo adalah nilai `SEED_PASSWORD` di `.env`.
+Isi `SEED_PASSWORD` di `.env` (minimal 12 karakter, jangan pernah di-commit) sebelum `db:setup`. Buka http://localhost:3000. Password semua akun demo adalah nilai `SEED_PASSWORD` itu.
 
 | Username | Peran | Atasan |
 |----------|-------|--------|

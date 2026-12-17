@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, lt } from "drizzle-orm";
 import { db } from "@/db";
 import { sessions, users, type User } from "@/db/schema";
 
@@ -14,6 +14,7 @@ const hashToken = (token: string) => createHash("sha256").update(token).digest("
 export async function createSession(userId: number) {
   const token = randomBytes(32).toString("base64url");
   const expiresAt = Date.now() + SESSION_MS;
+  await db.delete(sessions).where(lt(sessions.expiresAt, Date.now()));
   await db.insert(sessions).values({ id: hashToken(token), userId, expiresAt });
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,

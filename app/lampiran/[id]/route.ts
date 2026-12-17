@@ -30,6 +30,8 @@ export async function GET(_: Request, ctx: RouteContext<"/lampiran/[id]">) {
       "Content-Type": MIME_BY_EXT[path.extname(name).slice(1)] ?? "application/octet-stream",
       "Content-Disposition": `inline; filename="${name}"`,
       "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'",
+      "Cache-Control": "private, no-store",
     },
   });
 }

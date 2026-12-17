@@ -42,5 +42,11 @@ export const attachments = sqliteTable("attachments", {
   data: blob("data", { mode: "buffer" }).notNull(),
 });
 
+export const loginFailures = sqliteTable("login_failures", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  key: text("key").notNull(),
+  at: integer("at").notNull(),
+});
+
 export type User = typeof users.$inferSelect;
 export type LeaveRequest = typeof leaveRequests.$inferSelect;

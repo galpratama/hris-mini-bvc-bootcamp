@@ -6,6 +6,16 @@ export const ATTACHMENT_TYPES: Record<string, string> = {
   "application/pdf": "pdf",
 };
 
+const SIGNATURES: [string, number[]][] = [
+  ["image/png", [0x89, 0x50, 0x4e, 0x47]],
+  ["image/jpeg", [0xff, 0xd8, 0xff]],
+  ["application/pdf", [0x25, 0x50, 0x44, 0x46]],
+];
+
+export function detectAttachmentType(bytes: Uint8Array): string | null {
+  return SIGNATURES.find(([, sig]) => sig.every((b, i) => bytes[i] === b))?.[0] ?? null;
+}
+
 export const LEAVE_TYPES = {
   annual: { label: "Cuti tahunan", deductsBalance: true, needsAttachment: false },
   sick: { label: "Cuti sakit", deductsBalance: false, needsAttachment: true },
