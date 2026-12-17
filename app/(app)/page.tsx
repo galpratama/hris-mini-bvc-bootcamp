@@ -68,7 +68,9 @@ export default async function DashboardPage() {
                   <Avatar name={employee.name} id={employee.id} size={44} />
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{employee.name}</p>
-                    <p className="text-sm text-muted">{employee.jobTitle} • {LEAVE_TYPES[request.type].label}</p>
+                    <p className="text-sm text-muted">
+                      {employee.jobTitle} • {employee.id === user.id ? LEAVE_TYPES[request.type].label : "Cuti"}
+                    </p>
                   </div>
                   <p className="text-right text-sm whitespace-nowrap">{formatRange(request.startDate, request.endDate)}</p>
                 </li>

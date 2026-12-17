@@ -1,4 +1,4 @@
-import { integer, sqliteTable, text, type AnySQLiteColumn } from "drizzle-orm/sqlite-core";
+import { blob, integer, sqliteTable, text, type AnySQLiteColumn } from "drizzle-orm/sqlite-core";
 import type { LeaveStatus, LeaveType } from "../lib/leave";
 
 export const users = sqliteTable("users", {
@@ -35,6 +35,17 @@ export const leaveRequests = sqliteTable("leave_requests", {
   reviewNote: text("review_note"),
   createdAt: text("created_at").notNull(),
   reviewedAt: text("reviewed_at"),
+});
+
+export const attachments = sqliteTable("attachments", {
+  name: text("name").primaryKey(),
+  data: blob("data", { mode: "buffer" }).notNull(),
+});
+
+export const loginFailures = sqliteTable("login_failures", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  key: text("key").notNull(),
+  at: integer("at").notNull(),
 });
 
 export type User = typeof users.$inferSelect;

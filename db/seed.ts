@@ -1,11 +1,11 @@
 import { db } from "./index";
-import { leaveRequests, sessions, users } from "./schema";
+import { attachments, leaveRequests, loginFailures, sessions, users } from "./schema";
 import { hashPassword } from "../lib/password";
 import { countDays, type LeaveStatus, type LeaveType } from "../lib/leave";
 
 const password = process.env.SEED_PASSWORD;
-if (!password) {
-  console.error("SEED_PASSWORD belum diisi. Salin .env.example ke .env lalu isi password akun demo.");
+if (!password || password.length < 12) {
+  console.error("SEED_PASSWORD wajib diisi di .env, minimal 12 karakter. Jangan pakai password yang pernah di-commit.");
   process.exit(1);
 }
 
@@ -43,6 +43,8 @@ const requests: {
 
 async function main() {
   await db.delete(sessions);
+  await db.delete(attachments);
+  await db.delete(loginFailures);
   await db.delete(leaveRequests);
   await db.delete(users);
 

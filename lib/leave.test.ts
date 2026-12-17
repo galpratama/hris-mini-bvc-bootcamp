@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { countDays, maternityEnd, parseDate, validateLeave } from "./leave";
+import { countDays, detectAttachmentType, maternityEnd, parseDate, validateLeave } from "./leave";
 
 const base = { hasAttachment: false, annualAvailable: 12 };
 
@@ -31,4 +31,12 @@ test("aturan validasi", () => {
   assert.equal(validateLeave({ ...base, annualAvailable: 2, type: "unpaid", start: "2026-12-14", end: "2026-12-16" }), null);
   assert.match(validateLeave({ ...base, type: "sick", start: "2026-12-14", end: "2026-12-14" })!, /surat dokter/);
   assert.equal(validateLeave({ ...base, hasAttachment: true, type: "sick", start: "2026-12-14", end: "2026-12-14" }), null);
+});
+
+test("jenis lampiran dicek dari isi file, bukan dari nama atau MIME kiriman browser", () => {
+  assert.equal(detectAttachmentType(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d])), "image/png");
+  assert.equal(detectAttachmentType(new Uint8Array([0xff, 0xd8, 0xff, 0xe0])), "image/jpeg");
+  assert.equal(detectAttachmentType(new TextEncoder().encode("%PDF-1.7")), "application/pdf");
+  assert.equal(detectAttachmentType(new TextEncoder().encode("<script>alert(1)</script>")), null);
+  assert.equal(detectAttachmentType(new Uint8Array([])), null);
 });

@@ -25,11 +25,13 @@ export async function GET(_: Request, ctx: RouteContext<"/lampiran/[id]">) {
   const body = await readUpload(name);
   if (!body) return new Response("Not found", { status: 404 });
 
-  return new Response(body, {
+  return new Response(new Uint8Array(body), {
     headers: {
       "Content-Type": MIME_BY_EXT[path.extname(name).slice(1)] ?? "application/octet-stream",
       "Content-Disposition": `inline; filename="${name}"`,
       "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'",
+      "Cache-Control": "private, no-store",
     },
   });
 }

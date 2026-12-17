@@ -18,7 +18,7 @@ npm run db:setup
 npm run dev
 ```
 
-Buka http://localhost:3000. Password semua akun demo adalah nilai `SEED_PASSWORD` di `.env`.
+Isi `SEED_PASSWORD` di `.env` (minimal 12 karakter, jangan pernah di-commit) sebelum `db:setup`. Buka http://localhost:3000. Password semua akun demo adalah nilai `SEED_PASSWORD` itu.
 
 | Username | Peran | Atasan |
 |----------|-------|--------|
@@ -46,7 +46,7 @@ Buka http://localhost:3000. Password semua akun demo adalah nilai `SEED_PASSWORD
 app/
   (app)/            halaman setelah login: dashboard, cuti, cuti/baru, approval
   login/            halaman login
-  lampiran/[id]/    unduh surat dokter (hanya pemilik & atasannya)
+  lampiran/[id]/    buka surat dokter dari tabel attachments (hanya pemilik & atasannya)
   actions.ts        server actions: login, logout, ajukan, batalkan, approve/tolak
 components/         komponen UI
 db/                 skema Drizzle, koneksi, seed
@@ -67,4 +67,4 @@ DATABASE_AUTH_TOKEN=<token>
 
 Lalu jalankan `npm run db:setup`. Kode lain tidak perlu diubah.
 
-Lampiran surat dokter masih disimpan di folder `uploads/` di server, jadi butuh hosting dengan disk persisten atau diganti ke penyimpanan file (R2/S3) saat deploy.
+File surat dokter (maks 2 MB) disimpan di tabel `attachments` di database yang sama, jadi aplikasi bisa jalan di hosting tanpa disk permanen seperti Vercel.
