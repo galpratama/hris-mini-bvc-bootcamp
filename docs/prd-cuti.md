@@ -133,8 +133,8 @@ Saldo **tidak disimpan** di tabel, tapi dihitung dari `leave_requests` (R3). Den
 | Database | SQLite file lokal via libSQL + Drizzle ORM | Turso (libSQL di cloud): cukup ganti `DATABASE_URL` + token |
 | Login | Username + password, hash scrypt, tabel `sessions` | Sama |
 | Hak akses | Dicek di server (server action / halaman) | Sama |
-| Lampiran | Folder lokal `uploads/` | Penyimpanan file (misal R2/S3), menyusul |
-| Deploy | Jalan lokal saja | Hosting Node.js apa saja |
+| Lampiran | Tabel `attachments` di database (BLOB, maks 2 MB) | Sama |
+| Deploy | Jalan lokal saja | Vercel (atau hosting Node.js lain) |
 
 Kenapa libSQL: driver yang sama jalan untuk file lokal dan Turso, dan Drizzle juga mendukung Postgres kalau nanti mau pindah ke Supabase. Nggak ada kode yang terkunci ke satu vendor.
 

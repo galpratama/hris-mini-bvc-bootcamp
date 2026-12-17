@@ -1,5 +1,5 @@
 import { db } from "./index";
-import { leaveRequests, sessions, users } from "./schema";
+import { attachments, leaveRequests, sessions, users } from "./schema";
 import { hashPassword } from "../lib/password";
 import { countDays, type LeaveStatus, type LeaveType } from "../lib/leave";
 
@@ -43,6 +43,7 @@ const requests: {
 
 async function main() {
   await db.delete(sessions);
+  await db.delete(attachments);
   await db.delete(leaveRequests);
   await db.delete(users);
 
