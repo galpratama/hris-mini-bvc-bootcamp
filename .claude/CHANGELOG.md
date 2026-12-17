@@ -9,3 +9,4 @@
 - Fix: upload surat dokter > 1 MB bikin "Failed to fetch" (batas body Server Actions default 1 MB). Batas dinaikkan ke 3 MB di `next.config.ts`, dan form menolak file > 2 MB atau bukan JPG/PNG/PDF sebelum dikirim.
 - Lampiran surat dokter pindah dari folder `uploads/` ke tabel `attachments` (BLOB) supaya bisa jalan di Vercel tanpa disk permanen. Tabel sudah di-push ke Turso; round-trip 2 MB lolos.
 - Audit keamanan OWASP Top 10 (`docs/security-audit-owasp.md`): password demo publik dirotasi di Turso, rate limit login, cek magic bytes lampiran, security headers, sembunyikan jenis cuti orang lain, batas panjang alasan tolak, purge sesi kedaluwarsa, log login gagal.
+- Tambah `docs/plan-saas-payment-gateway.md`: riset payment gateway (Mayar, DOKU, Midtrans, Xendit) dan rencana fase SaaS multi-tenant + billing.
