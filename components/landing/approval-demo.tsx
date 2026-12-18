@@ -91,7 +91,7 @@ export function ApprovalDemo() {
           </div>
           <div>
             <dt className="text-muted">Tanggal</dt>
-            <dd className="mt-0.5 font-semibold">22–24 Des</dd>
+            <dd className="mt-0.5 font-semibold">Rabu–Jumat</dd>
           </div>
           <div>
             <dt className="text-muted">Lama</dt>

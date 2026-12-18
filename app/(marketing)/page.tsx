@@ -76,7 +76,7 @@ export default function LandingPage() {
             </Link>
             <Link href="/harga" className="btn-outline min-h-12 rounded-full px-7 text-base">Lihat harga</Link>
           </div>
-          <p className="rise mt-4 text-sm text-[#575b69]" style={d(320)}>Tanpa kartu kredit · Bayar pakai QRIS, VA atau e-wallet</p>
+          <p className="rise mt-4 text-sm text-[#575b69]" style={d(320)}>Tanpa kartu kredit saat trial · Bayar pakai QRIS, VA atau e-wallet</p>
         </div>
         <HeroMocks />
       </section>
@@ -159,7 +159,7 @@ export default function LandingPage() {
         <ol className="relative grid gap-8 md:grid-cols-3 md:gap-6">
           {STEPS.map((s, i) => (
             <li key={s.title} className="relative text-center">
-              <span className="relative mx-auto grid size-10 place-items-center rounded-full bg-primary font-semibold text-white ring-8 ring-white">{i + 1}</span>
+              <span className="relative mx-auto grid size-10 place-items-center rounded-full bg-primary font-semibold text-white ring-8 ring-white" aria-hidden>{i + 1}</span>
               <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
               <p className="mx-auto mt-2 max-w-xs text-muted">{s.text}</p>
             </li>

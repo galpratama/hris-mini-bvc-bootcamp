@@ -22,7 +22,7 @@ function Tile({ title, text, children, className = "", delay = 0 }: { title: str
 const PEOPLE = [
   { i: "BS", n: "Budi S.", t: "Tahunan · 2 hari", g: "from-violet to-primary" },
   { i: "SP", n: "Sari P.", t: "Sakit · 1 hari", g: "from-pink to-violet" },
-  { i: "DW", n: "Dimas W.", t: "Izin · 1 hari", g: "from-primary-line to-violet" },
+  { i: "DW", n: "Dimas W.", t: "Izin tidak dibayar · 1 hari", g: "from-primary-line to-violet" },
 ];
 
 export function Bento() {

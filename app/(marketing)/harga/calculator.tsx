@@ -15,9 +15,11 @@ export function PriceCalculator() {
     setPeople(v);
     setDraft(String(v));
   };
-  const commit = () => set(Number(draft) || 1);
   const n = Number(draft);
-  const invalid = draft.trim() === "" || !Number.isFinite(n) || n < 1;
+  const empty = draft.trim() === "" || !Number.isFinite(n) || n < 1;
+  const tooMany = !empty && n > MAX;
+  const invalid = empty || tooMany;
+  const commit = () => (empty ? setDraft(String(people)) : set(n));
   const [spoken, setSpoken] = useState(people);
   useEffect(() => {
     const t = setTimeout(() => setSpoken(people), 500);
@@ -39,6 +41,7 @@ export function PriceCalculator() {
             max={MAX}
             value={people}
             onChange={(e) => set(Number(e.target.value))}
+            aria-valuetext={`${people} karyawan`}
             className="range h-2 flex-1 cursor-pointer accent-primary"
           />
           <input
@@ -62,7 +65,7 @@ export function PriceCalculator() {
           />
         </div>
         <p id="people-hint" className={`mt-3 text-sm ${invalid ? "text-bad" : "text-[#575b69]"}`}>
-          {invalid ? `Isi minimal 1 karyawan. Harga di samping masih untuk ${people} karyawan.` : people < MIN_SEATS ? `Tagihan minimal ${MIN_SEATS} karyawan, jadi dihitung ${MIN_SEATS}.` : "Hanya karyawan aktif yang dihitung."}
+          {empty ? `Isi minimal 1 karyawan. Harga di samping masih untuk ${people} karyawan.` : tooMany ? `Maksimal ${MAX} karyawan di kalkulator. Harga di samping untuk ${MAX} karyawan.` : people < MIN_SEATS ? `Tagihan minimal ${MIN_SEATS} karyawan, jadi dihitung ${MIN_SEATS}.` : "Hanya karyawan aktif yang dihitung."}
         </p>
       </div>
       <p aria-live="polite" className="sr-only">

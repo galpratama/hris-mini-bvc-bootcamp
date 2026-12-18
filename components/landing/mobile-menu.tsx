@@ -46,6 +46,15 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
     ref.current?.removeAttribute("open");
     setOpen(false);
   };
+  const go = (href: string) => {
+    close();
+    const [path, hash] = href.split("#");
+    if (!hash || (path || "/") !== pathname) return;
+    const target = document.getElementById(hash);
+    if (!target) return;
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  };
 
   return (
     <details key={pathname} ref={ref} onToggle={(e) => setOpen(e.currentTarget.open)} className="group relative md:hidden">
@@ -54,7 +63,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
       </summary>
       <nav aria-label="Navigasi" className="absolute right-0 mt-2 grid w-52 gap-1 rounded-2xl border border-line bg-white p-2 shadow-xl">
         {items.map((n) => (
-          <Link key={n.href} href={n.href} onClick={close} className="flex min-h-11 items-center rounded-xl px-3 outline-none hover:bg-page focus-visible:ring-2 focus-visible:ring-primary">{n.label}</Link>
+          <Link key={n.href} href={n.href} onClick={() => go(n.href)} className="flex min-h-11 items-center rounded-xl px-3 outline-none hover:bg-page focus-visible:ring-2 focus-visible:ring-primary">{n.label}</Link>
         ))}
         <Link href="/daftar" onClick={close} className="btn-primary mt-1 rounded-xl">{TRY_FREE}</Link>
       </nav>

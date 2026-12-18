@@ -236,7 +236,11 @@ html {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
-  .js [data-reveal]:not([data-in]) { opacity: 1; transform: none; }
+  .js [data-reveal]:not([data-in]),
+  .js .after-line,
+  .js [data-reveal] .pop { opacity: 1; transform: none; }
+  .js .step-line { transform: none; }
+  .js [data-reveal] .mini-draw { stroke-dashoffset: 0; }
 }
 
 @media print {
