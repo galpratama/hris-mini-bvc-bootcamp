@@ -193,7 +193,7 @@ html {
     translate 0.35s var(--ease-out-soft),
     box-shadow 0.35s var(--ease-out-soft);
 }
-@media (hover: hover) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .lift:hover {
     translate: 0 -4px;
     box-shadow: 0 28px 50px -30px rgba(59, 59, 227, 0.45);
@@ -224,8 +224,16 @@ html {
 }
 
 @media print {
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js .after-line,
+  .js .pop {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .js .step-line {
+    transform: none !important;
+  }
+  .js .mini-draw {
+    stroke-dashoffset: 0 !important;
   }
 }

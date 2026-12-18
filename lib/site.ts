@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { MIN_SEATS } from "@/lib/billing";
+
+export const TEAM_SIZE = `${MIN_SEATS}–200`;
 
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 
-export const SITE_URL = (process.env.APP_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")).replace(/\/$/, "");
+const rawUrl = process.env.APP_URL || (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000");
+
+export const SITE_URL = (/^https?:\/\//.test(rawUrl) ? rawUrl : `https://${rawUrl}`).replace(/\/$/, "");
 if (process.env.NODE_ENV === "production" && SITE_URL.includes("localhost")) {
   console.warn("[site] APP_URL belum di-set: canonical, sitemap dan JSON-LD akan memakai localhost.");
 }
@@ -10,7 +15,7 @@ if (process.env.NODE_ENV === "production" && SITE_URL.includes("localhost")) {
 export const SITE_NAME = "HRIS Mini";
 export const SITE_TAGLINE = "Aplikasi pengajuan cuti karyawan";
 export const SITE_DESCRIPTION =
-  "Aplikasi pengajuan cuti karyawan untuk tim 5–200 orang. Karyawan mengajukan cuti dari HP, atasan menyetujui dalam satu klik, saldo cuti terhitung otomatis.";
+  `Aplikasi pengajuan cuti karyawan untuk tim ${TEAM_SIZE} orang. Karyawan mengajukan cuti dari HP, atasan menyetujui dalam satu klik, saldo cuti terhitung otomatis.`;
 
 export const OG_IMAGE_ALT = `${SITE_NAME}: aplikasi pengajuan cuti karyawan. Approval satu klik, saldo cuti otomatis.`;
 

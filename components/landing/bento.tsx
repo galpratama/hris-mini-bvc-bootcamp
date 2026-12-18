@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ANNUAL_QUOTA } from "@/lib/leave";
+import { LEFT } from "@/components/landing/hero-mocks";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 const pd = (ms: number) => ({ "--pd": `${ms}ms` }) as CSSProperties;
@@ -45,7 +46,7 @@ export function Bento() {
       <Tile className="md:col-span-2" delay={120} title="Saldo otomatis" text={`${ANNUAL_QUOTA} hari per tahun. Dicek saat mengajukan, dicek ulang saat disetujui. Tidak bisa minus.`}>
         <div className="w-full max-w-xs rounded-2xl border border-line bg-white p-4 shadow-sm">
           <p className="text-xs text-muted">Saldo tersisa</p>
-          <p className="text-2xl font-bold tracking-tight">9 <span className="text-sm font-medium text-muted">hari</span></p>
+          <p className="text-2xl font-bold tracking-tight">{LEFT} <span className="text-sm font-medium text-muted">hari</span></p>
           <svg viewBox="0 0 200 60" className="mt-2 w-full">
             <path className="mini-draw" pathLength={1} d="M0 8 L40 8 L40 18 L95 18 L95 34 L150 34 L150 44 L200 44" fill="none" stroke="#3b3be3" strokeWidth="2.5" strokeLinejoin="round" />
           </svg>

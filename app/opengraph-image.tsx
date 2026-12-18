@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah } from "@/lib/billing";
-import { OG_IMAGE_ALT, SITE_NAME } from "@/lib/site";
+import { PLANS, TRIAL_DAYS, formatRupiah } from "@/lib/billing";
+import { OG_IMAGE_ALT, SITE_NAME, TEAM_SIZE } from "@/lib/site";
 
 export const alt = OG_IMAGE_ALT;
 export const size = { width: 1200, height: 630 };
@@ -11,7 +11,7 @@ const SOFT = "#ecebfd";
 const INK = "#111318";
 
 export default function OpengraphImage() {
-  const chips = [`Gratis ${TRIAL_DAYS} hari`, `Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan`, `Tim ${MIN_SEATS}-200 orang`];
+  const chips = [`Gratis ${TRIAL_DAYS} hari`, `Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan`, `Tim ${TEAM_SIZE} orang`];
 
   return new ImageResponse(
     (

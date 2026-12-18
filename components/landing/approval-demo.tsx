@@ -62,6 +62,7 @@ export function ApprovalDemo() {
 
   return (
     <div ref={ref} role="group" aria-label="Contoh persetujuan cuti" className="relative">
+      <p aria-live="polite" className="sr-only">{approved ? `Contoh: cuti disetujui, sisa saldo ${balance} hari.` : ""}</p>
       <div ref={cardRef} tabIndex={-1} className="glass-card p-5 outline-none sm:p-6">
         <span className="mb-4 inline-flex rounded-full bg-page px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase">Contoh tampilan</span>
         <div className="flex items-start justify-between gap-4">
@@ -73,7 +74,6 @@ export function ApprovalDemo() {
             </div>
           </div>
           <span
-            aria-live="polite"
             className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-500 ${
               approved ? "bg-ok-soft text-ok-ink" : "bg-[#fff4d6] text-[#8a5a00]"
             }`}
@@ -98,15 +98,15 @@ export function ApprovalDemo() {
         </dl>
         <p className="mt-4 text-sm text-muted">“Pulang kampung, acara keluarga.”</p>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
-          <p aria-live="polite" className="text-sm">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+          <p className="text-sm">
             Sisa saldo{" "}
             <b className={`tabular-nums transition-colors ${approved ? "text-primary" : ""}`}>{balance}</b> hari
           </p>
           <div aria-hidden className="flex gap-2">
-            <span className="btn-bad pointer-events-none">Tolak</span>
+            <span className="btn-bad pointer-events-none whitespace-nowrap">Tolak</span>
             <span
-              className={`btn pointer-events-none border-ok text-white transition-all duration-300 ${
+              className={`btn pointer-events-none whitespace-nowrap border-ok text-white transition-all duration-300 ${
                 phase === "approving" ? "scale-95 bg-ok/80" : "bg-ok"
               }`}
             >

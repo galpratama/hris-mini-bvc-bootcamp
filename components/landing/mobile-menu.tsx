@@ -12,7 +12,10 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
 
   useEffect(() => {
     if (!open) return;
-    const close = () => ref.current?.removeAttribute("open");
+    const close = () => {
+      ref.current?.removeAttribute("open");
+      setOpen(false);
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       close();
@@ -29,11 +32,14 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
     };
   }, [open]);
 
-  const close = () => ref.current?.removeAttribute("open");
+  const close = () => {
+    ref.current?.removeAttribute("open");
+    setOpen(false);
+  };
 
   return (
     <details key={pathname} ref={ref} onToggle={(e) => setOpen(e.currentTarget.open)} className="group relative md:hidden">
-      <summary aria-label="Buka menu" className="btn-outline list-none rounded-full px-3 [&::-webkit-details-marker]:hidden">
+      <summary aria-label="Menu" className="btn-outline list-none rounded-full px-3 [&::-webkit-details-marker]:hidden">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </summary>
       <nav aria-label="Menu" className="absolute right-0 mt-2 grid w-52 gap-1 rounded-2xl border border-line bg-white p-2 shadow-xl">

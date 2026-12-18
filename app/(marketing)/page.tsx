@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { TEAM_SIZE, pageMetadata } from "@/lib/site";
 import { PLANS, TRIAL_DAYS, formatRupiah } from "@/lib/billing";
 import dashboardShot from "@/public/landing/dashboard.jpg";
 import { BrowserShot, Eyebrow, Faq, Section, SectionTitle } from "@/components/marketing";
@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
   title: "HRIS Mini · Aplikasi pengajuan cuti karyawan online",
   absoluteTitle: true,
   description:
-    `Aplikasi cuti karyawan untuk tim 5–200 orang: pengajuan dari HP, approval atasan satu klik, saldo cuti terhitung otomatis. Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan, gratis ${TRIAL_DAYS} hari.`,
+    `Aplikasi cuti karyawan untuk tim ${TEAM_SIZE} orang: pengajuan dari HP, approval atasan satu klik, saldo cuti terhitung otomatis. Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan, gratis ${TRIAL_DAYS} hari.`,
   path: "/",
 });
 
@@ -62,7 +62,7 @@ export default function LandingPage() {
         <div aria-hidden className="grid-lines pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="rise" style={d(0)}>
-            <Eyebrow>Aplikasi cuti untuk tim 5–200 orang</Eyebrow>
+            <Eyebrow>Aplikasi cuti untuk tim {TEAM_SIZE} orang</Eyebrow>
           </p>
           <h1 className="rise mt-6 text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl" style={d(80)}>
             Cuti karyawan beres dalam <span className="accent">satu klik</span>, bukan sepuluh chat.

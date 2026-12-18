@@ -2,7 +2,7 @@ import { BILLING_FAQ } from "@/components/marketing";
 import { FEATURES } from "@/components/pricing";
 import { GRACE_DAYS, MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah, quote } from "@/lib/billing";
 import { ANNUAL_QUOTA } from "@/lib/leave";
-import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, TEAM_SIZE, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -19,13 +19,13 @@ function body() {
 
   return `# ${SITE_NAME}
 
-> ${SITE_NAME} adalah aplikasi web (SaaS) asal Indonesia untuk pengajuan cuti karyawan, approval atasan, dan perhitungan saldo cuti otomatis, untuk perusahaan dengan 5–200 karyawan. Harga ${formatRupiah(m)} per karyawan per bulan (bulanan) atau ${formatRupiah(y)} per karyawan per bulan (tahunan), minimal ${MIN_SEATS} karyawan, gratis ${TRIAL_DAYS} hari tanpa kartu kredit.
+> ${SITE_NAME} adalah aplikasi web (SaaS) asal Indonesia untuk pengajuan cuti karyawan, approval atasan, dan perhitungan saldo cuti otomatis, untuk perusahaan dengan ${TEAM_SIZE} karyawan. Harga ${formatRupiah(m)} per karyawan per bulan (bulanan) atau ${formatRupiah(y)} per karyawan per bulan (tahunan), minimal ${MIN_SEATS} karyawan, gratis ${TRIAL_DAYS} hari tanpa kartu kredit.
 
 ${SITE_DESCRIPTION} Seluruh antarmuka berbahasa Indonesia. Pembayaran dalam Rupiah lewat Midtrans (QRIS, virtual account bank, e-wallet, kartu).
 
 ## Untuk siapa
 
-- Perusahaan, startup dan UMKM di Indonesia dengan 5–200 karyawan.
+- Perusahaan, startup dan UMKM di Indonesia dengan ${TEAM_SIZE} karyawan.
 - Tim HR atau admin yang masih mencatat cuti lewat chat, kertas, atau spreadsheet.
 - Atasan yang perlu menyetujui cuti timnya dengan cepat dari HP.
 

@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import { GRACE_DAYS, MIN_SEATS, TRIAL_DAYS } from "@/lib/billing";
 
 export function BrowserShot({ src, alt, priority = false }: { src: StaticImageData; alt: string; priority?: boolean }) {
   return (
@@ -70,13 +71,13 @@ export function Faq({ items }: { items: readonly { q: string; a: string }[] }) {
 export const BILLING_FAQ = [
   {
     id: "trial",
-    q: "Apakah benar gratis 14 hari?",
-    a: "Ya. Semua fitur bisa dipakai selama 14 hari sejak perusahaan didaftarkan, tanpa kartu kredit. Setelah itu kamu memilih paket bulanan atau tahunan dari menu Tagihan.",
+    q: `Apakah benar gratis ${TRIAL_DAYS} hari?`,
+    a: `Ya. Semua fitur bisa dipakai selama ${TRIAL_DAYS} hari sejak perusahaan didaftarkan, tanpa kartu kredit. Setelah itu kamu memilih paket bulanan atau tahunan dari menu Tagihan.`,
   },
   {
     id: "billing",
     q: "Bagaimana tagihan dihitung?",
-    a: "Jumlah karyawan aktif saat tagihan dibuat dikali harga per karyawan, minimal 5 karyawan. Karyawan yang dinonaktifkan tidak ditagih.",
+    a: `Jumlah karyawan aktif saat tagihan dibuat dikali harga per karyawan, minimal ${MIN_SEATS} karyawan. Karyawan yang dinonaktifkan tidak ditagih.`,
   },
   {
     id: "midterm",
@@ -91,7 +92,7 @@ export const BILLING_FAQ = [
   {
     id: "late",
     q: "Kalau telat bayar?",
-    a: "Ada masa tenggang 7 hari dan aplikasi tetap bisa dipakai. Setelah itu akun dibatasi: data tetap bisa dilihat, tapi pengajuan cuti baru dikunci sampai tagihan lunas. Data tidak pernah dihapus karena telat bayar.",
+    a: `Ada masa tenggang ${GRACE_DAYS} hari dan aplikasi tetap bisa dipakai. Setelah itu akun dibatasi: data tetap bisa dilihat, tapi pengajuan cuti baru dikunci sampai tagihan lunas. Data tidak pernah dihapus karena telat bayar.`,
   },
   {
     id: "cancel",

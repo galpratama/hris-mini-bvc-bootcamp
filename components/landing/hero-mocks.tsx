@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { ANNUAL_QUOTA } from "@/lib/leave";
 
-const USED = 3;
-const LEFT = ANNUAL_QUOTA - USED;
+export const USED = 3;
+export const LEFT = ANNUAL_QUOTA - USED;
 
 const style = (vars: Record<string, string>) => vars as CSSProperties;
 
@@ -60,7 +60,7 @@ export function HeroMocks() {
         >
           <div className="flex items-center justify-between">
             <p className="font-semibold">Saldo cuti tahunan</p>
-            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-medium text-primary">2026</span>
+            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-medium text-primary">{new Date().getFullYear()}</span>
           </div>
           <div className="relative mx-auto mt-4 size-40">
             <svg viewBox="0 0 36 36" className="size-full -rotate-90">
