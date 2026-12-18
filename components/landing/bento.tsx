@@ -75,7 +75,7 @@ export function Bento() {
       </Tile>
 
       <Tile className="md:col-span-3" delay={180} title="Surat dokter tetap privat" text="Lampiran cuti sakit cuma bisa dibuka karyawan itu dan atasannya. Rekan kerja hanya melihat “Cuti”.">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <div className="pop rounded-2xl border border-line bg-white p-4 shadow-sm" style={pd(300)}>
             <div className="h-2 w-24 rounded bg-page" />
             <div className="mt-2 h-2 w-16 rounded bg-page" />

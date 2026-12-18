@@ -8,7 +8,6 @@ const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const SOFTWARE_ID = `${SITE_URL}/#software`;
 
-/** Renders schema.org JSON-LD. An array becomes one `@graph`. `<` is escaped to prevent script injection. */
 export function JsonLd({ data }: { data: Node | Node[] }) {
   const doc = Array.isArray(data)
     ? { "@context": "https://schema.org", "@graph": data }
@@ -136,7 +135,6 @@ export function webPageLd({ name, description, path }: { name: string; descripti
   };
 }
 
-/** Organization + WebSite. Mount once in app/(marketing)/layout.tsx. */
 export function MarketingSiteJsonLd() {
   return <JsonLd data={[organizationLd(), webSiteLd()]} />;
 }

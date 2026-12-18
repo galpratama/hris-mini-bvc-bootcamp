@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 
-// Bump when marketing copy or legal pages change.
 const MARKETING_UPDATED = new Date("2026-12-18");
 
 export default function sitemap(): MetadataRoute.Sitemap {

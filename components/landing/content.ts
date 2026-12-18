@@ -4,7 +4,6 @@ import { ANNUAL_QUOTA } from "@/lib/leave";
 
 const rp = (n: number) => `Rp${n.toLocaleString("id-ID")}`;
 
-/** Landing FAQ. The first answers are written so AI search can quote them as-is. */
 export const LANDING_FAQ = [
   {
     q: "Apa itu HRIS Mini?",

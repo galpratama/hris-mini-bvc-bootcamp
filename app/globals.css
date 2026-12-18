@@ -27,7 +27,7 @@ body {
 }
 
 @utility btn {
-  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-soft disabled:opacity-60;
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60;
 }
 
 @utility btn-primary {
@@ -46,7 +46,6 @@ body {
   @apply btn border-bad bg-white text-bad hover:bg-bad-soft;
 }
 
-/* ---------- Marketing ---------- */
 
 @theme {
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
@@ -93,7 +92,6 @@ html {
   mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 40%, transparent 100%);
 }
 
-/* Hero entrance: pure CSS so it works before hydration. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
@@ -128,7 +126,6 @@ html {
   animation-delay: var(--d, 0ms);
 }
 
-/* Scroll reveal. Hidden only when JS runs (html.js) and the observer has not seen it yet. */
 .js [data-reveal]:not([data-in]) {
   opacity: 0;
   transform: translateY(24px);
@@ -140,7 +137,6 @@ html {
   transition-delay: var(--d, 0ms);
 }
 
-/* Before → after: the old way gets crossed out, then the new way appears. */
 .strike {
   background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px;
   transition: background-size 0.7s var(--ease-out-soft) 0.35s, color 0.4s ease 0.35s;
@@ -148,9 +144,11 @@ html {
 [data-in] .strike {
   background-size: 100% 1.5px;
 }
-.after-line {
+.js .after-line {
   opacity: 0;
   transform: translateY(6px);
+}
+.after-line {
   transition: opacity 0.5s ease 0.9s, transform 0.5s var(--ease-out-soft) 0.9s;
 }
 [data-in] .after-line {
@@ -158,9 +156,10 @@ html {
   transform: none;
 }
 
-/* Steps: connector fills as the section enters. */
-.step-line {
+.js .step-line {
   transform: scaleX(0);
+}
+.step-line {
   transform-origin: left;
   transition: transform 1.4s var(--ease-out-soft) 0.2s;
 }
@@ -168,7 +167,6 @@ html {
   transform: scaleX(1);
 }
 
-/* Bento minis: animate their own content once visible. */
 .js [data-reveal] .mini-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -189,7 +187,10 @@ html {
 }
 
 .lift {
-  transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft);
+  transition:
+    opacity 0.7s var(--ease-out-soft) var(--d, 0ms),
+    transform 0.35s var(--ease-out-soft),
+    box-shadow 0.35s var(--ease-out-soft);
 }
 @media (hover: hover) {
   .lift:hover {
@@ -198,7 +199,6 @@ html {
   }
 }
 
-/* FAQ: smooth height where supported. */
 .faq details::details-content {
   block-size: 0;
   overflow: hidden;

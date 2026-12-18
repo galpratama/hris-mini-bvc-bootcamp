@@ -36,12 +36,12 @@ const MORE_FEATURES = [
 const STEPS = [
   { title: "Daftarkan perusahaan", text: "Isi nama perusahaan, nama dan email. Kurang dari 2 menit, langsung masuk sebagai admin." },
   { title: "Tambah karyawan & atasan", text: "Buatkan akun untuk tim dan tentukan siapa atasan masing-masing." },
-  { title: "Tim mulai mengajukan cuti", text: "Karyawan mengajukan dari HP, atasan menyetujui, saldo langsung terupdate." },
+  { title: "Tim mulai mengajukan cuti", text: "Karyawan mengajukan dari HP, atasan menyetujui, saldo langsung diperbarui." },
 ];
 
 const SECURITY = [
   { title: "Data tiap perusahaan terpisah", text: "Diuji otomatis supaya data satu perusahaan tidak bisa dibuka perusahaan lain." },
-  { title: "Password di-hash", text: "Password tidak pernah disimpan mentah, dan percobaan login yang salah dibatasi." },
+  { title: "Password tidak disimpan mentah", text: "Password diacak satu arah (hash) sebelum disimpan, dan percobaan login yang salah dibatasi." },
   { title: "Akses dicek di server", text: "Setiap halaman dan setiap aksi dicek di server, bukan cuma disembunyikan di tampilan." },
   { title: "Server di Asia", text: "Server dan database ada di region Tokyo supaya tetap cepat dari Indonesia." },
 ];
@@ -57,7 +57,6 @@ export default function LandingPage() {
         ]}
       />
 
-      {/* Hero */}
       <section className="hero-glow relative overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-40">
         <div aria-hidden className="grid-lines pointer-events-none absolute inset-0" />
         <div className="relative mx-auto max-w-4xl text-center">
@@ -81,7 +80,6 @@ export default function LandingPage() {
         <HeroMocks />
       </section>
 
-      {/* Before / after */}
       <Section className="bg-white">
         <SectionTitle eyebrow="Sebelum & sesudah" title={<>Yang <span className="accent">hilang</span> setelah pakai HRIS Mini</>} center />
         <div className="grid gap-4 md:grid-cols-3">
@@ -97,7 +95,6 @@ export default function LandingPage() {
         </div>
       </Section>
 
-      {/* Features */}
       <Section id="fitur" className="bg-[#fbfaff]">
         <SectionTitle
           eyebrow="Fitur"
@@ -116,7 +113,6 @@ export default function LandingPage() {
         </div>
       </Section>
 
-      {/* Approval demo */}
       <Section className="relative overflow-hidden bg-white">
         <div aria-hidden className="pointer-events-none absolute -right-40 top-10 size-[28rem] rounded-full bg-pink/25 blur-3xl" />
         <div className="relative grid items-center gap-12 lg:grid-cols-2">
@@ -141,7 +137,6 @@ export default function LandingPage() {
         </div>
       </Section>
 
-      {/* Real product */}
       <Section className="bg-[#fbfaff]">
         <SectionTitle
           eyebrow="Produk asli"
@@ -154,7 +149,6 @@ export default function LandingPage() {
         </div>
       </Section>
 
-      {/* Steps */}
       <Section className="bg-white">
         <SectionTitle eyebrow="Cara mulai" title={<>Mulai dalam <span className="accent">3 langkah</span></>} center />
         <ol data-reveal className="relative grid gap-8 md:grid-cols-3 md:gap-6">
@@ -171,7 +165,6 @@ export default function LandingPage() {
         </ol>
       </Section>
 
-      {/* Security */}
       <Section className="bg-[#fbfaff]">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div data-reveal>
@@ -195,25 +188,23 @@ export default function LandingPage() {
         </div>
       </Section>
 
-      {/* Pricing */}
       <Section id="harga" className="bg-white">
         <SectionTitle eyebrow="Harga" title={<>Harga <span className="accent">sederhana</span>, sesuai jumlah karyawan</>} lead={TRIAL_LINE} center />
         <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
           <div data-reveal>
             <PlanCard cycle="monthly">
-              <Link href="/daftar" className="btn-outline w-full">Coba gratis 14 hari</Link>
+              <Link href="/daftar" aria-label="Coba gratis 14 hari, paket bulanan" className="btn-outline w-full">Coba gratis 14 hari</Link>
             </PlanCard>
           </div>
           <div data-reveal style={d(120)}>
             <PlanCard cycle="yearly" highlight>
-              <Link href="/daftar" className="btn-primary w-full">Coba gratis 14 hari</Link>
+              <Link href="/daftar" aria-label="Coba gratis 14 hari, paket tahunan" className="btn-primary w-full">Coba gratis 14 hari</Link>
             </PlanCard>
           </div>
         </div>
-        <p className="mt-8 text-center"><Link href="/harga" className="font-semibold text-primary hover:underline">Hitung biaya untuk timmu →</Link></p>
+        <p className="mt-8 text-center"><Link href="/harga" className="font-semibold text-primary hover:underline">Hitung biaya untuk timmu <span aria-hidden>→</span></Link></p>
       </Section>
 
-      {/* FAQ */}
       <Section id="faq" className="bg-[#fbfaff]">
         <SectionTitle eyebrow="FAQ" title={<>Pertanyaan yang sering <span className="accent">muncul</span></>} center />
         <div data-reveal className="mx-auto max-w-3xl">
@@ -221,7 +212,6 @@ export default function LandingPage() {
         </div>
       </Section>
 
-      {/* CTA */}
       <section className="px-4 pb-20 sm:px-6">
         <div data-reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[#16134a] px-6 py-14 text-center text-white sm:px-12 sm:py-20">
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_0%,rgba(123,92,255,.55),transparent_70%),radial-gradient(35%_45%_at_85%_100%,rgba(246,168,216,.35),transparent_70%)]" />

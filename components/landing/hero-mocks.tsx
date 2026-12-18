@@ -2,14 +2,12 @@ import type { CSSProperties } from "react";
 
 const style = (vars: Record<string, string>) => vars as CSSProperties;
 
-/** A product-like preview built from HTML/SVG, so it stays sharp and can animate. Purely decorative. */
 export function HeroMocks() {
   return (
     <div aria-hidden className="relative mx-auto mt-14 max-w-5xl [perspective:1600px] sm:mt-16">
       <div className="pointer-events-none absolute inset-x-10 -top-10 bottom-0 rounded-full bg-gradient-to-b from-violet/25 via-pink/20 to-transparent blur-3xl" />
 
       <div className="relative grid items-end gap-4 [perspective:1400px] sm:grid-cols-[1.1fr_1fr_1.1fr] sm:gap-0">
-        {/* Left: requests trend */}
         <div
           className="hero-card glass-card relative z-0 hidden p-5 sm:block sm:-mr-6"
           style={style({ "--d": "450ms", "--tilt": "rotateY(16deg) rotateX(6deg)" })}
@@ -52,7 +50,6 @@ export function HeroMocks() {
           </div>
         </div>
 
-        {/* Center: balance ring, the number every employee cares about */}
         <div
           className="hero-card glass-card relative z-10 p-6 sm:-mb-6"
           style={style({ "--d": "300ms", "--tilt": "none" })}
@@ -93,7 +90,6 @@ export function HeroMocks() {
           </ul>
         </div>
 
-        {/* Right: request status breakdown */}
         <div
           className="hero-card glass-card relative z-0 hidden p-5 sm:block sm:-ml-6"
           style={style({ "--d": "600ms", "--tilt": "rotateY(-16deg) rotateX(6deg)" })}

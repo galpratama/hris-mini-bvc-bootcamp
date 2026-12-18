@@ -7,11 +7,6 @@ type Phase = "pending" | "approving" | "approved";
 const START = 12;
 const DAYS = 3;
 
-/**
- * Shows what an approver sees, then plays the one-click approval once:
- * status flips to Disetujui and the balance counts down 12 → 9.
- * That is the product's core promise, so this is the one animation that "acts".
- */
 export function ApprovalDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("pending");
@@ -35,6 +30,10 @@ export function ApprovalDemo() {
         timers.push(window.setTimeout(() => setBalance(START - i), 1500 + i * 180));
       }
     };
+    if (!("IntersectionObserver" in window)) {
+      play();
+      return () => timers.forEach(clearTimeout);
+    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -59,7 +58,7 @@ export function ApprovalDemo() {
   const approved = phase === "approved";
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} role="group" aria-label="Contoh persetujuan cuti" className="relative">
       <div className="glass-card p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -100,7 +99,7 @@ export function ApprovalDemo() {
             Sisa saldo{" "}
             <b className={`tabular-nums transition-colors ${approved ? "text-primary" : ""}`}>{balance}</b> hari
           </p>
-          <div className="flex gap-2">
+          <div aria-hidden className="flex gap-2">
             <span className="btn-bad pointer-events-none">Tolak</span>
             <span
               className={`btn pointer-events-none border-ok text-white transition-all duration-300 ${
@@ -115,9 +114,9 @@ export function ApprovalDemo() {
 
       <button
         type="button"
-        onClick={replay}
-        disabled={!approved}
-        className="mt-3 text-sm font-medium text-muted transition hover:text-primary disabled:invisible"
+        onClick={() => approved && replay()}
+        aria-disabled={!approved}
+        className={`mt-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition hover:text-primary ${approved ? "" : "opacity-0"}`}
       >
         ↻ Putar ulang
       </button>

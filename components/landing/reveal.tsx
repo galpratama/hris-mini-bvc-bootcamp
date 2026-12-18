@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
-/**
- * One IntersectionObserver for the whole page. Every element with
- * `data-reveal` gets `data-in` the first time it scrolls into view,
- * and CSS in globals.css handles the rest. Runs once per element.
- */
 export function RevealObserver() {
+  const pathname = usePathname();
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])");
     if (!("IntersectionObserver" in window)) {
@@ -26,9 +23,8 @@ export function RevealObserver() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
   return null;
 }
 
-/** Adds `js` to <html> before first paint so hidden reveal states never flash for no-JS users. */
 export const JS_FLAG_SCRIPT = "document.documentElement.classList.add('js')";
