@@ -3,10 +3,10 @@ import { db } from "@/db";
 import { loginFailures } from "@/db/schema";
 
 const WINDOW_MS = 15 * 60 * 1000;
-const MAX_PER_USERNAME_AND_IP = 5;
-const MAX_PER_USERNAME = 30;
+const MAX_PER_EMAIL_AND_IP = 5;
+const MAX_PER_EMAIL = 30;
 
-const keys = (username: string, ip: string) => ({ user: `u:${username}`, userIp: `ui:${username}|${ip}` });
+const keys = (email: string, ip: string) => ({ user: `u:${email}`, userIp: `ui:${email}|${ip}` });
 
 async function countRecent(key: string) {
   const [row] = await db
@@ -16,19 +16,19 @@ async function countRecent(key: string) {
   return row.n;
 }
 
-export async function isLocked(username: string, ip: string) {
-  const k = keys(username, ip);
+export async function isLocked(email: string, ip: string) {
+  const k = keys(email, ip);
   const [userIp, user] = await Promise.all([countRecent(k.userIp), countRecent(k.user)]);
-  return userIp >= MAX_PER_USERNAME_AND_IP || user >= MAX_PER_USERNAME;
+  return userIp >= MAX_PER_EMAIL_AND_IP || user >= MAX_PER_EMAIL;
 }
 
-export async function recordFailure(username: string, ip: string) {
-  const k = keys(username, ip);
+export async function recordFailure(email: string, ip: string) {
+  const k = keys(email, ip);
   const at = Date.now();
   await db.delete(loginFailures).where(lt(loginFailures.at, at - WINDOW_MS));
   await db.insert(loginFailures).values([{ key: k.userIp, at }, { key: k.user, at }]);
 }
 
-export async function clearFailures(username: string, ip: string) {
-  await db.delete(loginFailures).where(eq(loginFailures.key, keys(username, ip).userIp));
+export async function clearFailures(email: string, ip: string) {
+  await db.delete(loginFailures).where(eq(loginFailures.key, keys(email, ip).userIp));
 }

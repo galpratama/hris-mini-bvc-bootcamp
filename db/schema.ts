@@ -1,15 +1,33 @@
-import { blob, integer, sqliteTable, text, type AnySQLiteColumn } from "drizzle-orm/sqlite-core";
+import { blob, index, integer, sqliteTable, text, type AnySQLiteColumn } from "drizzle-orm/sqlite-core";
 import type { LeaveStatus, LeaveType } from "../lib/leave";
 
-export const users = sqliteTable("users", {
+export type Role = "admin" | "employee";
+
+export const companies = sqliteTable("companies", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),
-  username: text("username").notNull().unique(),
-  passwordHash: text("password_hash").notNull(),
-  jobTitle: text("job_title").notNull(),
-  department: text("department").notNull(),
-  managerId: integer("manager_id").references((): AnySQLiteColumn => users.id),
+  ownerUserId: integer("owner_user_id"),
+  createdAt: text("created_at").notNull(),
 });
+
+export const users = sqliteTable(
+  "users",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    companyId: integer("company_id")
+      .notNull()
+      .references(() => companies.id),
+    name: text("name").notNull(),
+    email: text("email").notNull().unique(),
+    passwordHash: text("password_hash").notNull(),
+    role: text("role").$type<Role>().notNull().default("employee"),
+    active: integer("active", { mode: "boolean" }).notNull().default(true),
+    jobTitle: text("job_title").notNull(),
+    department: text("department").notNull(),
+    managerId: integer("manager_id").references((): AnySQLiteColumn => users.id),
+  },
+  (t) => [index("users_company_idx").on(t.companyId)],
+);
 
 export const sessions = sqliteTable("sessions", {
   id: text("id").primaryKey(),
@@ -49,4 +67,5 @@ export const loginFailures = sqliteTable("login_failures", {
 });
 
 export type User = typeof users.$inferSelect;
+export type Company = typeof companies.$inferSelect;
 export type LeaveRequest = typeof leaveRequests.$inferSelect;

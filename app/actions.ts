@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { leaveRequests, users } from "@/db/schema";
+import { companies, leaveRequests, users } from "@/db/schema";
 import { createSession, deleteSession, requireUser } from "@/lib/auth";
 import { clearFailures, isLocked, recordFailure } from "@/lib/login-guard";
 import { getAnnualUsage, hasOverlap } from "@/lib/data";
@@ -21,35 +21,80 @@ import {
   maternityEnd,
   validateLeave,
 } from "@/lib/leave";
-import { hashPassword, verifyPassword } from "@/lib/password";
+import { MIN_PASSWORD_LENGTH, hashPassword, verifyPassword } from "@/lib/password";
+import { isEmail, isUniqueEmailError, normalizeEmail } from "@/lib/email";
 import { saveUpload } from "@/lib/uploads";
 
-export type FormState = { error?: string; username?: string } | undefined;
+export type FormState = { error?: string; ok?: string; email?: string } | undefined;
 
 const DUMMY_HASH = hashPassword("timing-equalizer");
 
 const text = (formData: FormData, key: string) => String(formData.get(key) ?? "").trim();
 
 export async function login(_: FormState, formData: FormData): Promise<FormState> {
-  const username = text(formData, "username").toLowerCase();
+  const email = normalizeEmail(formData.get("email"));
   const password = String(formData.get("password") ?? "");
-  if (!username || !password) return { error: "Username dan password wajib diisi." };
+  if (!email || !password) return { error: "Email dan password wajib diisi." };
 
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "local";
-  if (await isLocked(username, ip)) {
-    return { error: "Terlalu banyak percobaan gagal. Coba lagi 15 menit lagi.", username };
+  if (await isLocked(email, ip)) {
+    return { error: "Terlalu banyak percobaan gagal. Coba lagi 15 menit lagi.", email };
   }
 
-  const [user] = await db.select().from(users).where(eq(users.username, username));
+  const [user] = await db.select().from(users).where(eq(users.email, email));
   const valid = verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
-  if (!user || !valid) {
-    await recordFailure(username, ip);
-    console.warn(`login gagal: akun=${user ? user.username : "(tidak terdaftar)"} ip=${ip}`);
-    return { error: "Username atau password salah.", username };
+  if (!user || !valid || !user.active) {
+    await recordFailure(email, ip);
+    console.warn(`login gagal: user_id=${user ? user.id : "(tidak terdaftar)"} ip=${ip}`);
+    return { error: "Email atau password salah.", email };
   }
 
-  await clearFailures(username, ip);
+  await clearFailures(email, ip);
   await createSession(user.id);
+  redirect("/");
+}
+
+export async function signup(_: FormState, formData: FormData): Promise<FormState> {
+  const companyName = text(formData, "company");
+  const name = text(formData, "name");
+  const jobTitle = text(formData, "jobTitle") || "Pemilik";
+  const email = normalizeEmail(formData.get("email"));
+  const password = String(formData.get("password") ?? "");
+
+  if (companyName.length < 2 || companyName.length > 100) return { error: "Nama perusahaan 2–100 karakter." };
+  if (!name || name.length > 100) return { error: "Nama lengkap wajib diisi, maksimal 100 karakter." };
+  if (jobTitle.length > 100) return { error: "Jabatan maksimal 100 karakter." };
+  if (!isEmail(email)) return { error: "Format email tidak valid." };
+  if (password.length < MIN_PASSWORD_LENGTH) return { error: `Password minimal ${MIN_PASSWORD_LENGTH} karakter.` };
+
+  let userId: number;
+  try {
+    userId = await db.transaction(async (tx) => {
+      const [company] = await tx
+        .insert(companies)
+        .values({ name: companyName, createdAt: new Date().toISOString() })
+        .returning({ id: companies.id });
+      const [user] = await tx
+        .insert(users)
+        .values({
+          companyId: company.id,
+          name,
+          email,
+          passwordHash: hashPassword(password),
+          role: "admin",
+          jobTitle,
+          department: "Manajemen",
+        })
+        .returning({ id: users.id });
+      await tx.update(companies).set({ ownerUserId: user.id }).where(eq(companies.id, company.id));
+      return user.id;
+    });
+  } catch (error) {
+    if (isUniqueEmailError(error)) return { error: "Email ini sudah dipakai." };
+    throw error;
+  }
+
+  await createSession(userId);
   redirect("/");
 }
 
