@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { countActiveEmployees, getCompanyBilling } from "@/lib/data";
 import { listInvoices, syncInvoice } from "@/lib/billing-sync";
@@ -21,6 +22,10 @@ export default async function BillingPage() {
   if (configured) {
     const pending = (await listInvoices(admin.companyId)).filter((i) => i.status === "pending").slice(0, 5);
     await Promise.allSettled(pending.map(syncInvoice));
+    const stillPending = (await listInvoices(admin.companyId)).filter(
+      (i) => i.status === "pending" && pending.some((p) => p.id === i.id),
+    );
+    if (stillPending.length !== pending.length) redirect("/tagihan");
   }
 
   const [company, invoices, activeEmployees] = await Promise.all([
