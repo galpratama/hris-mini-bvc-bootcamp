@@ -12,3 +12,4 @@
 - Tambah `docs/plan-saas-payment-gateway.md`: riset payment gateway (Mayar, DOKU, Midtrans, Xendit) dan rencana fase SaaS multi-tenant + billing.
 - Tambah `docs/prd-multi-tenant.md`: PRD multi-tenant sederhana (company_id di users, login email, daftar perusahaan, admin kelola karyawan, aturan isolasi T1–T10, seed 2 perusahaan, kriteria diterima).
 - PRD multi-tenant v2: terapkan hasil review independen (prosedur pindah Turso tanpa push langsung, pengaman seed --force, cek active di getCurrentUser, aktivasi ulang cek atasan, cek admin di page+action, 404 konsisten, test isolasi dengan DB sementara, race email unik, owner_user_id; T5 disederhanakan, T10 digabung ke T7).
+- Tambah `docs/prd-multi-tenant-visual.html` (artefak "HRIS Mini jadi SaaS"): sebelum/sesudah, demo isolasi interaktif, mockup /login /daftar /karyawan /tagihan, tampilan HP, siklus status langganan, ERD, fase kerja.
