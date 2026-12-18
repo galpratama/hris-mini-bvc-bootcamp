@@ -101,3 +101,32 @@ test("admin terakhir tidak bisa hilang: perubahan yang membuat admin habis dibat
   await assert.rejects(demote(ids.bAdmin), new RegExp(data.LAST_ADMIN_MESSAGE));
   assert.equal(await data.countActiveAdmins(ids.b), 1);
 });
+
+test("pelunasan tagihan: idempoten, memperpanjang paid_until, tidak pernah memundurkannya", async () => {
+  const { db } = await import("./index");
+  const { billingInvoices, companies } = await import("./schema");
+  const { eq } = await import("drizzle-orm");
+  const { markPaid } = await import("../lib/billing-sync");
+  const invoice = (id: string, periodEnd: string) =>
+    db.insert(billingInvoices).values({
+      id, companyId: ids.a, cycle: "monthly", seats: 5, amount: 60_000, periodStart: "2027-01-01T00:00:00.000Z", periodEnd,
+      createdAt: "2026-12-18T00:00:00.000Z", expiresAt: "2026-12-19T00:00:00.000Z",
+    });
+  const paidUntil = async () => (await db.select({ p: companies.paidUntil }).from(companies).where(eq(companies.id, ids.a)))[0].p;
+
+  await invoice("INV-BARU", "2027-02-01T00:00:00.000Z");
+  await invoice("INV-LAMA", "2027-01-15T00:00:00.000Z");
+  await markPaid("INV-BARU");
+  await markPaid("INV-BARU");
+  assert.equal(await paidUntil(), "2027-02-01T00:00:00.000Z");
+  await markPaid("INV-LAMA");
+  assert.equal(await paidUntil(), "2027-02-01T00:00:00.000Z");
+
+  await invoice("INV-TELAT", "2027-03-01T00:00:00.000Z");
+  await db.update(billingInvoices).set({ status: "expired" }).where(eq(billingInvoices.id, "INV-TELAT"));
+  await markPaid("INV-TELAT");
+  assert.equal(await paidUntil(), "2027-03-01T00:00:00.000Z", "pembayaran yang masuk setelah tagihan kedaluwarsa tetap dicatat");
+  const statuses = await db.select({ s: billingInvoices.status }).from(billingInvoices).where(eq(billingInvoices.companyId, ids.a));
+  assert.ok(statuses.every((r) => r.s === "paid"));
+  assert.equal((await db.select({ p: companies.paidUntil }).from(companies).where(eq(companies.id, ids.b)))[0].p, null);
+});

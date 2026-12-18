@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/auth";
 import { countPendingForManager, countSubordinates, getDepartments } from "@/lib/data";
 import { Sidebar } from "./sidebar";
+import { BillingBanner } from "@/components/billing-status";
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await requireUser();
@@ -20,7 +21,10 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         pendingCount={pending}
         departments={departments}
       />
-      <main className="min-w-0 flex-1">{children}</main>
+      <main className="min-w-0 flex-1">
+        <BillingBanner company={user.company} isAdmin={user.role === "admin"} />
+        {children}
+      </main>
     </div>
   );
 }

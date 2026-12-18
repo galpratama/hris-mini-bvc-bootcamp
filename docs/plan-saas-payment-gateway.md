@@ -2,6 +2,8 @@
 
 Status: Draft v1 · 2026-12-17 · Riset harga dan dokumentasi dicek per 17 Des 2026
 
+> **Update 18 Des 2026:** demo memakai **Midtrans Sandbox**, sedangkan Mayar ditunda karena butuh KYC. Implementasi dan harga final ada di [billing-midtrans.md](billing-midtrans.md). Desain adapter di dokumen ini tetap berlaku.
+
 ## Kesimpulan
 
 1. **Mulai dengan Mayar, pakai Invoice API, bukan fitur Membership.** Ini yang paling mudah. Integrasinya cukup 2 panggilan API + 1 webhook, sandbox-nya punya tombol "simulate payment", dan bisa dikerjakan dalam 1–2 hari.

@@ -10,6 +10,7 @@ import { LAST_ADMIN_MESSAGE, countActiveAdmins, countSubordinates, ensureAdminLe
 import { isEmail, isUniqueEmailError, normalizeEmail } from "@/lib/email";
 import { MIN_PASSWORD_LENGTH, hashPassword } from "@/lib/password";
 import type { FormState } from "@/app/actions";
+import { LOCKED_MESSAGE, isBillingLocked } from "@/lib/billing";
 
 const text = (formData: FormData, key: string) => String(formData.get(key) ?? "").trim();
 
@@ -57,6 +58,7 @@ export async function saveEmployee(_: FormState, formData: FormData): Promise<Fo
         if (demotesAdmin) await ensureAdminLeft(tx, admin.companyId);
       });
     } else {
+      if (isBillingLocked(admin.company)) return { error: LOCKED_MESSAGE };
       const password = String(formData.get("password") ?? "");
       if (password.length < MIN_PASSWORD_LENGTH) return { error: `Password awal minimal ${MIN_PASSWORD_LENGTH} karakter.` };
       await db.insert(users).values({ ...fields, companyId: admin.companyId, passwordHash: hashPassword(password) });
@@ -68,7 +70,7 @@ export async function saveEmployee(_: FormState, formData: FormData): Promise<Fo
   }
 
   revalidatePath("/", "layout");
-  redirect(existing?.id === admin.id && role !== "admin" ? "/" : "/karyawan");
+  redirect(existing?.id === admin.id && role !== "admin" ? "/dashboard" : "/karyawan");
 }
 
 export async function resetPassword(_: FormState, formData: FormData): Promise<FormState> {

@@ -123,7 +123,7 @@ export function LeaveForm({ annualAvailable }: { annualAvailable: number }) {
 
           <div className="flex flex-wrap gap-2">
             <button className="btn-primary" disabled={pending || Boolean(needsFile && fileError)}>{pending ? "Mengirim…" : "Kirim pengajuan"}</button>
-            <Link href="/" className="btn-outline">Batal</Link>
+            <Link href="/dashboard" className="btn-outline">Batal</Link>
           </div>
         </div>
       </Card>

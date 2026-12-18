@@ -47,6 +47,13 @@ export const IconUsers = () => (
   </svg>
 );
 
+export const IconCard = () => (
+  <svg {...base}>
+    <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+    <path d="M2.5 10h19M6.5 15h4" />
+  </svg>
+);
+
 export const IconLogout = () => (
   <svg {...base}>
     <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" />

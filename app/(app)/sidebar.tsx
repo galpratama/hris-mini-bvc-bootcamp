@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/actions";
 import { Avatar } from "@/components/ui";
-import { IconCalendarPlus, IconCheck, IconGrid, IconHistory, IconLogout, IconUsers, Logo } from "@/components/icons";
+import { IconCalendarPlus, IconCheck, IconGrid, IconCard, IconHistory, IconLogout, IconUsers, Logo } from "@/components/icons";
 
 const DEPT_COLORS = ["#3b3be3", "#0e9f6e", "#f59e0b", "#9333ea", "#2563eb"];
 
@@ -20,11 +20,16 @@ type Props = {
 export function Sidebar({ user, companyName, isAdmin, isManager, pendingCount, departments }: Props) {
   const pathname = usePathname();
   const links = [
-    { href: "/", label: "Dashboard", icon: <IconGrid /> },
+    { href: "/dashboard", label: "Dashboard", icon: <IconGrid /> },
     { href: "/cuti/baru", label: "Ajukan Cuti", icon: <IconCalendarPlus /> },
     { href: "/cuti", label: "Riwayat Cuti", icon: <IconHistory /> },
     ...(isManager ? [{ href: "/approval", label: "Approval", icon: <IconCheck />, badge: pendingCount }] : []),
-    ...(isAdmin ? [{ href: "/karyawan", label: "Karyawan", icon: <IconUsers /> }] : []),
+    ...(isAdmin
+      ? [
+          { href: "/karyawan", label: "Karyawan", icon: <IconUsers /> },
+          { href: "/tagihan", label: "Tagihan", icon: <IconCard /> },
+        ]
+      : []),
   ];
 
   return (

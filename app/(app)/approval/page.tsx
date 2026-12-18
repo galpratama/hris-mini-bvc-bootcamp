@@ -7,7 +7,7 @@ import { ReviewCard } from "./review-card";
 
 export default async function ApprovalPage() {
   const user = await requireUser();
-  if ((await countSubordinates(user.id)) === 0) redirect("/");
+  if ((await countSubordinates(user.id)) === 0) redirect("/dashboard");
 
   const all = await getTeamRequests(user.id);
   const pending = all.filter((r) => r.request.status === "pending");
