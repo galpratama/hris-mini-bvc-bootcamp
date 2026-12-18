@@ -8,8 +8,8 @@ export function LoginForm() {
   return (
     <form action={action} className="space-y-4">
       <div>
-        <label htmlFor="username" className="mb-1.5 block text-sm font-medium">Username</label>
-        <input id="username" name="username" defaultValue={state?.username} className="input" autoComplete="username" autoCapitalize="none" required />
+        <label htmlFor="email" className="mb-1.5 block text-sm font-medium">Email</label>
+        <input id="email" name="email" type="email" defaultValue={state?.email} className="input" autoComplete="email" autoCapitalize="none" required />
       </div>
       <div>
         <label htmlFor="password" className="mb-1.5 block text-sm font-medium">Password</label>

@@ -14,3 +14,5 @@ export function verifyPassword(password: string, stored: string): boolean {
   const actual = scryptSync(password, salt, KEY_LENGTH);
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
+
+export const MIN_PASSWORD_LENGTH = 8;

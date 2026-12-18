@@ -132,6 +132,7 @@ Hasilnya:
 - Email dinormalkan (`trim().toLowerCase()`) lewat **satu fungsi bersama** yang juga dipakai di login, tambah/edit karyawan dan seed.
 - Cek "email sudah dipakai" dilakukan sebelum simpan, **dan** error `UNIQUE` dari database juga ditangkap dan diberi pesan yang sama. Dengan begitu, dua pendaftaran bersamaan dengan email yang sama tetap aman.
 - Konsekuensi yang diterima untuk demo: karena email unik di seluruh aplikasi, pesan "email sudah dipakai" ikut membocorkan bahwa email itu terdaftar di perusahaan lain.
+- Konsekuensi lain yang diterima untuk demo: karena belum ada verifikasi email, siapa pun bisa mendaftar atau ditambahkan admin dengan email milik orang lain. Pemilik asli email itu lalu tidak bisa mendaftar, dan email itu bisa dipakai untuk menyamar di dalam perusahaan si pendaftar. **Wajib ditutup dengan verifikasi email atau link undangan sebelum aplikasi dibuka untuk pelanggan sungguhan.**
 
 ### 7.2 Login
 
@@ -202,7 +203,7 @@ Gaya UI: sama dengan halaman yang sudah ada (kartu putih, aksen biru, tabel sepe
 - **T6:** Pengecekan admin ada di **setiap halaman `/karyawan*` dan setiap server action karyawan**. Tidak cukup di layout, karena layout tidak dijalankan untuk server action dan bisa dipakai ulang saat navigasi.
   - Yang dicek: `role = admin` **dan** user yang diedit ada di perusahaan yang sama.
   - Kalau salah satu gagal, termasuk karyawan biasa yang membuka `/karyawan`, hasilnya **404**. Dengan begitu keberadaan halaman dan data perusahaan lain tidak terungkap.
-- **T7:** Minimal satu admin aktif per perusahaan. Berlaku untuk menonaktifkan (lihat 7.5) **dan** untuk mengubah peran admin jadi karyawan, termasuk admin yang mengubah perannya sendiri.
+- **T7:** Minimal satu admin aktif per perusahaan. Jumlah admin dihitung ulang **di dalam transaksi yang sama, setelah perubahan ditulis**. Kalau hasilnya 0, transaksi dibatalkan. Dengan begitu, dua aksi yang dikirim bersamaan tetap tidak bisa menghabiskan semua admin. Berlaku untuk menonaktifkan (lihat 7.5) **dan** untuk mengubah peran admin jadi karyawan, termasuk admin yang mengubah perannya sendiri.
 - **T8:** User nonaktif tidak bisa login, sesinya dihapus, tidak lolos `getCurrentUser`, tidak muncul sebagai pilihan atasan, tidak dihitung di daftar departemen, dan tidak muncul di "Siapa cuti bulan ini".
 - **T9:** Password baru (daftar, tambah, reset) minimal 8 karakter dan di-hash dengan scrypt seperti sekarang.
 
@@ -297,7 +298,7 @@ Data seed: 2 perusahaan.
 
 ## 14. Di luar scope (v1)
 
-- Undangan dan reset password lewat email ("lupa password" mandiri).
+- Undangan, verifikasi email, dan reset password lewat email ("lupa password" mandiri). Ini **prasyarat sebelum dijual**, lihat risiko di §7.1.
 - Ganti password sendiri oleh karyawan. Kandidat kuat untuk v1.1 karena kecil.
 - Super-admin platform (melihat semua perusahaan). Untuk sementara lewat akses database langsung.
 - Ubah nama perusahaan, logo, zona waktu, kuota cuti per perusahaan. Kuota tetap 12 hari untuk semua.

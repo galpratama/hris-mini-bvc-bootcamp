@@ -1,10 +1,10 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { and, eq, gt, lt } from "drizzle-orm";
 import { db } from "@/db";
-import { sessions, users, type User } from "@/db/schema";
+import { companies, sessions, users, type User } from "@/db/schema";
 
 const COOKIE = "session";
 const SESSION_MS = 7 * 24 * 60 * 60 * 1000;
@@ -32,19 +32,32 @@ export async function deleteSession() {
   store.delete(COOKIE);
 }
 
-export const getCurrentUser = cache(async (): Promise<User | null> => {
+export type CurrentUser = User & { companyName: string };
+
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
   const [row] = await db
-    .select({ user: users })
+    .select({ user: users, companyName: companies.name })
     .from(sessions)
     .innerJoin(users, eq(sessions.userId, users.id))
-    .where(and(eq(sessions.id, hashToken(token)), gt(sessions.expiresAt, Date.now())));
-  return row?.user ?? null;
+    .innerJoin(companies, eq(users.companyId, companies.id))
+    .where(and(eq(sessions.id, hashToken(token)), gt(sessions.expiresAt, Date.now()), eq(users.active, true)));
+  return row ? { ...row.user, companyName: row.companyName } : null;
 });
 
-export async function requireUser(): Promise<User> {
+export async function deleteUserSessions(userId: number) {
+  await db.delete(sessions).where(eq(sessions.userId, userId));
+}
+
+export async function requireUser(): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
+  return user;
+}
+
+export async function requireAdmin(): Promise<CurrentUser> {
+  const user = await requireUser();
+  if (user.role !== "admin") notFound();
   return user;
 }

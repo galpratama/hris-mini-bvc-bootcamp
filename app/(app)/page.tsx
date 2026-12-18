@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
-import { countPendingForManager, getAnnualUsage, getLeavesInRange, getMyRequests } from "@/lib/data";
+import { countActiveEmployees, countPendingForManager, getAnnualUsage, getLeavesInRange, getMyRequests } from "@/lib/data";
 import { ANNUAL_QUOTA, LEAVE_TYPES, formatDate, formatRange } from "@/lib/leave";
 import { Avatar, Card, PageHeader } from "@/components/ui";
 import { RequestTable } from "@/components/request-table";
@@ -12,11 +12,12 @@ export default async function DashboardPage() {
   const monthStart = formatDate(new Date(year, now.getMonth(), 1));
   const monthEnd = formatDate(new Date(year, now.getMonth() + 1, 0));
 
-  const [usage, recent, onLeave, pendingForMe] = await Promise.all([
+  const [usage, recent, onLeave, pendingForMe, teamSize] = await Promise.all([
     getAnnualUsage(user.id, year),
     getMyRequests(user.id, 5),
-    getLeavesInRange(monthStart, monthEnd),
+    getLeavesInRange(user.companyId, monthStart, monthEnd),
     countPendingForManager(user.id),
+    user.role === "admin" ? countActiveEmployees(user.companyId) : 0,
   ]);
 
   const pct = (n: number) => `${(n / ANNUAL_QUOTA) * 100}%`;
@@ -29,6 +30,16 @@ export default async function DashboardPage() {
         subtitle={now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
         action={<Link href="/cuti/baru" className="btn-primary">Ajukan Cuti</Link>}
       />
+
+      {teamSize === 1 && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-primary-line bg-primary-soft px-5 py-4">
+          <div>
+            <p className="font-semibold">Tambahkan karyawan pertamamu</p>
+            <p className="text-sm text-muted">Karyawan bisa mengajukan cuti setelah kamu buatkan akunnya.</p>
+          </div>
+          <Link href="/karyawan/baru" className="btn-primary">Tambah karyawan</Link>
+        </div>
+      )}
 
       {pendingForMe > 0 && (
         <Link
