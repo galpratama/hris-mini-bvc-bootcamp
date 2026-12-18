@@ -83,7 +83,7 @@ export const BILLING_FAQ = [
   {
     id: "midterm",
     q: "Kalau menambah karyawan di tengah periode?",
-    a: "Tidak ada tagihan tambahan di tengah periode. Karyawan baru baru dihitung di tagihan berikutnya.",
+    a: "Tidak ada tagihan tambahan di tengah periode. Karyawan baru mulai dihitung di tagihan berikutnya.",
   },
   {
     id: "payment",

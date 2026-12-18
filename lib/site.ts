@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { MIN_SEATS } from "@/lib/billing";
+import { MAX_TEAM, MIN_SEATS } from "@/lib/billing";
 
-export const TEAM_SIZE = `${MIN_SEATS}–200`;
+export const TEAM_SIZE = `${MIN_SEATS}–${MAX_TEAM}`;
 
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 

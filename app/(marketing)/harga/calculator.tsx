@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { TRY_FREE } from "@/components/pricing";
-import { MIN_SEATS, PLANS, formatRupiah, quote } from "@/lib/billing";
+import { MAX_TEAM as MAX, MIN_SEATS, PLANS, formatRupiah, quote } from "@/lib/billing";
 
-const MAX = 500;
 const clamp = (n: number) => Math.min(MAX, Math.max(1, Math.round(n)));
 
 export function PriceCalculator() {

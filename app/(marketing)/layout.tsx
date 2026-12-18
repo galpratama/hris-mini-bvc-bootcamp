@@ -40,7 +40,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
 
-      <main id="main" className="-mt-[4.5rem]">{children}</main>
+      <main id="main" className="-mt-[4.625rem] md:-mt-[5.125rem]">{children}</main>
 
       <footer className="border-t border-line bg-[#fbfaff]">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-[1.5fr_1fr_1fr] sm:px-6">

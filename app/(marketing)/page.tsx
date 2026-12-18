@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
   title: "HRIS Mini · Aplikasi pengajuan cuti karyawan online",
   absoluteTitle: true,
   description:
-    `Aplikasi cuti karyawan untuk tim ${TEAM_SIZE} orang: pengajuan dari HP, approval atasan satu klik, saldo cuti terhitung otomatis. Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan, gratis ${TRIAL_DAYS} hari.`,
+    `Aplikasi cuti karyawan untuk tim ${TEAM_SIZE} orang: ajukan dari HP, approval atasan satu klik. Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan, gratis ${TRIAL_DAYS} hari.`,
   path: "/",
 });
 
@@ -152,10 +152,11 @@ export default function LandingPage() {
 
       <Section className="bg-white">
         <SectionTitle eyebrow="Cara mulai" title={<>Mulai dalam <span className="accent">3 langkah</span></>} center />
-        <ol data-reveal className="relative grid gap-8 md:grid-cols-3 md:gap-6">
-          <span aria-hidden className="absolute top-5 right-[16%] left-[16%] hidden h-px bg-line md:block">
-            <span className="step-line block h-full bg-gradient-to-r from-primary via-violet to-pink" />
-          </span>
+        <div data-reveal className="relative">
+        <div aria-hidden className="absolute top-5 right-[16%] left-[16%] hidden h-px bg-line md:block">
+          <span className="step-line block h-full bg-gradient-to-r from-primary via-violet to-pink" />
+        </div>
+        <ol className="relative grid gap-8 md:grid-cols-3 md:gap-6">
           {STEPS.map((s, i) => (
             <li key={s.title} className="relative text-center">
               <span className="relative mx-auto grid size-10 place-items-center rounded-full bg-primary font-semibold text-white ring-8 ring-white">{i + 1}</span>
@@ -164,6 +165,7 @@ export default function LandingPage() {
             </li>
           ))}
         </ol>
+        </div>
       </Section>
 
       <Section className="bg-[#fbfaff]">
@@ -203,7 +205,7 @@ export default function LandingPage() {
             </PlanCard>
           </div>
         </div>
-        <p className="mt-8 text-center"><Link href="/harga" className="font-semibold text-primary hover:underline">Hitung biaya untuk timmu <span aria-hidden>→</span></Link></p>
+        <p className="mt-8 text-center"><Link href="/harga" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline">Hitung biaya untuk timmu <span aria-hidden>→</span></Link></p>
       </Section>
 
       <Section id="faq" className="bg-[#fbfaff]">
@@ -221,7 +223,7 @@ export default function LandingPage() {
               Rapikan cuti timmu <span className="font-serif font-normal italic text-pink">mulai hari ini</span>
             </h2>
             <p className="mt-4 text-white/75">{TRIAL_LINE}</p>
-            <Link href="/daftar" className="btn mt-8 min-h-12 rounded-full border-white bg-white px-7 text-base text-[#16134a] hover:bg-primary-soft">
+            <Link href="/daftar" className="btn mt-8 min-h-12 rounded-full border-white bg-white px-7 text-base text-[#16134a] hover:bg-primary-soft focus-visible:ring-white focus-visible:ring-offset-[#16134a]">
               {TRY_FREE}
             </Link>
           </div>
