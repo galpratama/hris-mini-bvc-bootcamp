@@ -25,9 +25,9 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
       <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-white/70 bg-white/75 py-2 pr-2 pl-3 shadow-[0_8px_30px_-12px_rgba(17,19,24,.18)] backdrop-blur-xl">
           <Link href="/" aria-label="HRIS Mini, beranda"><Logo /></Link>
-          <nav aria-label="Menu utama" className="hidden items-center gap-1 rounded-full bg-page/80 p-1 text-sm md:flex">
+          <nav aria-label="Navigasi" className="hidden items-center gap-1 rounded-full bg-page/80 p-1 text-sm md:flex">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="rounded-full px-4 py-1.5 text-ink/75 transition outline-none hover:bg-white hover:text-ink hover:shadow-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center rounded-full px-4 text-ink/75 transition outline-none hover:bg-white hover:text-ink hover:shadow-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                 {n.label}
               </Link>
             ))}
@@ -50,22 +50,22 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
           </div>
           <div>
             <p className="mb-2 text-sm font-semibold">Produk</p>
-            <ul className="grid gap-0 text-sm text-muted sm:gap-1.5">
-              <li><Link href="/#fitur" className="inline-flex min-h-11 items-center hover:text-primary sm:min-h-0">Fitur</Link></li>
-              <li><Link href="/harga" className="inline-flex min-h-11 items-center hover:text-primary sm:min-h-0">Harga</Link></li>
-              <li><Link href="/daftar" className="inline-flex min-h-11 items-center hover:text-primary sm:min-h-0">{TRY_FREE}</Link></li>
-              <li><Link href="/login" className="inline-flex min-h-11 items-center hover:text-primary sm:min-h-0">Masuk</Link></li>
+            <ul className="grid gap-0 text-sm text-muted lg:gap-1.5">
+              <li><Link href="/#fitur" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Fitur</Link></li>
+              <li><Link href="/harga" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Harga</Link></li>
+              <li><Link href="/daftar" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">{TRY_FREE}</Link></li>
+              <li><Link href="/login" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Masuk</Link></li>
             </ul>
           </div>
           <div>
             <p className="mb-2 text-sm font-semibold">Legal</p>
-            <ul className="grid gap-0 text-sm text-muted sm:gap-1.5">
-              <li><Link href="/syarat" className="inline-flex min-h-11 items-center hover:text-primary sm:min-h-0">Syarat & ketentuan</Link></li>
-              <li><Link href="/privasi" className="inline-flex min-h-11 items-center hover:text-primary sm:min-h-0">Kebijakan privasi</Link></li>
+            <ul className="grid gap-0 text-sm text-muted lg:gap-1.5">
+              <li><Link href="/syarat" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Syarat & ketentuan</Link></li>
+              <li><Link href="/privasi" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Kebijakan privasi</Link></li>
             </ul>
           </div>
         </div>
-        <p className="border-t border-line px-4 py-4 text-center text-xs text-muted">© {new Date().getFullYear()} HRIS Mini · Pembayaran diproses oleh Midtrans</p>
+        <p className="border-t border-line px-4 py-4 text-center text-xs text-muted">© HRIS Mini · Pembayaran diproses oleh Midtrans</p>
       </footer>
 
       <RevealObserver />

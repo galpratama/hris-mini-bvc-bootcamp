@@ -14,6 +14,7 @@ export function ApprovalDemo() {
   const [phase, setPhase] = useState<Phase>("pending");
   const [balance, setBalance] = useState(START);
   const [run, setRun] = useState(0);
+  const [announce, setAnnounce] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -53,6 +54,7 @@ export function ApprovalDemo() {
 
   const replay = () => {
     cardRef.current?.focus();
+    setAnnounce(true);
     setPhase("pending");
     setBalance(START);
     setRun((n) => n + 1);
@@ -62,7 +64,7 @@ export function ApprovalDemo() {
 
   return (
     <div ref={ref} role="group" aria-label="Contoh persetujuan cuti" className="relative">
-      <p aria-live="polite" className="sr-only">{approved ? `Contoh: cuti disetujui, sisa saldo ${balance} hari.` : ""}</p>
+      <p aria-live="polite" className="sr-only">{approved && announce ? `Contoh: cuti disetujui, sisa saldo ${balance} hari.` : ""}</p>
       <div ref={cardRef} tabIndex={-1} className="glass-card p-5 outline-none sm:p-6">
         <span className="mb-4 inline-flex rounded-full bg-page px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase">Contoh tampilan</span>
         <div className="flex items-start justify-between gap-4">
@@ -122,7 +124,7 @@ export function ApprovalDemo() {
         disabled={!approved}
         className="mt-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary disabled:invisible"
       >
-        ↻ Putar ulang
+        <span aria-hidden>↻</span> Putar ulang
       </button>
     </div>
   );

@@ -1,6 +1,7 @@
 import { BILLING_FAQ } from "@/components/marketing";
 import { PLANS, TRIAL_DAYS, formatRupiah as rp } from "@/lib/billing";
 import { ANNUAL_QUOTA } from "@/lib/leave";
+import { TEAM_SIZE } from "@/lib/site";
 
 const COVERED_ABOVE = new Set(["trial", "billing"]);
 
@@ -11,7 +12,7 @@ export const LANDING_FAQ = [
   },
   {
     q: "Untuk perusahaan seperti apa?",
-    a: "Untuk tim dan perusahaan di Indonesia dengan 5 sampai 200 karyawan yang masih mengurus cuti lewat chat, email atau spreadsheet.",
+    a: `Untuk tim dan perusahaan di Indonesia dengan ${TEAM_SIZE} karyawan yang masih mengurus cuti lewat chat, email atau spreadsheet.`,
   },
   {
     q: "Berapa harganya?",

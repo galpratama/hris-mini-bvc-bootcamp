@@ -24,10 +24,15 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
     const onPointer = (e: PointerEvent) => {
       if (!ref.current?.contains(e.target as Node)) close();
     };
+    const onFocus = (e: FocusEvent) => {
+      if (!ref.current?.contains(e.target as Node)) close();
+    };
     document.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", onFocus);
     document.addEventListener("pointerdown", onPointer);
     return () => {
       document.removeEventListener("keydown", onKey);
+      document.removeEventListener("focusin", onFocus);
       document.removeEventListener("pointerdown", onPointer);
     };
   }, [open]);
@@ -42,7 +47,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
       <summary aria-label="Menu" className="btn-outline list-none rounded-full px-3 [&::-webkit-details-marker]:hidden">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </summary>
-      <nav aria-label="Menu" className="absolute right-0 mt-2 grid w-52 gap-1 rounded-2xl border border-line bg-white p-2 shadow-xl">
+      <nav aria-label="Menu utama" className="absolute right-0 mt-2 grid w-52 gap-1 rounded-2xl border border-line bg-white p-2 shadow-xl">
         {items.map((n) => (
           <Link key={n.href} href={n.href} onClick={close} className="flex min-h-11 items-center rounded-xl px-3 outline-none hover:bg-page focus-visible:ring-2 focus-visible:ring-primary">{n.label}</Link>
         ))}

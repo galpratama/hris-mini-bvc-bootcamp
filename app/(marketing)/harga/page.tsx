@@ -4,7 +4,7 @@ import { BILLING_FAQ, Faq, Section, SectionTitle } from "@/components/marketing"
 import { PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
 import { MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah, quote } from "@/lib/billing";
 import { pageMetadata } from "@/lib/site";
-import { JsonLd, breadcrumbLd, faqLd, productLd } from "@/components/json-ld";
+import { JsonLd, breadcrumbLd, productLd } from "@/components/json-ld";
 import { PriceCalculator } from "./calculator";
 
 export const metadata: Metadata = pageMetadata({
@@ -21,7 +21,6 @@ export default function PricingPage() {
       <JsonLd
         data={[
           productLd(),
-          faqLd(BILLING_FAQ),
           breadcrumbLd([
             { name: "Beranda", path: "/" },
             { name: "Harga", path: "/harga" },
@@ -35,10 +34,10 @@ export default function PricingPage() {
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <PlanCard cycle="monthly">
-            <Link href="/daftar" aria-label={`${TRY_FREE}, paket bulanan`} className="btn-outline w-full">{TRY_FREE}</Link>
+            <Link href="/daftar" className="btn-outline w-full">{TRY_FREE}</Link>
           </PlanCard>
           <PlanCard cycle="yearly" highlight>
-            <Link href="/daftar" aria-label={`${TRY_FREE}, paket tahunan`} className="btn-primary w-full">{TRY_FREE}</Link>
+            <Link href="/daftar" className="btn-primary w-full">{TRY_FREE}</Link>
           </PlanCard>
         </div>
       </Section>

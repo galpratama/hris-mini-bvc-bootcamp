@@ -60,7 +60,7 @@ export function HeroMocks() {
         >
           <div className="flex items-center justify-between">
             <p className="font-semibold">Saldo cuti tahunan</p>
-            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-medium text-primary">{new Date().getFullYear()}</span>
+            <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-medium text-primary">Tahun ini</span>
           </div>
           <div className="relative mx-auto mt-4 size-40">
             <svg viewBox="0 0 36 36" className="size-full -rotate-90">

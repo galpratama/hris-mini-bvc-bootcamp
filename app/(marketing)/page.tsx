@@ -44,7 +44,7 @@ const SECURITY = [
   { title: "Data tiap perusahaan terpisah", text: "Diuji otomatis supaya data satu perusahaan tidak bisa dibuka perusahaan lain." },
   { title: "Password tidak disimpan mentah", text: "Password diacak satu arah (hash) sebelum disimpan, dan percobaan login yang salah dibatasi." },
   { title: "Akses dicek di server", text: "Setiap halaman dan setiap aksi dicek di server, bukan cuma disembunyikan di tampilan." },
-  { title: "Server di Asia", text: "Server dan database ada di region Tokyo supaya tetap cepat dari Indonesia." },
+  { title: "Database di Asia", text: "Database disimpan di region Tokyo, dekat dengan Indonesia." },
 ];
 
 export default function LandingPage() {
@@ -64,7 +64,7 @@ export default function LandingPage() {
           <p className="rise" style={d(0)}>
             <Eyebrow>Aplikasi cuti untuk tim {TEAM_SIZE} orang</Eyebrow>
           </p>
-          <h1 className="rise mt-6 text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl" style={d(80)}>
+          <h1 className="rise-y mt-6 text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl" >
             Cuti karyawan beres dalam <span className="accent">satu klik</span>, bukan sepuluh chat.
           </h1>
           <p className="rise mx-auto mt-6 max-w-2xl text-lg text-pretty text-[#575b69]" style={d(180)}>
@@ -194,12 +194,12 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
           <div data-reveal>
             <PlanCard cycle="monthly">
-              <Link href="/daftar" aria-label={`${TRY_FREE}, paket bulanan`} className="btn-outline w-full">{TRY_FREE}</Link>
+              <Link href="/daftar" className="btn-outline w-full">{TRY_FREE}</Link>
             </PlanCard>
           </div>
           <div data-reveal style={d(120)}>
             <PlanCard cycle="yearly" highlight>
-              <Link href="/daftar" aria-label={`${TRY_FREE}, paket tahunan`} className="btn-primary w-full">{TRY_FREE}</Link>
+              <Link href="/daftar" className="btn-primary w-full">{TRY_FREE}</Link>
             </PlanCard>
           </div>
         </div>

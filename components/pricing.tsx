@@ -4,14 +4,14 @@ export const FEATURES = [
   "Pengajuan cuti tahunan, sakit, izin & melahirkan",
   "Approval atasan satu klik",
   "Saldo cuti terhitung otomatis",
-  "Upload surat dokter (aman, hanya atasan)",
+  "Upload surat dokter (hanya karyawan & atasannya)",
   "Kelola karyawan, atasan & admin",
   "Data tiap perusahaan terpisah",
 ];
 
 const COPY: Record<Cycle, { note: string; badge?: string }> = {
   monthly: { note: "Ditagih tiap bulan. Bisa berhenti kapan saja." },
-  yearly: { note: "Ditagih sekali setahun.", badge: "Hemat 17%" },
+  yearly: { note: "Ditagih sekali setahun.", badge: `Hemat ${Math.round((1 - PLANS.yearly.pricePerSeatMonth / PLANS.monthly.pricePerSeatMonth) * 100)}%` },
 };
 
 export function PlanCard({ cycle, children, highlight = false }: { cycle: Cycle; children?: React.ReactNode; highlight?: boolean }) {

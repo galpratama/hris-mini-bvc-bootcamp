@@ -104,6 +104,13 @@ html {
   to { stroke-dashoffset: 0; }
 }
 
+@keyframes rise-y {
+  from { transform: translateY(18px); }
+  to { transform: none; }
+}
+.rise-y {
+  animation: rise-y 0.8s var(--ease-out-soft) both;
+}
 .rise {
   animation: rise 0.8s var(--ease-out-soft) both;
   animation-delay: var(--d, 0ms);

@@ -56,12 +56,12 @@ export function Faq({ items }: { items: readonly { q: string; a: string }[] }) {
   return (
     <div className="faq divide-y divide-line rounded-3xl border border-line bg-white">
       {items.map((item) => (
-        <details key={item.q} className="group px-6 py-5">
-          <summary className="-mx-2 flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-2 font-semibold transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+        <details key={item.q} className="group">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-6 py-5 font-semibold transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
             {item.q}
             <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-page text-lg text-muted transition-transform duration-300 group-open:rotate-45 group-open:bg-primary-soft group-open:text-primary">+</span>
           </summary>
-          <p className="mt-3 text-muted">{item.a}</p>
+          <p className="px-6 pb-5 text-muted">{item.a}</p>
         </details>
       ))}
     </div>

@@ -34,9 +34,9 @@ ${SITE_DESCRIPTION} Seluruh antarmuka berbahasa Indonesia. Pembayaran dalam Rupi
 ${FEATURES.map((f) => `- ${f}`).join("\n")}
 - 4 jenis cuti: tahunan, sakit, izin tidak dibayar, dan melahirkan.
 - Saldo cuti tahunan ${ANNUAL_QUOTA} hari per tahun, terpotong otomatis saat cuti disetujui; Sabtu dan Minggu tidak dihitung; saldo tidak bisa minus.
-- Pengajuan yang tanggalnya bentrok dengan cuti lain otomatis ditolak.
+- Pengajuan yang tanggalnya menabrak pengajuan karyawan itu sendiri (menunggu atau disetujui) otomatis ditolak.
 - Kartu "siapa cuti bulan ini" di dashboard tanpa membuka jenis cuti (data kesehatan tetap privat).
-- Server dan database di region Asia (Tokyo).
+- Database di region Asia (Tokyo).
 
 ## Harga
 
