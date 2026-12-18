@@ -71,13 +71,13 @@ export function PriceCalculator() {
       <p aria-live="polite" className="sr-only">
         {spoken} karyawan: {formatRupiah(quote("monthly", spoken).amount)} per bulan, atau {formatRupiah(quote("yearly", spoken).amount)} per tahun.
       </p>
-      <div className={`grid gap-4 transition-opacity sm:grid-cols-2 ${invalid ? "opacity-50" : ""}`}>
-        <div className="rounded-xl bg-page p-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className={`rounded-xl bg-page p-5 transition-opacity ${invalid ? "opacity-50" : ""}`}>
           <p className="text-sm text-muted">{PLANS.monthly.label}</p>
           <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(monthly.amount)}</p>
           <p className="text-sm text-muted">per bulan</p>
         </div>
-        <div className="rounded-xl border border-primary bg-primary-soft p-5">
+        <div className={`rounded-xl border border-primary bg-primary-soft p-5 transition-opacity ${invalid ? "opacity-50" : ""}`}>
           <p className="text-sm text-primary">{PLANS.yearly.label}</p>
           <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(yearly.amount)}</p>
           <p className="text-sm text-[#575b69]">per tahun · hemat {formatRupiah(saving)}</p>

@@ -134,7 +134,7 @@ export function HeroMocks() {
             {["from-violet to-primary", "from-pink to-violet", "from-primary-line to-violet", "from-pink to-primary"].map((g, i) => (
               <span key={i} className={`size-7 rounded-full border-2 border-white bg-gradient-to-br ${g}`} />
             ))}
-            <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-page text-[10px] font-semibold text-muted">+21</span>
+            <span className="grid size-7 place-items-center rounded-full border-2 border-white bg-page text-[10px] font-semibold text-muted">+25</span>
           </div>
         </div>
       </div>

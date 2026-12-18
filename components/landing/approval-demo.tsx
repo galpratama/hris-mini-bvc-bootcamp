@@ -63,7 +63,7 @@ export function ApprovalDemo() {
   const approved = phase === "approved";
 
   return (
-    <div ref={ref} role="group" aria-label="Contoh persetujuan cuti" className="relative">
+    <div ref={ref} role="group" aria-label="Contoh approval cuti" className="relative">
       <p aria-live="polite" className="sr-only">{approved && announce ? `Contoh: cuti disetujui, sisa saldo ${balance} hari.` : ""}</p>
       <div ref={cardRef} tabIndex={-1} className="glass-card p-5 outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-6">
         <span className="mb-4 inline-flex rounded-full bg-page px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase">Contoh tampilan</span>

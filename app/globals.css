@@ -137,6 +137,11 @@ html {
   opacity: 0;
   transform: translateY(24px);
 }
+.js [data-reveal]:not([data-in]):focus-within {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0ms;
+}
 [data-reveal] {
   transition:
     opacity 0.7s var(--ease-out-soft),
@@ -145,11 +150,11 @@ html {
 }
 
 .strike {
-  background: linear-gradient(var(--color-bad), var(--color-bad)) no-repeat 0 55% / 0 1.5px;
+  background: linear-gradient(var(--color-bad), var(--color-bad)) no-repeat 0 55% / 100% 1.5px;
   transition: background-size 0.7s var(--ease-out-soft) 0.35s, color 0.4s ease 0.35s;
 }
-[data-in] .strike {
-  background-size: 100% 1.5px;
+.js [data-reveal]:not([data-in]) .strike {
+  background-size: 0 1.5px;
 }
 .js .after-line {
   opacity: 0;
@@ -244,6 +249,9 @@ html {
 }
 
 @media print {
+  .js [data-reveal]:not([data-in]) .strike {
+    background-size: 100% 1.5px !important;
+  }
   .js [data-reveal],
   .js .after-line,
   .js .pop {
