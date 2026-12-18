@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ANNUAL_QUOTA } from "@/lib/leave";
 
 type Phase = "pending" | "approving" | "approved";
 
-const START = 12;
+const START = ANNUAL_QUOTA;
 const DAYS = 3;
 
 export function ApprovalDemo() {
@@ -69,7 +70,6 @@ export function ApprovalDemo() {
             </div>
           </div>
           <span
-            aria-live="polite"
             className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-500 ${
               approved ? "bg-ok-soft text-ok-ink" : "bg-[#fff4d6] text-[#8a5a00]"
             }`}
@@ -112,14 +112,15 @@ export function ApprovalDemo() {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => approved && replay()}
-        aria-disabled={!approved}
-        className={`mt-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition hover:text-primary ${approved ? "" : "opacity-0"}`}
-      >
-        ↻ Putar ulang
-      </button>
+      {approved && (
+        <button
+          type="button"
+          onClick={replay}
+          className="mt-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition hover:text-primary"
+        >
+          ↻ Putar ulang
+        </button>
+      )}
     </div>
   );
 }

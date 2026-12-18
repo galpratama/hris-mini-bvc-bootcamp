@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 import { Logo } from "@/components/icons";
 import { MarketingSiteJsonLd } from "@/components/json-ld";
-import { JS_FLAG_SCRIPT, RevealObserver } from "@/components/landing/reveal";
+import { RevealObserver } from "@/components/landing/reveal";
+import { MobileMenu } from "@/components/landing/mobile-menu";
 
 const serif = Instrument_Serif({ variable: "--font-instrument", weight: "400", style: "italic", subsets: ["latin"] });
 
@@ -15,7 +16,6 @@ const NAV = [
 export default function MarketingLayout({ children }: LayoutProps<"/">) {
   return (
     <div className={`${serif.variable} min-h-screen bg-white [--font-serif:var(--font-instrument),Georgia,serif]`}>
-      <script dangerouslySetInnerHTML={{ __html: JS_FLAG_SCRIPT }} />
       <MarketingSiteJsonLd />
 
       <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6">
@@ -31,17 +31,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
           <div className="flex items-center gap-2">
             <Link href="/login" className="btn-outline rounded-full">Masuk</Link>
             <Link href="/daftar" className="btn hidden rounded-full border-ink bg-ink text-white hover:bg-ink/85 sm:inline-flex">Coba gratis</Link>
-            <details className="group relative md:hidden">
-              <summary aria-label="Buka menu" className="btn-outline list-none rounded-full px-3 [&::-webkit-details-marker]:hidden">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-              </summary>
-              <nav aria-label="Menu" className="absolute right-0 mt-2 grid w-48 gap-1 rounded-2xl border border-line bg-white p-2 shadow-xl">
-                {NAV.map((n) => (
-                  <Link key={n.href} href={n.href} className="rounded-xl px-3 py-2 hover:bg-page">{n.label}</Link>
-                ))}
-                <Link href="/daftar" className="btn-primary mt-1 rounded-xl">Coba gratis</Link>
-              </nav>
-            </details>
+            <MobileMenu items={NAV} />
           </div>
         </div>
       </header>

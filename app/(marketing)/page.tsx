@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
+import { PLANS, TRIAL_DAYS, formatRupiah } from "@/lib/billing";
 import dashboardShot from "@/public/landing/dashboard.jpg";
 import { BrowserShot, Eyebrow, Faq, Section, SectionTitle } from "@/components/marketing";
 import { PlanCard, TRIAL_LINE } from "@/components/pricing";
@@ -15,9 +16,11 @@ export const metadata: Metadata = pageMetadata({
   title: "HRIS Mini · Aplikasi pengajuan cuti karyawan online",
   absoluteTitle: true,
   description:
-    "Aplikasi cuti karyawan untuk tim 5–200 orang: pengajuan dari HP, approval atasan satu klik, saldo cuti terhitung otomatis. Mulai Rp10.000/karyawan/bulan, gratis 14 hari.",
+    `Aplikasi cuti karyawan untuk tim 5–200 orang: pengajuan dari HP, approval atasan satu klik, saldo cuti terhitung otomatis. Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan, gratis ${TRIAL_DAYS} hari.`,
   path: "/",
 });
+
+const TRY_FREE = `Coba gratis ${TRIAL_DAYS} hari`;
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -71,7 +74,7 @@ export default function LandingPage() {
           </p>
           <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={d(260)}>
             <Link href="/daftar" className="btn-primary min-h-12 rounded-full px-7 text-base shadow-[0_12px_30px_-10px_rgba(59,59,227,.7)]">
-              Coba gratis 14 hari
+              {TRY_FREE}
             </Link>
             <Link href="/harga" className="btn-outline min-h-12 rounded-full px-7 text-base">Lihat harga</Link>
           </div>
@@ -170,7 +173,7 @@ export default function LandingPage() {
           <div data-reveal>
             <Eyebrow>Keamanan</Eyebrow>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
-              Data HR itu <span className="accent">sensitif</span>. Kami memperlakukannya begitu.
+              Data HR itu <span className="accent">sensitif</span>. Karena itu kami menjaganya ketat.
             </h2>
             <p className="mt-4 text-lg text-muted">Cuti sakit termasuk data kesehatan. Di dashboard, karyawan lain hanya melihat “Cuti”, bukan jenis cutinya.</p>
           </div>
@@ -193,12 +196,12 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
           <div data-reveal>
             <PlanCard cycle="monthly">
-              <Link href="/daftar" aria-label="Coba gratis 14 hari, paket bulanan" className="btn-outline w-full">Coba gratis 14 hari</Link>
+              <Link href="/daftar" aria-label={`${TRY_FREE}, paket bulanan`} className="btn-outline w-full">{TRY_FREE}</Link>
             </PlanCard>
           </div>
           <div data-reveal style={d(120)}>
             <PlanCard cycle="yearly" highlight>
-              <Link href="/daftar" aria-label="Coba gratis 14 hari, paket tahunan" className="btn-primary w-full">Coba gratis 14 hari</Link>
+              <Link href="/daftar" aria-label={`${TRY_FREE}, paket tahunan`} className="btn-primary w-full">{TRY_FREE}</Link>
             </PlanCard>
           </div>
         </div>

@@ -6,11 +6,17 @@ import { usePathname } from "next/navigation";
 export function RevealObserver() {
   const pathname = usePathname();
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])");
+    const els = [...document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-in])")];
     if (!("IntersectionObserver" in window)) {
       els.forEach((el) => el.setAttribute("data-in", ""));
       return;
     }
+    const fold = window.innerHeight;
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < fold && r.bottom > 0) el.setAttribute("data-in", "");
+    });
+    document.documentElement.classList.add("js");
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -21,10 +27,8 @@ export function RevealObserver() {
       },
       { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
     );
-    els.forEach((el) => io.observe(el));
+    els.filter((el) => !el.hasAttribute("data-in")).forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [pathname]);
   return null;
 }
-
-export const JS_FLAG_SCRIPT = "document.documentElement.classList.add('js')";

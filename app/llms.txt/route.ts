@@ -1,6 +1,7 @@
 import { BILLING_FAQ } from "@/components/marketing";
 import { FEATURES } from "@/components/pricing";
 import { GRACE_DAYS, MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah, quote } from "@/lib/billing";
+import { ANNUAL_QUOTA } from "@/lib/leave";
 import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -32,7 +33,7 @@ ${SITE_DESCRIPTION} Seluruh antarmuka berbahasa Indonesia. Pembayaran dalam Rupi
 
 ${FEATURES.map((f) => `- ${f}`).join("\n")}
 - 4 jenis cuti: tahunan, sakit, izin tidak dibayar, dan melahirkan.
-- Saldo cuti tahunan 12 hari per tahun, terpotong otomatis saat cuti disetujui; Sabtu dan Minggu tidak dihitung; saldo tidak bisa minus.
+- Saldo cuti tahunan ${ANNUAL_QUOTA} hari per tahun, terpotong otomatis saat cuti disetujui; Sabtu dan Minggu tidak dihitung; saldo tidak bisa minus.
 - Pengajuan yang tanggalnya bentrok dengan cuti lain otomatis ditolak.
 - Kartu "siapa cuti bulan ini" di dashboard tanpa membuka jenis cuti (data kesehatan tetap privat).
 - Server dan database di region Asia (Tokyo).

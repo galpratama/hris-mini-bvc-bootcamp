@@ -1,4 +1,8 @@
 import type { CSSProperties } from "react";
+import { ANNUAL_QUOTA } from "@/lib/leave";
+
+const USED = 3;
+const LEFT = ANNUAL_QUOTA - USED;
 
 const style = (vars: Record<string, string>) => vars as CSSProperties;
 
@@ -7,9 +11,9 @@ export function HeroMocks() {
     <div aria-hidden className="relative mx-auto mt-14 max-w-5xl [perspective:1600px] sm:mt-16">
       <div className="pointer-events-none absolute inset-x-10 -top-10 bottom-0 rounded-full bg-gradient-to-b from-violet/25 via-pink/20 to-transparent blur-3xl" />
 
-      <div className="relative grid items-end gap-4 [perspective:1400px] sm:grid-cols-[1.1fr_1fr_1.1fr] sm:gap-0">
+      <div className="relative grid items-end gap-4 [perspective:1400px] md:grid-cols-[1.1fr_1fr_1.1fr] md:gap-0">
         <div
-          className="hero-card glass-card relative z-0 hidden p-5 sm:block sm:-mr-6"
+          className="hero-card glass-card relative z-0 hidden p-5 md:-mr-6 md:block"
           style={style({ "--d": "450ms", "--tilt": "rotateY(16deg) rotateX(6deg)" })}
         >
           <p className="font-semibold">Pengajuan cuti</p>
@@ -51,7 +55,7 @@ export function HeroMocks() {
         </div>
 
         <div
-          className="hero-card glass-card relative z-10 p-6 sm:-mb-6"
+          className="hero-card glass-card relative z-10 p-6 md:-mb-6"
           style={style({ "--d": "300ms", "--tilt": "none" })}
         >
           <div className="flex items-center justify-between">
@@ -63,7 +67,7 @@ export function HeroMocks() {
               <circle cx="18" cy="18" r="15.9" fill="none" stroke="#ecebfd" strokeWidth="3.2" />
               <circle
                 cx="18" cy="18" r="15.9" fill="none" stroke="url(#g2)" strokeWidth="3.2" strokeLinecap="round"
-                pathLength={100} className="ring" style={style({ "--len": "75", "--d": "900ms" })}
+                pathLength={100} className="ring" style={style({ "--len": String((LEFT / ANNUAL_QUOTA) * 100), "--d": "900ms" })}
               />
               <defs>
                 <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
@@ -73,14 +77,14 @@ export function HeroMocks() {
               </defs>
             </svg>
             <div className="absolute inset-0 grid place-content-center text-center">
-              <span className="text-4xl font-bold tracking-tight">9</span>
-              <span className="text-xs text-muted">dari 12 hari</span>
+              <span className="text-4xl font-bold tracking-tight">{LEFT}</span>
+              <span className="text-xs text-muted">dari {ANNUAL_QUOTA} hari</span>
             </div>
           </div>
           <ul className="mt-5 grid gap-2 text-sm">
             {[
-              ["bg-primary", "Tersisa", "9 hari"],
-              ["bg-violet/40", "Terpakai", "3 hari"],
+              ["bg-primary", "Tersisa", `${LEFT} hari`],
+              ["bg-violet/40", "Terpakai", `${USED} hari`],
             ].map(([dot, label, val]) => (
               <li key={label} className="flex items-center justify-between">
                 <span className="flex items-center gap-2 text-muted"><span className={`size-2 rounded-full ${dot}`} />{label}</span>
@@ -91,7 +95,7 @@ export function HeroMocks() {
         </div>
 
         <div
-          className="hero-card glass-card relative z-0 hidden p-5 sm:block sm:-ml-6"
+          className="hero-card glass-card relative z-0 hidden p-5 md:-ml-6 md:block"
           style={style({ "--d": "600ms", "--tilt": "rotateY(-16deg) rotateX(6deg)" })}
         >
           <p className="font-semibold">Status pengajuan</p>

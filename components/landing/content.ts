@@ -1,8 +1,6 @@
 import { BILLING_FAQ } from "@/components/marketing";
-import { PLANS, TRIAL_DAYS } from "@/lib/billing";
+import { PLANS, TRIAL_DAYS, formatRupiah as rp } from "@/lib/billing";
 import { ANNUAL_QUOTA } from "@/lib/leave";
-
-const rp = (n: number) => `Rp${n.toLocaleString("id-ID")}`;
 
 export const LANDING_FAQ = [
   {
