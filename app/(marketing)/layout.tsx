@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Instrument_Serif } from "next/font/google";
 import { Logo } from "@/components/icons";
+import { TRY_FREE } from "@/components/pricing";
 import { MarketingSiteJsonLd } from "@/components/json-ld";
 import { RevealObserver } from "@/components/landing/reveal";
 import { MobileMenu } from "@/components/landing/mobile-menu";
@@ -23,7 +24,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
           <Link href="/" aria-label="HRIS Mini, beranda"><Logo /></Link>
           <nav aria-label="Menu utama" className="hidden items-center gap-1 rounded-full bg-page/80 p-1 text-sm md:flex">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="rounded-full px-4 py-1.5 text-ink/75 transition hover:bg-white hover:text-ink hover:shadow-sm">
+              <Link key={n.href} href={n.href} className="rounded-full px-4 py-1.5 text-ink/75 transition outline-none hover:bg-white hover:text-ink hover:shadow-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                 {n.label}
               </Link>
             ))}
@@ -49,7 +50,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
             <ul className="grid gap-1.5 text-sm text-muted">
               <li><Link href="/#fitur" className="hover:text-primary">Fitur</Link></li>
               <li><Link href="/harga" className="hover:text-primary">Harga</Link></li>
-              <li><Link href="/daftar" className="hover:text-primary">Daftar gratis</Link></li>
+              <li><Link href="/daftar" className="hover:text-primary">{TRY_FREE}</Link></li>
               <li><Link href="/login" className="hover:text-primary">Masuk</Link></li>
             </ul>
           </div>

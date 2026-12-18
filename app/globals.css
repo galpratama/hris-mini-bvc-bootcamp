@@ -27,7 +27,7 @@ body {
 }
 
 @utility btn {
-  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60;
 }
 
 @utility btn-primary {
@@ -189,12 +189,13 @@ html {
 .lift {
   transition:
     opacity 0.7s var(--ease-out-soft) var(--d, 0ms),
-    transform 0.35s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft) var(--d, 0ms),
+    translate 0.35s var(--ease-out-soft),
     box-shadow 0.35s var(--ease-out-soft);
 }
 @media (hover: hover) {
   .lift:hover {
-    transform: translateY(-4px);
+    translate: 0 -4px;
     box-shadow: 0 28px 50px -30px rgba(59, 59, 227, 0.45);
   }
 }
@@ -220,4 +221,11 @@ html {
     transition-delay: 0ms !important;
   }
   .js [data-reveal]:not([data-in]) { opacity: 1; transform: none; }
+}
+
+@media print {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

@@ -25,7 +25,7 @@ export function RevealObserver() {
           io.unobserve(e.target);
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.15 },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0 },
     );
     els.filter((el) => !el.hasAttribute("data-in")).forEach((el) => io.observe(el));
     return () => io.disconnect();

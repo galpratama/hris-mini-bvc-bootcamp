@@ -50,4 +50,6 @@ export function PlanCard({ cycle, children, highlight = false }: { cycle: Cycle;
   );
 }
 
+export const TRY_FREE = `Coba gratis ${TRIAL_DAYS} hari`;
+
 export const TRIAL_LINE = `Gratis ${TRIAL_DAYS} hari untuk semua fitur. Tanpa kartu kredit.`;

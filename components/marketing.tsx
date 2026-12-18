@@ -56,7 +56,7 @@ export function Faq({ items }: { items: readonly { q: string; a: string }[] }) {
     <div className="faq divide-y divide-line rounded-3xl border border-line bg-white">
       {items.map((item) => (
         <details key={item.q} className="group px-6 py-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold transition-colors hover:text-primary [&::-webkit-details-marker]:hidden">
+          <summary className="-mx-2 flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-2 font-semibold transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
             {item.q}
             <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-page text-lg text-muted transition-transform duration-300 group-open:rotate-45 group-open:bg-primary-soft group-open:text-primary">+</span>
           </summary>
@@ -69,26 +69,32 @@ export function Faq({ items }: { items: readonly { q: string; a: string }[] }) {
 
 export const BILLING_FAQ = [
   {
+    id: "trial",
     q: "Apakah benar gratis 14 hari?",
     a: "Ya. Semua fitur bisa dipakai selama 14 hari sejak perusahaan didaftarkan, tanpa kartu kredit. Setelah itu kamu memilih paket bulanan atau tahunan dari menu Tagihan.",
   },
   {
+    id: "billing",
     q: "Bagaimana tagihan dihitung?",
     a: "Jumlah karyawan aktif saat tagihan dibuat dikali harga per karyawan, minimal 5 karyawan. Karyawan yang dinonaktifkan tidak ditagih.",
   },
   {
+    id: "midterm",
     q: "Kalau menambah karyawan di tengah periode?",
     a: "Tidak ada tagihan tambahan di tengah periode. Karyawan baru baru dihitung di tagihan berikutnya.",
   },
   {
+    id: "payment",
     q: "Bisa bayar pakai apa?",
     a: "QRIS, transfer virtual account bank, e-wallet dan kartu, semuanya lewat halaman pembayaran Midtrans.",
   },
   {
+    id: "late",
     q: "Kalau telat bayar?",
     a: "Ada masa tenggang 7 hari dan aplikasi tetap bisa dipakai. Setelah itu akun dibatasi: data tetap bisa dilihat, tapi pengajuan cuti baru dikunci sampai tagihan lunas. Data tidak pernah dihapus karena telat bayar.",
   },
   {
+    id: "cancel",
     q: "Bisa berhenti kapan saja?",
     a: "Bisa. Cukup tidak memperpanjang langganan. Tidak ada kontrak dan tidak ada biaya pembatalan.",
   },

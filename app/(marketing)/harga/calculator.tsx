@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { TRY_FREE } from "@/components/pricing";
 import { MIN_SEATS, PLANS, formatRupiah, quote } from "@/lib/billing";
 
 export function PriceCalculator() {
@@ -49,7 +50,7 @@ export function PriceCalculator() {
           <p className="mt-1 text-3xl font-bold tracking-tight" aria-live="polite">{formatRupiah(yearly.amount)}</p>
           <p className="text-sm text-muted">per tahun · hemat {formatRupiah(saving)}</p>
         </div>
-        <Link href="/daftar" className="btn-primary sm:col-span-2">Coba gratis 14 hari dulu</Link>
+        <Link href="/daftar" className="btn-primary sm:col-span-2">{TRY_FREE}</Link>
       </div>
     </div>
   );

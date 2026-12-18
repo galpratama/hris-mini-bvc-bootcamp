@@ -10,6 +10,7 @@ const DAYS = 3;
 
 export function ApprovalDemo() {
   const ref = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("pending");
   const [balance, setBalance] = useState(START);
   const [run, setRun] = useState(0);
@@ -51,6 +52,7 @@ export function ApprovalDemo() {
   }, [run]);
 
   const replay = () => {
+    cardRef.current?.focus();
     setPhase("pending");
     setBalance(START);
     setRun((n) => n + 1);
@@ -60,7 +62,8 @@ export function ApprovalDemo() {
 
   return (
     <div ref={ref} role="group" aria-label="Contoh persetujuan cuti" className="relative">
-      <div className="glass-card p-5 sm:p-6">
+      <div ref={cardRef} tabIndex={-1} className="glass-card p-5 outline-none sm:p-6">
+        <span className="mb-4 inline-flex rounded-full bg-page px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase">Contoh tampilan</span>
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-pink to-violet font-semibold text-white">RA</span>
@@ -70,6 +73,7 @@ export function ApprovalDemo() {
             </div>
           </div>
           <span
+            aria-live="polite"
             className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-500 ${
               approved ? "bg-ok-soft text-ok-ink" : "bg-[#fff4d6] text-[#8a5a00]"
             }`}
@@ -95,7 +99,7 @@ export function ApprovalDemo() {
         <p className="mt-4 text-sm text-muted">“Pulang kampung, acara keluarga.”</p>
 
         <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
-          <p className="text-sm">
+          <p aria-live="polite" className="text-sm">
             Sisa saldo{" "}
             <b className={`tabular-nums transition-colors ${approved ? "text-primary" : ""}`}>{balance}</b> hari
           </p>
@@ -112,15 +116,14 @@ export function ApprovalDemo() {
         </div>
       </div>
 
-      {approved && (
-        <button
-          type="button"
-          onClick={replay}
-          className="mt-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition hover:text-primary"
-        >
-          ↻ Putar ulang
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={replay}
+        disabled={!approved}
+        className="mt-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary disabled:invisible"
+      >
+        ↻ Putar ulang
+      </button>
     </div>
   );
 }

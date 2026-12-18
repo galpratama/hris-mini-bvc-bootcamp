@@ -2,6 +2,8 @@ import { BILLING_FAQ } from "@/components/marketing";
 import { PLANS, TRIAL_DAYS, formatRupiah as rp } from "@/lib/billing";
 import { ANNUAL_QUOTA } from "@/lib/leave";
 
+const COVERED_ABOVE = new Set(["trial", "billing"]);
+
 export const LANDING_FAQ = [
   {
     q: "Apa itu HRIS Mini?",
@@ -15,5 +17,5 @@ export const LANDING_FAQ = [
     q: "Berapa harganya?",
     a: `${rp(PLANS.monthly.pricePerSeatMonth)} per karyawan per bulan untuk paket bulanan, atau ${rp(PLANS.yearly.pricePerSeatMonth)} per karyawan per bulan kalau bayar tahunan. Gratis ${TRIAL_DAYS} hari tanpa kartu kredit.`,
   },
-  ...BILLING_FAQ.filter((f) => f.q !== "Apakah benar gratis 14 hari?" && f.q !== "Bagaimana tagihan dihitung?"),
+  ...BILLING_FAQ.filter((f) => !COVERED_ABOVE.has(f.id)),
 ];

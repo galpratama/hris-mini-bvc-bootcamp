@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BILLING_FAQ, Faq, Section, SectionTitle } from "@/components/marketing";
-import { PlanCard, TRIAL_LINE } from "@/components/pricing";
+import { PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
 import { MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah, quote } from "@/lib/billing";
 import { pageMetadata } from "@/lib/site";
 import { JsonLd, breadcrumbLd, faqLd, productLd } from "@/components/json-ld";
@@ -35,10 +35,10 @@ export default function PricingPage() {
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <PlanCard cycle="monthly">
-            <Link href="/daftar" className="btn-outline w-full">Coba gratis 14 hari</Link>
+            <Link href="/daftar" aria-label={`${TRY_FREE}, paket bulanan`} className="btn-outline w-full">{TRY_FREE}</Link>
           </PlanCard>
           <PlanCard cycle="yearly" highlight>
-            <Link href="/daftar" className="btn-primary w-full">Coba gratis 14 hari</Link>
+            <Link href="/daftar" aria-label={`${TRY_FREE}, paket tahunan`} className="btn-primary w-full">{TRY_FREE}</Link>
           </PlanCard>
         </div>
       </Section>

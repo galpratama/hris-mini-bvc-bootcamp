@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/site";
 import { PLANS, TRIAL_DAYS, formatRupiah } from "@/lib/billing";
 import dashboardShot from "@/public/landing/dashboard.jpg";
 import { BrowserShot, Eyebrow, Faq, Section, SectionTitle } from "@/components/marketing";
-import { PlanCard, TRIAL_LINE } from "@/components/pricing";
+import { PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
 import { HeroMocks } from "@/components/landing/hero-mocks";
 import { Bento } from "@/components/landing/bento";
 import { ApprovalDemo } from "@/components/landing/approval-demo";
@@ -19,8 +19,6 @@ export const metadata: Metadata = pageMetadata({
     `Aplikasi cuti karyawan untuk tim 5–200 orang: pengajuan dari HP, approval atasan satu klik, saldo cuti terhitung otomatis. Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan, gratis ${TRIAL_DAYS} hari.`,
   path: "/",
 });
-
-const TRY_FREE = `Coba gratis ${TRIAL_DAYS} hari`;
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -69,8 +67,8 @@ export default function LandingPage() {
           <h1 className="rise mt-6 text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl" style={d(80)}>
             Cuti karyawan beres dalam <span className="accent">satu klik</span>, bukan sepuluh chat.
           </h1>
-          <p className="rise mx-auto mt-6 max-w-2xl text-lg text-pretty text-muted" style={d(180)}>
-            HRIS Mini adalah aplikasi pengajuan cuti karyawan. Karyawan mengajukan dari HP, atasan langsung menyetujui, saldo terhitung sendiri. Tanpa spreadsheet dan tanpa rekap manual di akhir bulan.
+          <p className="rise mx-auto mt-6 max-w-2xl text-lg text-pretty text-[#575b69]" style={d(180)}>
+            HRIS Mini adalah aplikasi pengajuan cuti karyawan. Karyawan mengajukan dari HP, atasan menyetujui dalam satu klik, saldo terhitung sendiri. Tanpa spreadsheet dan tanpa rekap manual di akhir bulan.
           </p>
           <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={d(260)}>
             <Link href="/daftar" className="btn-primary min-h-12 rounded-full px-7 text-base shadow-[0_12px_30px_-10px_rgba(59,59,227,.7)]">
@@ -78,7 +76,7 @@ export default function LandingPage() {
             </Link>
             <Link href="/harga" className="btn-outline min-h-12 rounded-full px-7 text-base">Lihat harga</Link>
           </div>
-          <p className="rise mt-4 text-sm text-muted" style={d(320)}>Tanpa kartu kredit · Bayar pakai QRIS, VA atau e-wallet</p>
+          <p className="rise mt-4 text-sm text-[#575b69]" style={d(320)}>Tanpa kartu kredit · Bayar pakai QRIS, VA atau e-wallet</p>
         </div>
         <HeroMocks />
       </section>
@@ -224,7 +222,7 @@ export default function LandingPage() {
             </h2>
             <p className="mt-4 text-white/75">{TRIAL_LINE}</p>
             <Link href="/daftar" className="btn mt-8 min-h-12 rounded-full border-white bg-white px-7 text-base text-[#16134a] hover:bg-primary-soft">
-              Daftarkan perusahaan
+              {TRY_FREE}
             </Link>
           </div>
         </div>
