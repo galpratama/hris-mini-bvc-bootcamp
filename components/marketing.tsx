@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import { GRACE_DAYS, MIN_SEATS, TRIAL_DAYS } from "@/lib/billing";
+import { SITE_URL } from "@/lib/site";
 
 export function BrowserShot({ src, alt, priority = false }: { src: StaticImageData; alt: string; priority?: boolean }) {
   return (
@@ -8,7 +9,7 @@ export function BrowserShot({ src, alt, priority = false }: { src: StaticImageDa
         <span className="size-2.5 rounded-full bg-[#ff5f57]" />
         <span className="size-2.5 rounded-full bg-[#febc2e]" />
         <span className="size-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-3 rounded-md bg-page px-3 py-0.5 text-xs text-muted">hris-mini.app</span>
+        <span className="ml-3 rounded-md bg-page px-3 py-0.5 text-xs text-muted">{new URL(SITE_URL).host}</span>
       </div>
       <Image src={src} alt={alt} priority={priority} className="block h-auto w-full rounded-[1.1rem] border border-line" sizes="(min-width: 1024px) 1024px, 100vw" />
     </div>

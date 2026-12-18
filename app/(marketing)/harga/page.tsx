@@ -46,7 +46,7 @@ export default function PricingPage() {
         <SectionTitle title="Hitung biaya untuk timmu" />
         <PriceCalculator />
 
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-line">
+        <div tabIndex={0} role="region" aria-label="Contoh harga per jumlah karyawan" className="mt-10 overflow-x-auto rounded-2xl border border-line outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
           <table className="w-full min-w-[480px] text-left">
             <thead className="bg-page text-sm text-muted">
               <tr>

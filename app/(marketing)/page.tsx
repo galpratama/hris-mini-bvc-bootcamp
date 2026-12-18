@@ -68,7 +68,7 @@ export default function LandingPage() {
             Cuti karyawan beres dalam <span className="accent">satu klik</span>, bukan sepuluh chat.
           </h1>
           <p className="rise mx-auto mt-6 max-w-2xl text-lg text-pretty text-[#575b69]" style={d(180)}>
-            HRIS Mini adalah aplikasi pengajuan cuti karyawan. Karyawan mengajukan dari HP, atasan menyetujui dalam satu klik, saldo terhitung sendiri. Tanpa spreadsheet dan tanpa rekap manual di akhir bulan.
+            HRIS Mini adalah aplikasi pengajuan cuti karyawan. Karyawan mengajukan dari HP, atasan menyetujui dalam satu klik, saldo terhitung otomatis. Tanpa spreadsheet dan tanpa rekap manual di akhir bulan.
           </p>
           <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={d(260)}>
             <Link href="/daftar" className="btn-primary min-h-12 rounded-full px-7 text-base shadow-[0_12px_30px_-10px_rgba(59,59,227,.7)]">

@@ -28,7 +28,20 @@ export function RevealObserver() {
       { rootMargin: "0px 0px -12% 0px", threshold: 0 },
     );
     els.filter((el) => !el.hasAttribute("data-in")).forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const mo = new MutationObserver((records) => {
+      for (const r of records) {
+        r.addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          const found = node.matches("[data-reveal]") ? [node] : [...node.querySelectorAll<HTMLElement>("[data-reveal]")];
+          found.filter((el) => !el.hasAttribute("data-in")).forEach((el) => io.observe(el));
+        });
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
   }, [pathname]);
   return null;
 }

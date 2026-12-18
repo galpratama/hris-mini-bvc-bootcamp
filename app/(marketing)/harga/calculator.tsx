@@ -5,8 +5,18 @@ import Link from "next/link";
 import { TRY_FREE } from "@/components/pricing";
 import { MIN_SEATS, PLANS, formatRupiah, quote } from "@/lib/billing";
 
+const MAX = 500;
+const clamp = (n: number) => Math.min(MAX, Math.max(1, Math.round(n)));
+
 export function PriceCalculator() {
   const [people, setPeople] = useState(20);
+  const [draft, setDraft] = useState("20");
+  const set = (n: number) => {
+    const v = clamp(n);
+    setPeople(v);
+    setDraft(String(v));
+  };
+  const commit = () => set(Number(draft) || 1);
   const monthly = quote("monthly", people);
   const yearly = quote("yearly", people);
   const saving = monthly.amount * 12 - yearly.amount;
@@ -20,18 +30,26 @@ export function PriceCalculator() {
             id="people"
             type="range"
             min={1}
-            max={200}
+            max={MAX}
             value={people}
-            onChange={(e) => setPeople(Number(e.target.value))}
-            className="h-2 flex-1 cursor-pointer accent-primary"
+            onChange={(e) => set(Number(e.target.value))}
+            className="range h-2 flex-1 cursor-pointer accent-primary"
           />
           <input
             type="number"
+            inputMode="numeric"
             min={1}
-            max={1000}
-            value={people}
+            max={MAX}
+            step={1}
+            value={draft}
             aria-label="Jumlah karyawan"
-            onChange={(e) => setPeople(Math.max(1, Math.min(1000, Number(e.target.value) || 1)))}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              const n = Number(e.target.value);
+              if (e.target.value !== "" && Number.isFinite(n) && n >= 1) setPeople(clamp(n));
+            }}
+            onBlur={commit}
+            onKeyDown={(e) => e.key === "Enter" && commit()}
             className="input w-24 text-center"
           />
         </div>
@@ -39,15 +57,18 @@ export function PriceCalculator() {
           {people < MIN_SEATS ? `Tagihan minimal ${MIN_SEATS} karyawan, jadi dihitung ${MIN_SEATS}.` : "Hanya karyawan aktif yang dihitung."}
         </p>
       </div>
+      <p aria-live="polite" className="sr-only">
+        {people} karyawan: {formatRupiah(monthly.amount)} per bulan, atau {formatRupiah(yearly.amount)} per tahun.
+      </p>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-xl bg-page p-5">
           <p className="text-sm text-muted">{PLANS.monthly.label}</p>
-          <p className="mt-1 text-3xl font-bold tracking-tight" aria-live="polite">{formatRupiah(monthly.amount)}</p>
+          <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(monthly.amount)}</p>
           <p className="text-sm text-muted">per bulan</p>
         </div>
         <div className="rounded-xl border border-primary bg-primary-soft p-5">
           <p className="text-sm text-primary">{PLANS.yearly.label}</p>
-          <p className="mt-1 text-3xl font-bold tracking-tight" aria-live="polite">{formatRupiah(yearly.amount)}</p>
+          <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(yearly.amount)}</p>
           <p className="text-sm text-muted">per tahun · hemat {formatRupiah(saving)}</p>
         </div>
         <Link href="/daftar" className="btn-primary sm:col-span-2">{TRY_FREE}</Link>

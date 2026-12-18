@@ -33,8 +33,8 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href="/login" className="btn-outline rounded-full">Masuk</Link>
-            <Link href="/daftar" className="btn hidden rounded-full border-ink bg-ink text-white hover:bg-ink/85 sm:inline-flex">{TRY_FREE}</Link>
+            <Link href="/login" className="btn rounded-full border-transparent text-ink hover:bg-page">Masuk</Link>
+            <Link href="/daftar" className="btn-outline hidden rounded-full sm:inline-flex">{TRY_FREE}</Link>
             <MobileMenu items={NAV} />
           </div>
         </div>
