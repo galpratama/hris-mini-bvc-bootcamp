@@ -24,6 +24,7 @@ import {
 import { MIN_PASSWORD_LENGTH, hashPassword, verifyPassword } from "@/lib/password";
 import { isEmail, isUniqueEmailError, normalizeEmail } from "@/lib/email";
 import { saveUpload } from "@/lib/uploads";
+import { LOCKED_MESSAGE, TRIAL_DAYS, addDays, isBillingLocked } from "@/lib/billing";
 
 export type FormState = { error?: string; ok?: string; email?: string } | undefined;
 
@@ -51,7 +52,7 @@ export async function login(_: FormState, formData: FormData): Promise<FormState
 
   await clearFailures(email, ip);
   await createSession(user.id);
-  redirect("/");
+  redirect("/dashboard");
 }
 
 export async function signup(_: FormState, formData: FormData): Promise<FormState> {
@@ -72,7 +73,7 @@ export async function signup(_: FormState, formData: FormData): Promise<FormStat
     userId = await db.transaction(async (tx) => {
       const [company] = await tx
         .insert(companies)
-        .values({ name: companyName, createdAt: new Date().toISOString() })
+        .values({ name: companyName, createdAt: new Date().toISOString(), trialEndsAt: addDays(new Date(), TRIAL_DAYS).toISOString() })
         .returning({ id: companies.id });
       const [user] = await tx
         .insert(users)
@@ -95,7 +96,7 @@ export async function signup(_: FormState, formData: FormData): Promise<FormStat
   }
 
   await createSession(userId);
-  redirect("/");
+  redirect("/dashboard");
 }
 
 export async function logout() {
@@ -111,6 +112,7 @@ async function saveAttachment(data: Buffer, mime: string) {
 
 export async function submitLeave(_: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser();
+  if (isBillingLocked(user.company)) return { error: LOCKED_MESSAGE };
   const type = formData.get("type");
   if (!isLeaveType(type)) return { error: "Jenis cuti tidak dikenal." };
 
@@ -168,6 +170,7 @@ export async function cancelLeave(id: number) {
 
 export async function reviewLeave(_: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser();
+  if (isBillingLocked(user.company)) return { error: LOCKED_MESSAGE };
   const id = Number(formData.get("id"));
   const decision = formData.get("decision");
   const note = text(formData, "note");

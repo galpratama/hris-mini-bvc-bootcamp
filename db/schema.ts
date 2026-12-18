@@ -1,5 +1,6 @@
 import { blob, index, integer, sqliteTable, text, type AnySQLiteColumn } from "drizzle-orm/sqlite-core";
 import type { LeaveStatus, LeaveType } from "../lib/leave";
+import type { Cycle, InvoiceStatus } from "../lib/billing";
 
 export type Role = "admin" | "employee";
 
@@ -8,6 +9,8 @@ export const companies = sqliteTable("companies", {
   name: text("name").notNull(),
   ownerUserId: integer("owner_user_id"),
   createdAt: text("created_at").notNull(),
+  trialEndsAt: text("trial_ends_at"),
+  paidUntil: text("paid_until"),
 });
 
 export const users = sqliteTable(
@@ -66,6 +69,36 @@ export const loginFailures = sqliteTable("login_failures", {
   at: integer("at").notNull(),
 });
 
+export const billingInvoices = sqliteTable(
+  "billing_invoices",
+  {
+    id: text("id").primaryKey(),
+    companyId: integer("company_id")
+      .notNull()
+      .references(() => companies.id),
+    cycle: text("cycle").$type<Cycle>().notNull(),
+    seats: integer("seats").notNull(),
+    amount: integer("amount").notNull(),
+    status: text("status").$type<InvoiceStatus>().notNull().default("pending"),
+    periodStart: text("period_start").notNull(),
+    periodEnd: text("period_end").notNull(),
+    paymentUrl: text("payment_url"),
+    createdAt: text("created_at").notNull(),
+    expiresAt: text("expires_at").notNull(),
+    paidAt: text("paid_at"),
+  },
+  (t) => [index("billing_invoices_company_idx").on(t.companyId)],
+);
+
+export const paymentEvents = sqliteTable("payment_events", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  orderId: text("order_id").notNull(),
+  transactionStatus: text("transaction_status").notNull(),
+  payload: text("payload").notNull(),
+  receivedAt: text("received_at").notNull(),
+});
+
 export type User = typeof users.$inferSelect;
 export type Company = typeof companies.$inferSelect;
 export type LeaveRequest = typeof leaveRequests.$inferSelect;
+export type BillingInvoice = typeof billingInvoices.$inferSelect;

@@ -1,7 +1,7 @@
 import { and, desc, eq, gte, inArray, like, lte, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import { db } from "@/db";
-import { leaveRequests, users } from "@/db/schema";
+import { companies, leaveRequests, users } from "@/db/schema";
 import { ANNUAL_QUOTA } from "@/lib/leave";
 
 export async function getAnnualUsage(userId: number, year: number) {
@@ -154,4 +154,12 @@ export async function countActiveEmployees(companyId: number) {
     .from(users)
     .where(and(eq(users.companyId, companyId), eq(users.active, true)));
   return row.n;
+}
+
+export async function getCompanyBilling(companyId: number) {
+  const [row] = await db
+    .select({ createdAt: companies.createdAt, trialEndsAt: companies.trialEndsAt, paidUntil: companies.paidUntil })
+    .from(companies)
+    .where(eq(companies.id, companyId));
+  return row;
 }

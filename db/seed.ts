@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db } from "./index";
-import { attachments, companies, leaveRequests, loginFailures, sessions, users, type Role } from "./schema";
+import { attachments, billingInvoices, companies, leaveRequests, loginFailures, paymentEvents, sessions, users, type Role } from "./schema";
+import { addDays, addMonths, quote } from "../lib/billing";
 import { hashPassword } from "../lib/password";
 import { countDays, type LeaveStatus, type LeaveType } from "../lib/leave";
 
@@ -19,10 +20,12 @@ if (!url.startsWith("file:") && !process.argv.includes("--force")) {
 
 type Person = { key: string; name: string; jobTitle: string; department: string; manager: string | null; role?: Role };
 
-const tenants: { name: string; domain: string; people: Person[] }[] = [
+const tenants: { name: string; domain: string; trialEndsInDays: number; paid?: boolean; people: Person[] }[] = [
   {
     name: "PT Maju Jaya",
     domain: "majujaya.test",
+    trialEndsInDays: -20,
+    paid: true,
     people: [
       { key: "rina", name: "Rina Wijaya", jobTitle: "Direktur", department: "Direksi", manager: null, role: "admin" },
       { key: "budi", name: "Budi Santoso", jobTitle: "Engineering Manager", department: "Engineering", manager: "rina" },
@@ -37,6 +40,7 @@ const tenants: { name: string; domain: string; people: Person[] }[] = [
   {
     name: "CV Sinar Abadi",
     domain: "sinarabadi.test",
+    trialEndsInDays: 2,
     people: [
       { key: "agus", name: "Agus Salim", jobTitle: "Pemilik", department: "Manajemen", manager: null, role: "admin" },
       { key: "lina", name: "Lina Marlina", jobTitle: "Staf Keuangan", department: "Keuangan", manager: "agus" },
@@ -64,6 +68,8 @@ async function main() {
   await db.delete(loginFailures);
   await db.delete(leaveRequests);
   await db.delete(users);
+  await db.delete(billingInvoices);
+  await db.delete(paymentEvents);
   await db.delete(companies);
 
   const ids = new Map<string, number>();
@@ -72,7 +78,11 @@ async function main() {
   const now = new Date().toISOString();
 
   for (const t of tenants) {
-    const [company] = await db.insert(companies).values({ name: t.name, createdAt: now }).returning({ id: companies.id });
+    const trialEndsAt = addDays(new Date(), t.trialEndsInDays);
+    const [company] = await db
+      .insert(companies)
+      .values({ name: t.name, createdAt: addDays(trialEndsAt, -14).toISOString(), trialEndsAt: trialEndsAt.toISOString() })
+      .returning({ id: companies.id });
     for (const p of t.people) {
       const [row] = await db
         .insert(users)
@@ -92,6 +102,25 @@ async function main() {
     }
     const owner = t.people.find((p) => p.role === "admin")!;
     await db.update(companies).set({ ownerUserId: ids.get(owner.key) }).where(eq(companies.id, company.id));
+
+    if (t.paid) {
+      const q = quote("monthly", t.people.length);
+      const periodEnd = addMonths(trialEndsAt, 1).toISOString();
+      await db.insert(billingInvoices).values({
+        id: `HRIS-${company.id}-seed`,
+        companyId: company.id,
+        cycle: "monthly",
+        seats: q.seats,
+        amount: q.amount,
+        status: "paid",
+        periodStart: trialEndsAt.toISOString(),
+        periodEnd,
+        createdAt: trialEndsAt.toISOString(),
+        expiresAt: addDays(trialEndsAt, 1).toISOString(),
+        paidAt: trialEndsAt.toISOString(),
+      });
+      await db.update(companies).set({ paidUntil: periodEnd }).where(eq(companies.id, company.id));
+    }
   }
 
   for (const r of requests) {
