@@ -6,6 +6,7 @@ import { JsonLd, breadcrumbLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
+  noindex: true,
   title: "Syarat & ketentuan",
   description: `Syarat penggunaan HRIS Mini: masa coba ${TRIAL_DAYS} hari, harga per karyawan, pembayaran lewat Midtrans, masa tenggang ${GRACE_DAYS} hari, pembatalan dan pengembalian dana.`,
   path: "/syarat",

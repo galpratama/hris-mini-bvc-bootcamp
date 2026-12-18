@@ -59,11 +59,6 @@ ${BILLING_FAQ.map((f) => `- ${f.q} ${f.a}`).join("\n")}
 - [Beranda](${absoluteUrl("/")}): ringkasan produk, fitur, keamanan data, dan FAQ.
 - [Harga](${absoluteUrl("/harga")}): paket bulanan dan tahunan, kalkulator biaya, contoh tagihan.
 - [Daftar gratis](${absoluteUrl("/daftar")}): daftarkan perusahaan dan mulai masa coba ${TRIAL_DAYS} hari.
-
-## Optional
-
-- [Syarat & ketentuan](${absoluteUrl("/syarat")}): pembayaran, perpanjangan, pembatalan, pengembalian dana.
-- [Kebijakan privasi](${absoluteUrl("/privasi")}): data yang diproses dan pelindungan data sesuai UU PDP.
 `;
 }
 

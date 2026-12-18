@@ -35,7 +35,7 @@ const MORE_FEATURES = [
 ];
 
 const STEPS = [
-  { title: "Daftarkan perusahaan", text: "Isi nama perusahaan, nama dan email. Kurang dari 2 menit, langsung masuk sebagai admin." },
+  { title: "Daftarkan perusahaan", text: "Isi nama perusahaan, nama, jabatan, email dan password. Kurang dari 2 menit, langsung masuk sebagai admin." },
   { title: "Tambah karyawan & atasan", text: "Buatkan akun untuk tim dan tentukan siapa atasan masing-masing." },
   { title: "Tim mulai mengajukan cuti", text: "Karyawan mengajukan dari HP, atasan menyetujui, saldo langsung diperbarui." },
 ];
@@ -86,7 +86,7 @@ export default function LandingPage() {
         <div className="grid gap-4 md:grid-cols-3">
           {PAINS.map((p, i) => (
             <div key={p.before} data-reveal style={d(i * 120)} className="rounded-3xl border border-line bg-gradient-to-b from-white to-[#faf9ff] p-6">
-              <p className="text-muted"><span className="strike decoration-bad">{p.before}</span></p>
+              <p className="text-muted"><span className="sr-only">Sebelum: </span><span className="strike">{p.before}</span></p>
               <p className="after-line mt-4 flex gap-2.5 font-medium">
                 <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ok-soft text-xs text-ok">✓</span>
                 {p.after}

@@ -145,7 +145,7 @@ html {
 }
 
 .strike {
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px;
+  background: linear-gradient(var(--color-bad), var(--color-bad)) no-repeat 0 55% / 0 1.5px;
   transition: background-size 0.7s var(--ease-out-soft) 0.35s, color 0.4s ease 0.35s;
 }
 [data-in] .strike {

@@ -69,7 +69,7 @@ export function ApprovalDemo() {
         <span className="mb-4 inline-flex rounded-full bg-page px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase">Contoh tampilan</span>
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-pink to-violet font-semibold text-white">RA</span>
+            <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-violet to-primary font-semibold text-white">RA</span>
             <div>
               <p className="font-semibold">Rina Anggraini</p>
               <p className="text-sm text-muted">Desainer · Tim Produk</p>

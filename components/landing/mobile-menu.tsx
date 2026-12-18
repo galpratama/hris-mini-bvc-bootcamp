@@ -9,6 +9,11 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
   const pathname = usePathname();
   const ref = useRef<HTMLDetailsElement>(null);
   const [open, setOpen] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -47,7 +52,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
       <summary aria-label="Menu" className="btn-outline list-none rounded-full px-3 [&::-webkit-details-marker]:hidden">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </summary>
-      <nav aria-label="Menu utama" className="absolute right-0 mt-2 grid w-52 gap-1 rounded-2xl border border-line bg-white p-2 shadow-xl">
+      <nav aria-label="Navigasi" className="absolute right-0 mt-2 grid w-52 gap-1 rounded-2xl border border-line bg-white p-2 shadow-xl">
         {items.map((n) => (
           <Link key={n.href} href={n.href} onClick={close} className="flex min-h-11 items-center rounded-xl px-3 outline-none hover:bg-page focus-visible:ring-2 focus-visible:ring-primary">{n.label}</Link>
         ))}

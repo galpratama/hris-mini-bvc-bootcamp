@@ -4,6 +4,7 @@ import { JsonLd, breadcrumbLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
+  noindex: true,
   title: "Kebijakan privasi",
   description: "Data apa yang diproses HRIS Mini, untuk apa, siapa pihak yang terlibat, dan bagaimana data cuti serta surat dokter karyawan dijaga sesuai UU PDP.",
   path: "/privasi",

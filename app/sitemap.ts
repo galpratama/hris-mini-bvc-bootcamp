@@ -14,7 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "monthly"),
     page("/harga", 0.9, "monthly"),
     page("/daftar", 0.8, "yearly"),
-    page("/privasi", 0.3, "yearly"),
-    page("/syarat", 0.3, "yearly"),
   ];
 }

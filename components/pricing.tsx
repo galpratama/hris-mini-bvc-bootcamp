@@ -4,7 +4,7 @@ export const FEATURES = [
   "Pengajuan cuti tahunan, sakit, izin & melahirkan",
   "Approval atasan satu klik",
   "Saldo cuti terhitung otomatis",
-  "Upload surat dokter (hanya karyawan & atasannya)",
+  "Unggah surat dokter (hanya karyawan & atasannya)",
   "Kelola karyawan, atasan & admin",
   "Data tiap perusahaan terpisah",
 ];

@@ -24,7 +24,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
 
       <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-white/70 bg-white/75 py-2 pr-2 pl-3 shadow-[0_8px_30px_-12px_rgba(17,19,24,.18)] backdrop-blur-xl">
-          <Link href="/" aria-label="HRIS Mini, beranda"><Logo /></Link>
+          <Link href="/" aria-label="HRIS Mini, beranda" className="max-[359px]:[&>span>span:last-child]:hidden"><Logo /></Link>
           <nav aria-label="Navigasi" className="hidden items-center gap-1 rounded-full bg-page/80 p-1 text-sm md:flex">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center rounded-full px-4 text-ink/75 transition outline-none hover:bg-white hover:text-ink hover:shadow-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">

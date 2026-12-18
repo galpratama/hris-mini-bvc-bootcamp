@@ -30,7 +30,7 @@ export default function PricingPage() {
       <Section className="hero-glow pt-32! sm:pt-40!">
         <div className="max-w-2xl">
           <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">Bayar sesuai jumlah <span className="accent">karyawan aktif</span></h1>
-          <p className="mt-4 text-lg text-muted">Satu paket berisi semua fitur. Pilih bulanan atau tahunan. {TRIAL_LINE}</p>
+          <p className="mt-4 text-lg text-[#575b69]">Satu paket berisi semua fitur. Pilih bulanan atau tahunan. {TRIAL_LINE}</p>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <PlanCard cycle="monthly">

@@ -28,17 +28,20 @@ export function pageMetadata({
   description,
   path,
   absoluteTitle = false,
+  noindex = false,
 }: {
   title: string;
   description: string;
   path: string;
   absoluteTitle?: boolean;
+  noindex?: boolean;
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} · ${SITE_NAME}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
+    ...(noindex && { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",
       locale: "id_ID",

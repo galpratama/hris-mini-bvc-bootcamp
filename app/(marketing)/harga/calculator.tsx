@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { TRY_FREE } from "@/components/pricing";
 import { MIN_SEATS, PLANS, formatRupiah, quote } from "@/lib/billing";
@@ -17,6 +17,13 @@ export function PriceCalculator() {
     setDraft(String(v));
   };
   const commit = () => set(Number(draft) || 1);
+  const n = Number(draft);
+  const invalid = draft.trim() === "" || !Number.isFinite(n) || n < 1;
+  const [spoken, setSpoken] = useState(people);
+  useEffect(() => {
+    const t = setTimeout(() => setSpoken(people), 500);
+    return () => clearTimeout(t);
+  }, [people]);
   const monthly = quote("monthly", people);
   const yearly = quote("yearly", people);
   const saving = monthly.amount * 12 - yearly.amount;
@@ -50,17 +57,19 @@ export function PriceCalculator() {
             }}
             onBlur={commit}
             onKeyDown={(e) => e.key === "Enter" && commit()}
+            aria-invalid={invalid || undefined}
+            aria-describedby="people-hint"
             className="input w-24 text-center"
           />
         </div>
-        <p className="mt-3 text-sm text-muted">
-          {people < MIN_SEATS ? `Tagihan minimal ${MIN_SEATS} karyawan, jadi dihitung ${MIN_SEATS}.` : "Hanya karyawan aktif yang dihitung."}
+        <p id="people-hint" className={`mt-3 text-sm ${invalid ? "text-bad" : "text-[#575b69]"}`}>
+          {invalid ? `Isi minimal 1 karyawan. Harga di samping masih untuk ${people} karyawan.` : people < MIN_SEATS ? `Tagihan minimal ${MIN_SEATS} karyawan, jadi dihitung ${MIN_SEATS}.` : "Hanya karyawan aktif yang dihitung."}
         </p>
       </div>
       <p aria-live="polite" className="sr-only">
-        {people} karyawan: {formatRupiah(monthly.amount)} per bulan, atau {formatRupiah(yearly.amount)} per tahun.
+        {spoken} karyawan: {formatRupiah(quote("monthly", spoken).amount)} per bulan, atau {formatRupiah(quote("yearly", spoken).amount)} per tahun.
       </p>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className={`grid gap-4 transition-opacity sm:grid-cols-2 ${invalid ? "opacity-50" : ""}`}>
         <div className="rounded-xl bg-page p-5">
           <p className="text-sm text-muted">{PLANS.monthly.label}</p>
           <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(monthly.amount)}</p>
@@ -69,7 +78,7 @@ export function PriceCalculator() {
         <div className="rounded-xl border border-primary bg-primary-soft p-5">
           <p className="text-sm text-primary">{PLANS.yearly.label}</p>
           <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(yearly.amount)}</p>
-          <p className="text-sm text-muted">per tahun · hemat {formatRupiah(saving)}</p>
+          <p className="text-sm text-[#575b69]">per tahun · hemat {formatRupiah(saving)}</p>
         </div>
         <Link href="/daftar" className="btn-primary sm:col-span-2">{TRY_FREE}</Link>
       </div>
