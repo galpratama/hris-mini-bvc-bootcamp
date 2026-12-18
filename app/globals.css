@@ -45,3 +45,179 @@ body {
 @utility btn-bad {
   @apply btn border-bad bg-white text-bad hover:bg-bad-soft;
 }
+
+/* ---------- Marketing ---------- */
+
+@theme {
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --color-violet: #7b5cff;
+  --color-pink: #f6a8d8;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@utility accent {
+  @apply font-serif font-normal italic tracking-normal;
+  background: linear-gradient(100deg, var(--color-primary), var(--color-violet) 60%, #c060d8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.1em;
+  margin-right: -0.06em;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 px-3 py-1 text-xs font-medium text-muted shadow-sm backdrop-blur;
+}
+
+@utility glass-card {
+  @apply rounded-3xl border border-white/70 bg-white/80 shadow-[0_24px_60px_-28px_rgba(59,59,227,.35)] backdrop-blur;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(40% 50% at 50% 62%, rgba(123, 92, 255, 0.28), transparent 70%),
+    radial-gradient(30% 35% at 78% 18%, rgba(246, 168, 216, 0.45), transparent 70%),
+    radial-gradient(30% 35% at 18% 30%, rgba(196, 181, 253, 0.4), transparent 70%),
+    linear-gradient(180deg, #f7f5ff 0%, #ffffff 85%);
+}
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 40%, transparent 100%);
+}
+
+/* Hero entrance: pure CSS so it works before hydration. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(60px) rotateX(18deg) scale(0.96); }
+  to { opacity: 1; transform: var(--tilt, none); }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.rise {
+  animation: rise 0.8s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-card {
+  animation: card-in 1.1s var(--ease-out-soft) both;
+  animation-delay: var(--d, 0ms);
+  transform: var(--tilt, none);
+}
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s var(--ease-out-soft) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.ring {
+  stroke-dasharray: var(--len) 100;
+  stroke-dashoffset: var(--len);
+  animation: draw 1.4s var(--ease-out-soft) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Scroll reveal. Hidden only when JS runs (html.js) and the observer has not seen it yet. */
+.js [data-reveal]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--d, 0ms);
+}
+
+/* Before → after: the old way gets crossed out, then the new way appears. */
+.strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px;
+  transition: background-size 0.7s var(--ease-out-soft) 0.35s, color 0.4s ease 0.35s;
+}
+[data-in] .strike {
+  background-size: 100% 1.5px;
+}
+.after-line {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease 0.9s, transform 0.5s var(--ease-out-soft) 0.9s;
+}
+[data-in] .after-line {
+  opacity: 1;
+  transform: none;
+}
+
+/* Steps: connector fills as the section enters. */
+.step-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-out-soft) 0.2s;
+}
+[data-in] .step-line {
+  transform: scaleX(1);
+}
+
+/* Bento minis: animate their own content once visible. */
+.js [data-reveal] .mini-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+[data-in] .mini-draw {
+  animation: draw 1.4s var(--ease-out-soft) 0.3s forwards;
+}
+.js [data-reveal] .pop {
+  opacity: 0;
+  transform: scale(0.85);
+}
+.js [data-reveal][data-in] .pop,
+[data-in] .pop {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.4s ease, transform 0.5s var(--ease-out-soft);
+  transition-delay: var(--pd, 0.5s);
+}
+
+.lift {
+  transition: transform 0.35s var(--ease-out-soft), box-shadow 0.35s var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 50px -30px rgba(59, 59, 227, 0.45);
+  }
+}
+
+/* FAQ: smooth height where supported. */
+.faq details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.35s var(--ease-out-soft), content-visibility 0.35s allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
+}
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-reveal]:not([data-in]) { opacity: 1; transform: none; }
+}

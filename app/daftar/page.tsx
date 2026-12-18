@@ -1,8 +1,17 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { Logo } from "@/components/icons";
 import { SignupForm } from "./signup-form";
+import { TRIAL_DAYS } from "@/lib/billing";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Daftar gratis",
+  description: `Daftarkan perusahaanmu di HRIS Mini dalam kurang dari 2 menit. Gratis ${TRIAL_DAYS} hari untuk semua fitur, tanpa kartu kredit.`,
+  path: "/daftar",
+});
 
 export default async function SignupPage() {
   if (await getCurrentUser()) redirect("/dashboard");

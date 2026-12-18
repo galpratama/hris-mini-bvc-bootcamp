@@ -1,0 +1,126 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+type Phase = "pending" | "approving" | "approved";
+
+const START = 12;
+const DAYS = 3;
+
+/**
+ * Shows what an approver sees, then plays the one-click approval once:
+ * status flips to Disetujui and the balance counts down 12 → 9.
+ * That is the product's core promise, so this is the one animation that "acts".
+ */
+export function ApprovalDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<Phase>("pending");
+  const [balance, setBalance] = useState(START);
+  const [run, setRun] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timers: number[] = [];
+    const play = () => {
+      if (reduce) {
+        setPhase("approved");
+        setBalance(START - DAYS);
+        return;
+      }
+      timers.push(window.setTimeout(() => setPhase("approving"), 900));
+      timers.push(window.setTimeout(() => setPhase("approved"), 1500));
+      for (let i = 1; i <= DAYS; i++) {
+        timers.push(window.setTimeout(() => setBalance(START - i), 1500 + i * 180));
+      }
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        play();
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, [run]);
+
+  const replay = () => {
+    setPhase("pending");
+    setBalance(START);
+    setRun((n) => n + 1);
+  };
+
+  const approved = phase === "approved";
+
+  return (
+    <div ref={ref} className="relative">
+      <div className="glass-card p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-pink to-violet font-semibold text-white">RA</span>
+            <div>
+              <p className="font-semibold">Rina Anggraini</p>
+              <p className="text-sm text-muted">Desainer · Tim Produk</p>
+            </div>
+          </div>
+          <span
+            aria-live="polite"
+            className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-500 ${
+              approved ? "bg-ok-soft text-ok-ink" : "bg-[#fff4d6] text-[#8a5a00]"
+            }`}
+          >
+            {approved ? "Disetujui" : "Menunggu"}
+          </span>
+        </div>
+
+        <dl className="mt-5 grid grid-cols-3 gap-3 rounded-2xl bg-page p-4 text-sm">
+          <div>
+            <dt className="text-muted">Jenis</dt>
+            <dd className="mt-0.5 font-semibold">Tahunan</dd>
+          </div>
+          <div>
+            <dt className="text-muted">Tanggal</dt>
+            <dd className="mt-0.5 font-semibold">22–24 Des</dd>
+          </div>
+          <div>
+            <dt className="text-muted">Lama</dt>
+            <dd className="mt-0.5 font-semibold">{DAYS} hari kerja</dd>
+          </div>
+        </dl>
+        <p className="mt-4 text-sm text-muted">“Pulang kampung, acara keluarga.”</p>
+
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
+          <p className="text-sm">
+            Sisa saldo{" "}
+            <b className={`tabular-nums transition-colors ${approved ? "text-primary" : ""}`}>{balance}</b> hari
+          </p>
+          <div className="flex gap-2">
+            <span className="btn-bad pointer-events-none">Tolak</span>
+            <span
+              className={`btn pointer-events-none border-ok text-white transition-all duration-300 ${
+                phase === "approving" ? "scale-95 bg-ok/80" : "bg-ok"
+              }`}
+            >
+              {approved ? "✓ Disetujui" : "Setujui"}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={replay}
+        disabled={!approved}
+        className="mt-3 text-sm font-medium text-muted transition hover:text-primary disabled:invisible"
+      >
+        ↻ Putar ulang
+      </button>
+    </div>
+  );
+}

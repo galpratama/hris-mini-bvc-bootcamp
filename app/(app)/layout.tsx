@@ -2,6 +2,11 @@ import { requireUser } from "@/lib/auth";
 import { countPendingForManager, countSubordinates, getDepartments } from "@/lib/data";
 import { Sidebar } from "./sidebar";
 import { BillingBanner } from "@/components/billing-status";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await requireUser();

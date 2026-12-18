@@ -2,22 +2,35 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { BILLING_FAQ, Faq, Section, SectionTitle } from "@/components/marketing";
 import { PlanCard, TRIAL_LINE } from "@/components/pricing";
-import { formatRupiah, quote } from "@/lib/billing";
+import { MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah, quote } from "@/lib/billing";
+import { pageMetadata } from "@/lib/site";
+import { JsonLd, breadcrumbLd, faqLd, productLd } from "@/components/json-ld";
 import { PriceCalculator } from "./calculator";
 
-export const metadata: Metadata = {
-  title: "Harga · HRIS Mini",
-  description: "Rp12.000 per karyawan per bulan, atau Rp10.000 kalau bayar tahunan. Gratis 14 hari, tanpa kartu kredit.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Harga aplikasi cuti karyawan",
+  description: `${formatRupiah(PLANS.monthly.pricePerSeatMonth)} per karyawan per bulan, atau ${formatRupiah(PLANS.yearly.pricePerSeatMonth)} kalau bayar tahunan. Minimal ${MIN_SEATS} karyawan, gratis ${TRIAL_DAYS} hari tanpa kartu kredit.`,
+  path: "/harga",
+});
 
 const EXAMPLES = [10, 25, 50, 100];
 
 export default function PricingPage() {
   return (
     <>
-      <Section className="bg-gradient-to-b from-primary-soft/70 to-white">
+      <JsonLd
+        data={[
+          productLd(),
+          faqLd(BILLING_FAQ),
+          breadcrumbLd([
+            { name: "Beranda", path: "/" },
+            { name: "Harga", path: "/harga" },
+          ]),
+        ]}
+      />
+      <Section className="hero-glow pt-32! sm:pt-40!">
         <div className="max-w-2xl">
-          <h1 className="text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl">Bayar sesuai jumlah karyawan aktif</h1>
+          <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">Bayar sesuai jumlah <span className="accent">karyawan aktif</span></h1>
           <p className="mt-4 text-lg text-muted">Satu paket berisi semua fitur. Pilih bulanan atau tahunan. {TRIAL_LINE}</p>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
