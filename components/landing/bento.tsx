@@ -28,7 +28,7 @@ const PEOPLE = [
 export function Bento() {
   return (
     <div className="grid gap-4 md:grid-cols-5">
-      <Tile className="md:col-span-3" title="Setujui dalam satu klik" text="Atasan melihat semua pengajuan timnya di satu halaman, lalu menyetujui atau menolak dengan alasan.">
+      <Tile className="md:col-span-3" title="Approval tanpa chat" text="Atasan melihat semua pengajuan timnya di satu halaman, lalu menyetujui atau menolak dengan alasan.">
         <div className="flex w-full max-w-md flex-col gap-2.5">
           {PEOPLE.map((p, i) => (
             <div key={p.n} className="pop flex items-center gap-3 rounded-2xl border border-line bg-white px-3 py-2.5 shadow-sm" style={pd(300 + i * 140)}>

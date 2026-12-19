@@ -109,11 +109,11 @@ export function ApprovalDemo() {
             Sisa saldo{" "}
             <b className={`tabular-nums transition-colors ${approved ? "text-primary" : ""}`}>{balance}</b> hari
           </p>
-          <div aria-hidden className="flex gap-2">
-            <span className="inline-flex items-center rounded-full bg-bad-soft px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-bad-ink select-none">Tolak</span>
+          <div aria-hidden className="flex cursor-default gap-2 opacity-80">
+            <span className="inline-flex items-center rounded-full border border-bad/30 px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-bad-ink select-none">Tolak</span>
             <span
-              className={`inline-flex min-w-[7.5rem] items-center justify-center rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 select-none ${
-                phase === "approving" ? "scale-95 bg-ok/80" : "bg-ok"
+              className={`inline-flex min-w-[7.5rem] items-center justify-center rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-ok-ink transition-all duration-300 select-none ${
+                phase === "approving" ? "scale-95 bg-ok-soft/70" : "bg-ok-soft"
               }`}
             >
               {approved ? "✓ Disetujui" : "Setujui"}

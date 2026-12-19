@@ -65,19 +65,19 @@ export function PriceCalculator() {
           />
         </div>
         <p id="people-hint" className={`mt-3 text-sm ${invalid ? "text-bad" : "text-[#575b69]"}`}>
-          {empty ? `Isi minimal 1 karyawan. Harga di samping masih untuk ${people} karyawan.` : tooMany ? `Maksimal ${MAX} karyawan di kalkulator. Harga di samping untuk ${MAX} karyawan.` : people < MIN_SEATS ? `Tagihan minimal ${MIN_SEATS} karyawan, jadi dihitung ${MIN_SEATS}.` : "Hanya karyawan aktif yang dihitung."}
+          {empty ? `Isi minimal 1 karyawan. Harga yang tampil masih untuk ${people} karyawan.` : tooMany ? `Maksimal ${MAX} karyawan di kalkulator. Harga yang tampil untuk ${MAX} karyawan.` : people < MIN_SEATS ? `Tagihan minimal ${MIN_SEATS} karyawan, jadi dihitung ${MIN_SEATS}.` : "Hanya karyawan aktif yang dihitung."}
         </p>
       </div>
       <p aria-live="polite" className="sr-only">
         {spoken} karyawan: {formatRupiah(quote("monthly", spoken).amount)} per bulan, atau {formatRupiah(quote("yearly", spoken).amount)} per tahun.
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className={`rounded-xl bg-page p-5 transition-opacity ${invalid ? "opacity-70" : ""}`}>
+        <div className={`rounded-xl bg-page p-5`}>
           <p className="text-sm text-muted">{PLANS.monthly.label}</p>
           <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(monthly.amount)}</p>
           <p className="text-sm text-muted">per bulan</p>
         </div>
-        <div className={`rounded-xl border border-primary bg-primary-soft p-5 transition-opacity ${invalid ? "opacity-70" : ""}`}>
+        <div className={`rounded-xl border border-primary bg-primary-soft p-5`}>
           <p className="text-sm text-primary">{PLANS.yearly.label}</p>
           <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(yearly.amount)}</p>
           <p className="text-sm text-[#575b69]">per tahun · hemat {formatRupiah(saving)}</p>

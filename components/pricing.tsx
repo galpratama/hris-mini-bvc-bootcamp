@@ -11,7 +11,7 @@ export const FEATURES = [
 
 const COPY: Record<Cycle, { note: string; badge?: string }> = {
   monthly: { note: "Ditagih tiap bulan. Bisa berhenti kapan saja." },
-  yearly: { note: "Ditagih sekali setahun.", badge: `Hemat ${Math.round((1 - PLANS.yearly.pricePerSeatMonth / PLANS.monthly.pricePerSeatMonth) * 100)}%` },
+  yearly: { note: "Ditagih sekali setahun.", badge: `Hemat ${Math.floor((1 - PLANS.yearly.pricePerSeatMonth / PLANS.monthly.pricePerSeatMonth) * 100)}%` },
 };
 
 export function PlanCard({

@@ -237,6 +237,7 @@ html {
   .js .after-line,
   .js [data-reveal] .pop { opacity: 1; transform: none; }
   .js .step-line { transform: none; }
+  .js [data-reveal]:not([data-in]) .strike { background-size: 100% 1.5px; }
   .js [data-reveal] .mini-draw { stroke-dashoffset: 0; }
 }
 

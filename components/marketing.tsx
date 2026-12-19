@@ -93,7 +93,7 @@ export const BILLING_FAQ = [
   {
     id: "late",
     q: "Kalau telat bayar?",
-    a: `Ada masa tenggang ${GRACE_DAYS} hari dan aplikasi tetap bisa dipakai. Setelah itu akun dibatasi: data tetap bisa dilihat, tapi pengajuan cuti baru dikunci sampai tagihan lunas. Data tidak pernah dihapus karena telat bayar.`,
+    a: `Ada masa tenggang ${GRACE_DAYS} hari dan aplikasi tetap bisa dipakai. Setelah itu akun dibatasi: data tetap bisa dilihat, tapi pengajuan cuti, approval dan penambahan karyawan dikunci sampai tagihan lunas. Data tidak pernah dihapus karena telat bayar.`,
   },
   {
     id: "cancel",
