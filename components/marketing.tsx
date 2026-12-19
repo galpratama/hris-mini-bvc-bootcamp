@@ -27,7 +27,7 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export function Section({ id, children, className = "" }: { id?: string; children: React.ReactNode; className?: string }) {
   return (
-    <section id={id} className={`scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28 ${className}`}>
+    <section id={id} className={`scroll-mt-24 px-4 outline-none py-20 sm:px-6 sm:py-28 ${className}`}>
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );

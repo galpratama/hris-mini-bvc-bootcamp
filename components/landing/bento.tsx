@@ -37,7 +37,7 @@ export function Bento() {
                 <p className="text-sm font-semibold">{p.n}</p>
                 <p className="text-xs text-muted">{p.t}</p>
               </div>
-              <span className="rounded-lg bg-ok px-2.5 py-1 text-xs font-semibold text-white">Setujui</span>
+              <span className="rounded-full bg-ok-soft px-2.5 py-1 text-xs font-semibold text-ok-ink">Disetujui</span>
             </div>
           ))}
         </div>

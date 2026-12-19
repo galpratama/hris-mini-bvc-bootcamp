@@ -48,7 +48,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
             <Logo />
             <p className="mt-3 max-w-sm text-sm text-muted">Aplikasi pengajuan cuti karyawan untuk tim {TEAM_SIZE} orang. Pengajuan, approval dan saldo cuti dalam satu tempat.</p>
           </div>
-          <div>
+          <nav aria-label="Produk">
             <p className="mb-2 text-sm font-semibold">Produk</p>
             <ul className="grid gap-0 text-sm text-muted lg:gap-1.5">
               <li><Link href="/#fitur" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Fitur</Link></li>
@@ -56,14 +56,14 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
               <li><Link href="/daftar" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">{TRY_FREE}</Link></li>
               <li><Link href="/login" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Masuk</Link></li>
             </ul>
-          </div>
-          <div>
+          </nav>
+          <nav aria-label="Legal">
             <p className="mb-2 text-sm font-semibold">Legal</p>
             <ul className="grid gap-0 text-sm text-muted lg:gap-1.5">
               <li><Link href="/syarat" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Syarat & ketentuan</Link></li>
               <li><Link href="/privasi" className="inline-flex min-h-11 items-center hover:text-primary lg:min-h-0">Kebijakan privasi</Link></li>
             </ul>
-          </div>
+          </nav>
         </div>
         <p className="border-t border-line px-4 py-4 text-center text-xs text-muted">© HRIS Mini · Pembayaran diproses oleh Midtrans</p>
       </footer>

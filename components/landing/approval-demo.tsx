@@ -102,7 +102,7 @@ export function ApprovalDemo() {
         <p className="mt-4 text-sm text-muted">“Pulang kampung, acara keluarga.”</p>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <p className="sr-only">Status: disetujui. Sisa saldo cuti tahunan menjadi {START - DAYS} hari.</p>
+          <p className="sr-only">Alur contoh: atasan menyetujui cuti {DAYS} hari ini, lalu sisa saldo cuti tahunan Rina turun dari {START} ke {START - DAYS} hari.</p>
           <p aria-hidden className="text-sm">
             Sisa saldo{" "}
             <b className={`tabular-nums transition-colors ${approved ? "text-primary" : ""}`}>{balance}</b> hari
