@@ -44,7 +44,7 @@ const SECURITY = [
   { title: "Data tiap perusahaan terpisah", text: "Diuji otomatis supaya data satu perusahaan tidak bisa dibuka perusahaan lain." },
   { title: "Password tidak disimpan mentah", text: "Password diacak satu arah (hash) sebelum disimpan, dan percobaan login yang salah dibatasi." },
   { title: "Akses dicek di server", text: "Setiap halaman dan setiap aksi dicek di server, bukan cuma disembunyikan di tampilan." },
-  { title: "Database di Asia", text: "Database disimpan di region Tokyo, dekat dengan Indonesia." },
+  { title: "Database di Asia", text: "Database disimpan di region Tokyo, Jepang." },
 ];
 
 export default function LandingPage() {

@@ -1,7 +1,7 @@
 import { MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah, type Cycle } from "@/lib/billing";
 
 export const FEATURES = [
-  "Pengajuan cuti tahunan, sakit, izin & melahirkan",
+  "Pengajuan cuti tahunan, sakit, izin tidak dibayar & melahirkan",
   "Approval atasan satu klik",
   "Saldo cuti terhitung otomatis",
   "Unggah surat dokter (hanya karyawan & atasannya)",

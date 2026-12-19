@@ -78,7 +78,7 @@ export default function PricingPage() {
         <SectionTitle title="Pertanyaan soal tagihan" />
         <Faq items={BILLING_FAQ} />
         <p className="mt-6 text-sm text-muted">
-          Harga dalam Rupiah. Detail pembayaran, perpanjangan dan pembatalan ada di <Link href="/syarat" className="text-primary hover:underline">syarat & ketentuan</Link>.
+          Harga dalam Rupiah. Detail pembayaran, perpanjangan dan pembatalan ada di <Link href="/syarat" className="text-primary underline underline-offset-2">syarat & ketentuan</Link>.
         </p>
       </Section>
     </>

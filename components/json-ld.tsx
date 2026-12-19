@@ -124,7 +124,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]): Node {
 export function webPageLd({ name, description, path }: { name: string; description: string; path: string }): Node {
   return {
     "@type": "WebPage",
-    "@id": `${absoluteUrl(path)}#webpage`,
+    "@id": `${absoluteUrl(path)}${path === "/" ? "/" : ""}#webpage`,
     name,
     description,
     url: absoluteUrl(path),

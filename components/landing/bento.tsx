@@ -72,7 +72,7 @@ export function Bento() {
               </span>
             );
           })}
-          <span className="pop col-span-7 mt-1 rounded-lg bg-bad-soft px-2 py-1 font-medium text-bad-ink" style={pd(1100)}>Bentrok dengan cuti 3–5</span>
+          <span className="pop col-span-7 mt-1 rounded-lg bg-bad-soft px-2 py-1 font-medium text-bad-ink" style={pd(1100)}>Bentrok di tanggal 4–5</span>
         </div>
       </Tile>
 

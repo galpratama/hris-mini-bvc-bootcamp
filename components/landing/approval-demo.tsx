@@ -15,6 +15,7 @@ export function ApprovalDemo() {
   const [balance, setBalance] = useState(START);
   const [run, setRun] = useState(0);
   const [announce, setAnnounce] = useState(false);
+  const [still, setStill] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -23,6 +24,7 @@ export function ApprovalDemo() {
     const timers: number[] = [];
     const play = () => {
       if (reduce) {
+        setStill(true);
         setPhase("approved");
         setBalance(START - DAYS);
         return;
@@ -66,7 +68,7 @@ export function ApprovalDemo() {
     <div ref={ref} role="group" aria-label="Contoh approval cuti" className="relative">
       <p aria-live="polite" className="sr-only">{approved && announce ? `Contoh: cuti disetujui, sisa saldo ${balance} hari.` : ""}</p>
       <div ref={cardRef} tabIndex={-1} className="glass-card p-5 outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-6">
-        <span className="mb-4 inline-flex rounded-full bg-page px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase">Contoh tampilan · diputar otomatis</span>
+        <span className="mb-4 inline-flex rounded-full bg-page px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-muted uppercase">{still ? "Contoh tampilan" : "Contoh tampilan · diputar otomatis"}</span>
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <span aria-hidden className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-violet to-primary font-semibold text-white">RA</span>
@@ -85,7 +87,7 @@ export function ApprovalDemo() {
           </span>
         </div>
 
-        <dl className="mt-5 grid grid-cols-3 gap-3 rounded-2xl bg-page p-4 text-sm">
+        <dl className="mt-5 grid grid-cols-2 gap-3 rounded-2xl sm:grid-cols-3 bg-page p-4 text-sm">
           <div>
             <dt className="text-muted">Jenis</dt>
             <dd className="mt-0.5 font-semibold">Tahunan</dd>
