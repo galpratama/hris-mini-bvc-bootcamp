@@ -15,7 +15,7 @@ export function ApprovalDemo() {
   const [balance, setBalance] = useState(START);
   const [run, setRun] = useState(0);
   const [announce, setAnnounce] = useState(false);
-  const [still, setStill] = useState(false);
+  const [still, setStill] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -24,11 +24,11 @@ export function ApprovalDemo() {
     const timers: number[] = [];
     const play = () => {
       if (reduce) {
-        setStill(true);
         setPhase("approved");
         setBalance(START - DAYS);
         return;
       }
+      setStill(false);
       timers.push(window.setTimeout(() => setPhase("approving"), 900));
       timers.push(window.setTimeout(() => setPhase("approved"), 1500));
       for (let i = 1; i <= DAYS; i++) {

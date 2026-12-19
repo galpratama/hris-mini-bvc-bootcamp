@@ -156,7 +156,7 @@ html {
 .js [data-reveal]:not([data-in]) .strike {
   background-size: 0 1.5px;
 }
-.js .after-line {
+.js [data-reveal]:not([data-in]) .after-line {
   opacity: 0;
   transform: translateY(6px);
 }
