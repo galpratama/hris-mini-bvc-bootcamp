@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 
-const MARKETING_UPDATED = new Date("2026-12-18");
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number, changeFrequency: "monthly" | "yearly") => ({
     url: absoluteUrl(path),
-    lastModified: MARKETING_UPDATED,
     changeFrequency,
     priority,
   });

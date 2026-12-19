@@ -5,7 +5,7 @@ import { TEAM_SIZE, pageMetadata } from "@/lib/site";
 import { PLANS, TRIAL_DAYS, formatRupiah } from "@/lib/billing";
 import dashboardShot from "@/public/landing/dashboard.jpg";
 import { BrowserShot, Eyebrow, Faq, Section, SectionTitle } from "@/components/marketing";
-import { PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
+import { PLAN_LATER, PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
 import { HeroMocks } from "@/components/landing/hero-mocks";
 import { Bento } from "@/components/landing/bento";
 import { ApprovalDemo } from "@/components/landing/approval-demo";
@@ -76,7 +76,7 @@ export default function LandingPage() {
             </Link>
             <Link href="/harga" className="btn-outline min-h-12 rounded-full px-7 text-base">Lihat harga</Link>
           </div>
-          <p className="rise mt-4 text-sm text-[#575b69]" style={d(320)}>Tanpa kartu kredit saat trial · Bayar pakai QRIS, VA atau e-wallet</p>
+          <p className="rise mt-4 text-sm text-[#575b69]" style={d(320)}>Tanpa kartu kredit saat masa coba · Bayar pakai QRIS, VA, e-wallet atau kartu</p>
         </div>
         <HeroMocks />
       </section>
@@ -89,7 +89,7 @@ export default function LandingPage() {
               <p className="text-muted"><span className="sr-only">Sebelum: </span><span className="strike">{p.before}</span></p>
               <p className="after-line mt-4 flex gap-2.5 font-medium">
                 <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ok-soft text-xs text-ok">✓</span>
-                {p.after}
+                <span><span className="sr-only">Sesudah: </span>{p.after}</span>
               </p>
             </div>
           ))}
@@ -205,7 +205,8 @@ export default function LandingPage() {
             </PlanCard>
           </div>
         </div>
-        <p className="mt-8 text-center"><Link href="/harga" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline">Hitung biaya untuk timmu <span aria-hidden>→</span></Link></p>
+        <p className="mt-4 text-center text-sm text-[#575b69]">{PLAN_LATER}</p>
+        <p className="mt-4 text-center"><Link href="/harga" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline">Hitung biaya untuk timmu <span aria-hidden>→</span></Link></p>
       </Section>
 
       <Section id="faq" className="bg-[#fbfaff]">

@@ -1,5 +1,5 @@
 import { BILLING_FAQ } from "@/components/marketing";
-import { PLANS, TRIAL_DAYS, formatRupiah as rp } from "@/lib/billing";
+import { MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah as rp } from "@/lib/billing";
 import { ANNUAL_QUOTA } from "@/lib/leave";
 import { TEAM_SIZE } from "@/lib/site";
 
@@ -16,7 +16,7 @@ export const LANDING_FAQ = [
   },
   {
     q: "Berapa harganya?",
-    a: `${rp(PLANS.monthly.pricePerSeatMonth)} per karyawan per bulan untuk paket bulanan, atau ${rp(PLANS.yearly.pricePerSeatMonth)} per karyawan per bulan kalau bayar tahunan. Gratis ${TRIAL_DAYS} hari tanpa kartu kredit.`,
+    a: `${rp(PLANS.monthly.pricePerSeatMonth)} per karyawan per bulan untuk paket bulanan, atau ${rp(PLANS.yearly.pricePerSeatMonth)} per karyawan per bulan kalau bayar tahunan, minimal ${MIN_SEATS} karyawan. Gratis ${TRIAL_DAYS} hari tanpa kartu kredit.`,
   },
   ...BILLING_FAQ.filter((f) => !COVERED_ABOVE.has(f.id)),
 ];

@@ -1,5 +1,5 @@
 import { FEATURES } from "@/components/pricing";
-import { MIN_SEATS, PLANS, TRIAL_DAYS, type Cycle } from "@/lib/billing";
+import { MAX_TEAM, MIN_SEATS, PLANS, TRIAL_DAYS, type Cycle } from "@/lib/billing";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
 
 type Node = Record<string, unknown>;
@@ -47,7 +47,7 @@ function offerLd(cycle: Cycle): Node {
     priceCurrency: "IDR",
     availability: "https://schema.org/InStock",
     url: absoluteUrl("/harga"),
-    eligibleQuantity: { "@type": "QuantitativeValue", minValue: MIN_SEATS, unitText: "karyawan" },
+    eligibleQuantity: { "@type": "QuantitativeValue", minValue: MIN_SEATS, maxValue: MAX_TEAM, unitText: "karyawan" },
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       price: plan.pricePerSeatMonth,

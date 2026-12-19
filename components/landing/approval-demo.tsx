@@ -76,6 +76,7 @@ export function ApprovalDemo() {
             </div>
           </div>
           <span
+            aria-hidden
             className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-500 ${
               approved ? "bg-ok-soft text-ok-ink" : "bg-[#fff4d6] text-[#8a5a00]"
             }`}
@@ -101,14 +102,15 @@ export function ApprovalDemo() {
         <p className="mt-4 text-sm text-muted">“Pulang kampung, acara keluarga.”</p>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <p className="text-sm">
+          <p className="sr-only">Status: disetujui. Sisa saldo cuti tahunan menjadi {START - DAYS} hari.</p>
+          <p aria-hidden className="text-sm">
             Sisa saldo{" "}
             <b className={`tabular-nums transition-colors ${approved ? "text-primary" : ""}`}>{balance}</b> hari
           </p>
           <div aria-hidden className="flex gap-2">
-            <span className="btn-bad pointer-events-none whitespace-nowrap">Tolak</span>
+            <span className="inline-flex items-center rounded-full bg-bad-soft px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-bad-ink select-none">Tolak</span>
             <span
-              className={`btn pointer-events-none whitespace-nowrap border-ok text-white transition-all duration-300 ${
+              className={`inline-flex items-center rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 select-none ${
                 phase === "approving" ? "scale-95 bg-ok/80" : "bg-ok"
               }`}
             >

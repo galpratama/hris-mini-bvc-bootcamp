@@ -14,7 +14,17 @@ const COPY: Record<Cycle, { note: string; badge?: string }> = {
   yearly: { note: "Ditagih sekali setahun.", badge: `Hemat ${Math.round((1 - PLANS.yearly.pricePerSeatMonth / PLANS.monthly.pricePerSeatMonth) * 100)}%` },
 };
 
-export function PlanCard({ cycle, children, highlight = false }: { cycle: Cycle; children?: React.ReactNode; highlight?: boolean }) {
+export function PlanCard({
+  cycle,
+  children,
+  highlight = false,
+  as: Heading = "h3",
+}: {
+  cycle: Cycle;
+  children?: React.ReactNode;
+  highlight?: boolean;
+  as?: "h2" | "h3";
+}) {
   const plan = PLANS[cycle];
   const copy = COPY[cycle];
   return (
@@ -27,7 +37,7 @@ export function PlanCard({ cycle, children, highlight = false }: { cycle: Cycle;
         <span className="absolute -top-3 right-6 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">{copy.badge}</span>
       )}
       <div>
-        <p className="font-semibold">{plan.label}</p>
+        <Heading className="font-semibold">{plan.label}</Heading>
         <p className="mt-2 text-4xl font-bold tracking-tight">
           {formatRupiah(plan.pricePerSeatMonth)}
           <span className="text-base font-medium text-muted"> /karyawan/bulan</span>
@@ -51,5 +61,7 @@ export function PlanCard({ cycle, children, highlight = false }: { cycle: Cycle;
 }
 
 export const TRY_FREE = `Coba gratis ${TRIAL_DAYS} hari`;
+
+export const PLAN_LATER = "Paket dipilih setelah masa coba, dari menu Tagihan.";
 
 export const TRIAL_LINE = `Gratis ${TRIAL_DAYS} hari untuk semua fitur. Tanpa kartu kredit.`;

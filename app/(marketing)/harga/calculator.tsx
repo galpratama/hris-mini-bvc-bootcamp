@@ -17,7 +17,7 @@ export function PriceCalculator() {
   };
   const n = Number(draft);
   const empty = draft.trim() === "" || !Number.isFinite(n) || n < 1;
-  const tooMany = !empty && n > MAX;
+  const tooMany = !empty && Math.round(n) > MAX;
   const invalid = empty || tooMany;
   const commit = () => (empty ? setDraft(String(people)) : set(n));
   const [spoken, setSpoken] = useState(people);
@@ -42,7 +42,7 @@ export function PriceCalculator() {
             value={people}
             onChange={(e) => set(Number(e.target.value))}
             aria-valuetext={`${people} karyawan`}
-            className="range h-2 flex-1 cursor-pointer accent-primary"
+            className="h-6 flex-1 cursor-pointer accent-primary"
           />
           <input
             type="number"
@@ -72,12 +72,12 @@ export function PriceCalculator() {
         {spoken} karyawan: {formatRupiah(quote("monthly", spoken).amount)} per bulan, atau {formatRupiah(quote("yearly", spoken).amount)} per tahun.
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className={`rounded-xl bg-page p-5 transition-opacity ${invalid ? "opacity-50" : ""}`}>
+        <div className={`rounded-xl bg-page p-5 transition-opacity ${invalid ? "opacity-70" : ""}`}>
           <p className="text-sm text-muted">{PLANS.monthly.label}</p>
           <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(monthly.amount)}</p>
           <p className="text-sm text-muted">per bulan</p>
         </div>
-        <div className={`rounded-xl border border-primary bg-primary-soft p-5 transition-opacity ${invalid ? "opacity-50" : ""}`}>
+        <div className={`rounded-xl border border-primary bg-primary-soft p-5 transition-opacity ${invalid ? "opacity-70" : ""}`}>
           <p className="text-sm text-primary">{PLANS.yearly.label}</p>
           <p className="mt-1 text-3xl font-bold tracking-tight">{formatRupiah(yearly.amount)}</p>
           <p className="text-sm text-[#575b69]">per tahun · hemat {formatRupiah(saving)}</p>

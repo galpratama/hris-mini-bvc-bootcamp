@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BILLING_FAQ, Faq, Section, SectionTitle } from "@/components/marketing";
-import { PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
+import { PLAN_LATER, PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
 import { MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah, quote } from "@/lib/billing";
 import { pageMetadata } from "@/lib/site";
 import { JsonLd, breadcrumbLd, productLd } from "@/components/json-ld";
@@ -33,13 +33,14 @@ export default function PricingPage() {
           <p className="mt-4 text-lg text-[#575b69]">Satu paket berisi semua fitur. Pilih bulanan atau tahunan. {TRIAL_LINE}</p>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <PlanCard cycle="monthly">
+          <PlanCard cycle="monthly" as="h2">
             <Link href="/daftar" className="btn-outline w-full">{TRY_FREE}</Link>
           </PlanCard>
-          <PlanCard cycle="yearly" highlight>
+          <PlanCard cycle="yearly" highlight as="h2">
             <Link href="/daftar" className="btn-primary w-full">{TRY_FREE}</Link>
           </PlanCard>
         </div>
+        <p className="mt-4 text-center text-sm text-[#575b69]">{PLAN_LATER}</p>
       </Section>
 
       <Section className="bg-white">
