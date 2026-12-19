@@ -1,8 +1,19 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { Logo } from "@/components/icons";
 import { LoginForm } from "./login-form";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Masuk",
+    description: "Masuk ke HRIS Mini untuk mengajukan cuti, menyetujui pengajuan tim dan melihat saldo cuti.",
+    path: "/login",
+  }),
+  robots: { index: false, follow: true },
+};
 
 export default async function LoginPage() {
   if (await getCurrentUser()) redirect("/dashboard");

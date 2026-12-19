@@ -1,32 +1,44 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BILLING_FAQ, Faq, Section, SectionTitle } from "@/components/marketing";
-import { PlanCard, TRIAL_LINE } from "@/components/pricing";
-import { formatRupiah, quote } from "@/lib/billing";
+import { PLAN_LATER, PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
+import { MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah, quote } from "@/lib/billing";
+import { pageMetadata } from "@/lib/site";
+import { JsonLd, breadcrumbLd, productLd } from "@/components/json-ld";
 import { PriceCalculator } from "./calculator";
 
-export const metadata: Metadata = {
-  title: "Harga · HRIS Mini",
-  description: "Rp12.000 per karyawan per bulan, atau Rp10.000 kalau bayar tahunan. Gratis 14 hari, tanpa kartu kredit.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Harga aplikasi cuti karyawan",
+  description: `${formatRupiah(PLANS.monthly.pricePerSeatMonth)} per karyawan per bulan, atau ${formatRupiah(PLANS.yearly.pricePerSeatMonth)} kalau bayar tahunan. Minimal ${MIN_SEATS} karyawan, gratis ${TRIAL_DAYS} hari tanpa kartu kredit.`,
+  path: "/harga",
+});
 
 const EXAMPLES = [10, 25, 50, 100];
 
 export default function PricingPage() {
   return (
     <>
-      <Section className="bg-gradient-to-b from-primary-soft/70 to-white">
+      <JsonLd
+        data={[
+          productLd(),
+          breadcrumbLd([
+            { name: "Beranda", path: "/" },
+            { name: "Harga", path: "/harga" },
+          ]),
+        ]}
+      />
+      <Section className="hero-glow pt-32! sm:pt-40!">
         <div className="max-w-2xl">
-          <h1 className="text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl">Bayar sesuai jumlah karyawan aktif</h1>
-          <p className="mt-4 text-lg text-muted">Satu paket berisi semua fitur. Pilih bulanan atau tahunan. {TRIAL_LINE}</p>
+          <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">Bayar sesuai jumlah <span className="accent">karyawan aktif</span></h1>
+          <p className="mt-4 text-lg text-[#575b69]">Satu paket berisi semua fitur. Pilih bulanan atau tahunan. {TRIAL_LINE}</p>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <PlanCard cycle="monthly">
-            <Link href="/daftar" className="btn-outline w-full">Coba gratis 14 hari</Link>
-          </PlanCard>
-          <PlanCard cycle="yearly" highlight>
-            <Link href="/daftar" className="btn-primary w-full">Coba gratis 14 hari</Link>
-          </PlanCard>
+          <PlanCard cycle="monthly" as="h2" />
+          <PlanCard cycle="yearly" highlight as="h2" />
+        </div>
+        <div className="mt-8 text-center">
+          <Link href="/daftar" className="btn-primary min-h-12 rounded-full px-7">{TRY_FREE}</Link>
+          <p className="mt-3 text-sm text-[#575b69]">{PLAN_LATER}</p>
         </div>
       </Section>
 
@@ -34,7 +46,7 @@ export default function PricingPage() {
         <SectionTitle title="Hitung biaya untuk timmu" />
         <PriceCalculator />
 
-        <div className="mt-10 overflow-x-auto rounded-2xl border border-line">
+        <div tabIndex={0} role="region" aria-label="Contoh harga per jumlah karyawan" className="mt-10 overflow-x-auto rounded-2xl border border-line outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
           <table className="w-full min-w-[480px] text-left">
             <thead className="bg-page text-sm text-muted">
               <tr>
@@ -66,7 +78,7 @@ export default function PricingPage() {
         <SectionTitle title="Pertanyaan soal tagihan" />
         <Faq items={BILLING_FAQ} />
         <p className="mt-6 text-sm text-muted">
-          Harga dalam Rupiah. Detail pembayaran, perpanjangan dan pembatalan ada di <Link href="/syarat" className="text-primary hover:underline">syarat & ketentuan</Link>.
+          Harga dalam Rupiah. Detail pembayaran, perpanjangan dan pembatalan ada di <Link href="/syarat" className="text-primary underline underline-offset-2">syarat & ketentuan</Link>.
         </p>
       </Section>
     </>

@@ -2,12 +2,25 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Blank, LegalPage } from "@/components/legal";
 import { GRACE_DAYS, MIN_SEATS, PLANS, TRIAL_DAYS, formatRupiah } from "@/lib/billing";
+import { JsonLd, breadcrumbLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Syarat & ketentuan · HRIS Mini" };
+export const metadata: Metadata = pageMetadata({
+  noindex: true,
+  title: "Syarat & ketentuan",
+  description: `Syarat penggunaan HRIS Mini: masa coba ${TRIAL_DAYS} hari, harga per karyawan, pembayaran lewat Midtrans, masa tenggang ${GRACE_DAYS} hari, pembatalan dan pengembalian dana.`,
+  path: "/syarat",
+});
 
 export default function TermsPage() {
   return (
     <LegalPage title="Syarat & ketentuan" updated="18 Desember 2026">
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Beranda", path: "/" },
+          { name: "Syarat & ketentuan", path: "/syarat" },
+        ])}
+      />
       <p>
         Syarat ini mengatur penggunaan layanan HRIS Mini yang dikelola oleh <Blank>nama badan usaha</Blank> (“kami”). Dengan mendaftarkan
         perusahaan, kamu (“pelanggan”) menyetujui syarat ini atas nama perusahaanmu.

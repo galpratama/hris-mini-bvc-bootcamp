@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
 import { Blank, LegalPage } from "@/components/legal";
+import { JsonLd, breadcrumbLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Kebijakan privasi · HRIS Mini" };
+export const metadata: Metadata = pageMetadata({
+  noindex: true,
+  title: "Kebijakan privasi",
+  description: "Data apa yang diproses HRIS Mini, untuk apa, siapa pihak yang terlibat, dan bagaimana data cuti serta surat dokter karyawan dijaga sesuai UU PDP.",
+  path: "/privasi",
+});
 
 export default function PrivacyPage() {
   return (
     <LegalPage title="Kebijakan privasi" updated="18 Desember 2026">
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Beranda", path: "/" },
+          { name: "Kebijakan privasi", path: "/privasi" },
+        ])}
+      />
       <p>
         Kebijakan ini menjelaskan data apa yang diproses HRIS Mini, untuk apa, dan bagaimana kami menjaganya, dengan mengacu pada Undang-Undang
         Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).

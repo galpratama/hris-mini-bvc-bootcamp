@@ -1,6 +1,7 @@
 export const TRIAL_DAYS = 14;
 export const GRACE_DAYS = 7;
 export const MIN_SEATS = 5;
+export const MAX_TEAM = 500;
 export const INVOICE_EXPIRY_HOURS = 24;
 
 export const PLANS = {

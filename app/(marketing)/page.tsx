@@ -1,14 +1,26 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { TEAM_SIZE, pageMetadata } from "@/lib/site";
+import { PLANS, TRIAL_DAYS, formatRupiah } from "@/lib/billing";
 import dashboardShot from "@/public/landing/dashboard.jpg";
-import approvalShot from "@/public/landing/approval.jpg";
-import { BILLING_FAQ, BrowserShot, Faq, Section, SectionTitle } from "@/components/marketing";
-import { PlanCard, TRIAL_LINE } from "@/components/pricing";
+import { BrowserShot, Eyebrow, Faq, Section, SectionTitle } from "@/components/marketing";
+import { PLAN_LATER, PlanCard, TRIAL_LINE, TRY_FREE } from "@/components/pricing";
+import { HeroMocks } from "@/components/landing/hero-mocks";
+import { Bento } from "@/components/landing/bento";
+import { ApprovalDemo } from "@/components/landing/approval-demo";
+import { LANDING_FAQ } from "@/components/landing/content";
+import { JsonLd, faqLd, softwareApplicationLd, webPageLd } from "@/components/json-ld";
 
-export const metadata: Metadata = {
-  title: "HRIS Mini · Aplikasi pengajuan cuti karyawan",
-  description: "Karyawan mengajukan cuti dari HP, atasan menyetujui dalam satu klik, saldo cuti terhitung otomatis. Gratis 14 hari.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "HRIS Mini · Aplikasi pengajuan cuti karyawan online",
+  absoluteTitle: true,
+  description:
+    `Aplikasi cuti karyawan untuk tim ${TEAM_SIZE} orang: ajukan dari HP, approval atasan satu klik. Mulai ${formatRupiah(PLANS.yearly.pricePerSeatMonth)}/karyawan/bulan, gratis ${TRIAL_DAYS} hari.`,
+  path: "/",
+});
+
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 const PAINS = [
   { before: "Pengajuan cuti tercecer di chat", after: "Semua pengajuan masuk ke satu tempat, lengkap dengan status menunggu, disetujui atau ditolak." },
@@ -16,144 +28,205 @@ const PAINS = [
   { before: "Surat dokter dikirim lewat foto di grup", after: "Surat dokter diunggah bersama pengajuan, dan hanya bisa dibuka karyawan itu dan atasannya." },
 ];
 
-const FEATURES = [
+const MORE_FEATURES = [
   { title: "4 jenis cuti", text: "Tahunan, sakit, izin tidak dibayar dan melahirkan, masing-masing dengan aturannya sendiri." },
-  { title: "Approval satu klik", text: "Atasan melihat semua pengajuan timnya, lalu menyetujui atau menolak dengan alasan." },
-  { title: "Saldo otomatis", text: "12 hari per tahun, dicek saat mengajukan dan dicek ulang saat disetujui. Tidak bisa minus." },
-  { title: "Anti bentrok", text: "Pengajuan yang tanggalnya bertabrakan dengan cuti lain otomatis ditolak." },
-  { title: "Kelola karyawan", text: "Admin menambah karyawan, mengatur atasan dan admin lain, serta menonaktifkan yang keluar tanpa menghapus riwayatnya." },
-  { title: "Siapa cuti bulan ini", text: "Satu kartu di dashboard untuk melihat siapa yang sedang atau akan cuti, tanpa membuka data sensitif." },
+  { title: "Kelola karyawan", text: "Tambah karyawan, atur atasan dan admin, nonaktifkan yang keluar tanpa menghapus riwayat." },
+  { title: "Siapa yang cuti bulan ini", text: "Satu kartu di dashboard untuk melihat siapa yang sedang atau akan cuti." },
 ];
 
 const STEPS = [
-  { title: "Daftarkan perusahaan", text: "Isi nama perusahaan, nama dan email. Kurang dari 2 menit, langsung masuk sebagai admin." },
+  { title: "Daftarkan perusahaan", text: "Isi nama perusahaan, nama, jabatan, email dan password. Kurang dari 2 menit, langsung masuk sebagai admin." },
   { title: "Tambah karyawan & atasan", text: "Buatkan akun untuk tim dan tentukan siapa atasan masing-masing." },
-  { title: "Tim mulai mengajukan cuti", text: "Karyawan mengajukan dari HP, atasan menyetujui, saldo langsung terupdate." },
+  { title: "Tim mulai mengajukan cuti", text: "Karyawan mengajukan dari HP, atasan menyetujui, saldo langsung diperbarui." },
 ];
 
 const SECURITY = [
-  "Data setiap perusahaan dipisah dan diuji otomatis supaya tidak bisa dibuka perusahaan lain.",
-  "Password disimpan dalam bentuk hash, dan percobaan login yang salah dibatasi.",
-  "Akses dicek di server untuk setiap halaman dan setiap aksi, bukan cuma di tampilan.",
-  "Server dan database berada di region Asia (Tokyo) supaya aplikasi tetap cepat dari Indonesia.",
+  { title: "Data tiap perusahaan terpisah", text: "Diuji otomatis supaya data satu perusahaan tidak bisa dibuka perusahaan lain." },
+  { title: "Password tidak disimpan mentah", text: "Password diacak satu arah (hash) sebelum disimpan, dan percobaan login yang salah dibatasi." },
+  { title: "Akses dicek di server", text: "Setiap halaman dan setiap aksi dicek di server, bukan cuma disembunyikan di tampilan." },
+  { title: "Database di Asia", text: "Database disimpan di region Tokyo, Jepang." },
 ];
 
 export default function LandingPage() {
   return (
     <>
-      <section className="overflow-hidden bg-gradient-to-b from-primary-soft/70 to-white px-4 pt-14 pb-16 sm:px-6 sm:pt-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <div>
-            <span className="inline-flex rounded-full border border-primary-line bg-white px-3 py-1 text-sm font-medium text-primary">
-              Untuk tim 5–200 orang
-            </span>
-            <h1 className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl">
-              Cuti karyawan beres dalam satu klik, bukan sepuluh chat.
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted">
-              Karyawan mengajukan cuti dari HP, atasan langsung menyetujui, saldo terhitung sendiri. Tanpa spreadsheet dan tanpa rekap manual di akhir bulan.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/daftar" className="btn-primary min-h-12 px-6 text-base">Coba gratis 14 hari</Link>
-              <Link href="/harga" className="btn-outline min-h-12 px-6 text-base">Lihat harga</Link>
-            </div>
-            <p className="mt-4 text-sm text-muted">Tanpa kartu kredit · Bayar pakai QRIS, transfer VA atau e-wallet</p>
+      <JsonLd
+        data={[
+          webPageLd({ name: "HRIS Mini · Aplikasi pengajuan cuti karyawan online", description: String(metadata.description), path: "/" }),
+          softwareApplicationLd(),
+          faqLd(LANDING_FAQ),
+        ]}
+      />
+
+      <section className="hero-glow relative overflow-hidden px-4 pt-32 pb-20 sm:px-6 sm:pt-40">
+        <div aria-hidden className="grid-lines pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-4xl text-center">
+          <p className="rise" style={d(0)}>
+            <Eyebrow>Aplikasi cuti untuk tim {TEAM_SIZE} orang</Eyebrow>
+          </p>
+          <h1 className="rise-y mt-6 text-[2.6rem] leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl" >
+            Cuti karyawan beres dalam <span className="accent">satu klik</span>, bukan sepuluh chat.
+          </h1>
+          <p className="rise mx-auto mt-6 max-w-2xl text-lg text-pretty text-[#575b69]" style={d(180)}>
+            HRIS Mini adalah aplikasi pengajuan cuti karyawan. Karyawan mengajukan dari HP, atasan menyetujui dalam satu klik, saldo terhitung otomatis. Tanpa spreadsheet dan tanpa rekap manual di akhir bulan.
+          </p>
+          <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={d(260)}>
+            <Link href="/daftar" className="btn-primary min-h-12 rounded-full px-7 text-base shadow-[0_12px_30px_-10px_rgba(59,59,227,.7)]">
+              {TRY_FREE}
+            </Link>
+            <Link href="/harga" className="btn-outline min-h-12 rounded-full px-7 text-base">Lihat harga</Link>
           </div>
-          <BrowserShot src={dashboardShot} alt="Dashboard HRIS Mini: saldo cuti tahunan, siapa yang cuti bulan ini, dan pengajuan terakhir" priority />
+          <p className="rise mt-4 text-sm text-[#575b69]" style={d(320)}>Tanpa kartu kredit saat masa coba · Bayar pakai QRIS, virtual account, e-wallet atau kartu</p>
         </div>
+        <HeroMocks />
       </section>
 
       <Section className="bg-white">
-        <SectionTitle title="Yang hilang setelah pakai HRIS Mini" />
+        <SectionTitle eyebrow="Sebelum & sesudah" title={<>Yang <span className="accent">hilang</span> setelah pakai HRIS Mini</>} center />
         <div className="grid gap-4 md:grid-cols-3">
-          {PAINS.map((p) => (
-            <div key={p.before} className="rounded-2xl border border-line p-6">
-              <p className="text-muted line-through decoration-bad/60">{p.before}</p>
-              <p className="mt-3 font-medium">{p.after}</p>
+          {PAINS.map((p, i) => (
+            <div key={p.before} data-reveal style={d(i * 120)} className="rounded-3xl border border-line bg-gradient-to-b from-white to-[#faf9ff] p-6">
+              <p className="text-muted"><span className="sr-only">Sebelum: </span><span className="strike">{p.before}</span></p>
+              <p className="after-line mt-4 flex gap-2.5 font-medium">
+                <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ok-soft text-xs text-ok">✓</span>
+                <span><span className="sr-only">Sesudah: </span>{p.after}</span>
+              </p>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section id="fitur" className="bg-page">
-        <SectionTitle title="Semua yang dibutuhkan untuk urusan cuti" lead="Fokus ke satu hal dan dikerjakan dengan rapi: pengajuan, approval dan saldo cuti." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="rounded-2xl border border-line bg-white p-6">
-              <h3 className="text-lg font-semibold">{f.title}</h3>
-              <p className="mt-2 text-muted">{f.text}</p>
+      <Section id="fitur" className="bg-[#fbfaff]">
+        <SectionTitle
+          eyebrow="Fitur"
+          title={<>Semua yang dibutuhkan untuk urusan <span className="accent">cuti</span></>}
+          lead="Fokus ke satu hal dan dikerjakan dengan rapi: pengajuan, approval dan saldo cuti."
+          center
+        />
+        <Bento />
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {MORE_FEATURES.map((f, i) => (
+            <div key={f.title} data-reveal style={d(i * 100)} className="rounded-3xl border border-line bg-white p-6">
+              <h3 className="font-semibold">{f.title}</h3>
+              <p className="mt-1.5 text-sm text-muted">{f.text}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      <Section className="bg-white">
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <BrowserShot src={approvalShot} alt="Halaman approval: kartu pengajuan cuti dengan tombol setujui dan tolak" />
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Atasan cukup buka satu halaman</h2>
-            <p className="mt-3 text-lg text-muted">Setiap pengajuan tampil lengkap: alasan, tanggal, lama cuti dan sisa saldo karyawan.</p>
+      <Section className="relative overflow-hidden bg-white">
+        <div aria-hidden className="pointer-events-none absolute -right-40 top-10 size-[28rem] rounded-full bg-pink/25 blur-3xl" />
+        <div className="relative grid items-center gap-12 lg:grid-cols-2">
+          <div data-reveal>
+            <Eyebrow>Untuk atasan</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
+              Atasan cukup buka <span className="accent">satu halaman</span>
+            </h2>
+            <p className="mt-4 text-lg text-muted">Setiap pengajuan tampil lengkap: alasan, tanggal, lama cuti dan sisa saldo karyawan. Klik setujui, saldo langsung terpotong.</p>
             <ul className="mt-6 grid gap-3">
               {["Setujui dalam satu klik, saldo langsung terpotong", "Tolak dengan alasan yang wajib diisi", "Riwayat keputusan tersimpan rapi"].map((t) => (
-                <li key={t} className="flex gap-3"><span aria-hidden className="font-bold text-ok">✓</span>{t}</li>
+                <li key={t} className="flex gap-3">
+                  <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-primary-soft text-xs text-primary">✓</span>
+                  {t}
+                </li>
               ))}
             </ul>
           </div>
+          <div data-reveal style={d(150)} className="mx-auto w-full max-w-md">
+            <ApprovalDemo />
+          </div>
         </div>
       </Section>
 
-      <Section className="bg-page">
-        <SectionTitle title="Mulai dalam 3 langkah" />
-        <ol className="grid gap-4 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="rounded-2xl border border-line bg-white p-6">
-              <span className="grid size-9 place-items-center rounded-full bg-primary font-semibold text-white">{i + 1}</span>
-              <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 text-muted">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+      <Section className="bg-[#fbfaff]">
+        <SectionTitle
+          eyebrow="Tampilan asli"
+          title={<>Begini tampilannya di <span className="accent">dashboard</span></>}
+          lead="Saldo cuti, siapa yang cuti bulan ini, dan pengajuan terakhir. Langsung terlihat begitu masuk."
+          center
+        />
+        <div data-reveal className="mx-auto max-w-5xl">
+          <BrowserShot src={dashboardShot} alt="Dashboard HRIS Mini: saldo cuti tahunan, siapa yang cuti bulan ini, dan pengajuan terakhir" />
+        </div>
       </Section>
 
       <Section className="bg-white">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Data HR itu sensitif. Kami memperlakukannya begitu.</h2>
-            <p className="mt-3 text-lg text-muted">Cuti sakit termasuk data kesehatan. Di dashboard, karyawan lain hanya melihat “Cuti”, bukan jenis cutinya.</p>
+        <SectionTitle eyebrow="Cara mulai" title={<>Mulai dalam <span className="accent">3 langkah</span></>} center />
+        <div data-reveal className="relative">
+        <div aria-hidden className="absolute top-5 right-[16%] left-[16%] hidden h-px bg-line md:block">
+          <span className="step-line block h-full bg-gradient-to-r from-primary via-violet to-pink" />
+        </div>
+        <ol className="relative grid gap-8 md:grid-cols-3 md:gap-6">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="relative text-center">
+              <span className="relative mx-auto grid size-10 place-items-center rounded-full bg-primary font-semibold text-white ring-8 ring-white" aria-hidden>{i + 1}</span>
+              <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
+              <p className="mx-auto mt-2 max-w-xs text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        </div>
+      </Section>
+
+      <Section className="bg-[#fbfaff]">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <div data-reveal>
+            <Eyebrow>Keamanan</Eyebrow>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
+              Data HR itu <span className="accent">sensitif</span>. Makanya kami jaga ketat.
+            </h2>
+            <p className="mt-4 text-lg text-muted">Cuti sakit termasuk data kesehatan. Di dashboard, karyawan lain hanya melihat “Cuti”, bukan jenis cutinya.</p>
           </div>
-          <ul className="grid gap-3">
-            {SECURITY.map((t) => (
-              <li key={t} className="rounded-2xl border border-line p-4">{t}</li>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {SECURITY.map((s, i) => (
+              <li key={s.title} data-reveal style={d(i * 90)} className="lift rounded-3xl border border-line bg-white p-5">
+                <span aria-hidden className="grid size-9 place-items-center rounded-xl bg-primary-soft text-primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" /><path d="m9 12 2 2 4-4" /></svg>
+                </span>
+                <h3 className="mt-3 font-semibold">{s.title}</h3>
+                <p className="mt-1 text-sm text-muted">{s.text}</p>
+              </li>
             ))}
           </ul>
         </div>
       </Section>
 
-      <Section id="harga" className="bg-page">
-        <SectionTitle title="Harga sederhana, sesuai jumlah karyawan" lead={TRIAL_LINE} />
-        <div className="grid gap-6 md:grid-cols-2">
-          <PlanCard cycle="monthly">
-            <Link href="/daftar" className="btn-outline w-full">Coba gratis 14 hari</Link>
-          </PlanCard>
-          <PlanCard cycle="yearly" highlight>
-            <Link href="/daftar" className="btn-primary w-full">Coba gratis 14 hari</Link>
-          </PlanCard>
-        </div>
-        <p className="mt-6 text-center"><Link href="/harga" className="font-semibold text-primary hover:underline">Hitung biaya untuk timmu →</Link></p>
-      </Section>
-
-      <Section id="faq" className="bg-white">
-        <SectionTitle title="Pertanyaan yang sering muncul" />
-        <Faq items={BILLING_FAQ} />
-      </Section>
-
-      <section className="bg-primary px-4 py-16 text-white sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6">
-          <div>
-            <h2 className="text-3xl font-bold tracking-tight">Rapikan cuti timmu mulai hari ini</h2>
-            <p className="mt-2 text-white/80">{TRIAL_LINE}</p>
+      <Section id="harga" className="bg-white">
+        <SectionTitle eyebrow="Harga" title={<>Harga <span className="accent">sederhana</span>, sesuai jumlah karyawan</>} lead={TRIAL_LINE} center />
+        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+          <div data-reveal>
+            <PlanCard cycle="monthly" />
           </div>
-          <Link href="/daftar" className="btn min-h-12 border-white bg-white px-6 text-base text-primary hover:bg-primary-soft">Daftarkan perusahaan</Link>
+          <div data-reveal style={d(120)}>
+            <PlanCard cycle="yearly" highlight />
+          </div>
+        </div>
+        <div className="mt-8 text-center">
+          <Link href="/daftar" className="btn-primary min-h-12 rounded-full px-7">{TRY_FREE}</Link>
+          <p className="mt-3 text-sm text-[#575b69]">{PLAN_LATER}</p>
+        </div>
+        <p className="mt-4 text-center"><Link href="/harga" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline">Hitung biaya untuk timmu <span aria-hidden>→</span></Link></p>
+      </Section>
+
+      <Section id="faq" className="bg-[#fbfaff]">
+        <SectionTitle eyebrow="FAQ" title={<>Pertanyaan yang sering <span className="accent">muncul</span></>} center />
+        <div data-reveal className="mx-auto max-w-3xl">
+          <Faq items={LANDING_FAQ} />
+        </div>
+      </Section>
+
+      <section className="px-4 pb-20 sm:px-6">
+        <div data-reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[#16134a] px-6 py-14 text-center text-white sm:px-12 sm:py-20">
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_50%_0%,rgba(123,92,255,.55),transparent_70%),radial-gradient(35%_45%_at_85%_100%,rgba(246,168,216,.35),transparent_70%)]" />
+          <div className="relative">
+            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+              Rapikan cuti timmu <span className="font-serif font-normal italic text-pink">mulai hari ini</span>
+            </h2>
+            <p className="mt-4 text-white/75">{TRIAL_LINE}</p>
+            <Link href="/daftar" className="btn mt-8 min-h-12 rounded-full border-white bg-white px-7 text-base text-[#16134a] hover:bg-primary-soft focus-visible:ring-white focus-visible:ring-offset-[#16134a]">
+              {TRY_FREE}
+            </Link>
+          </div>
         </div>
       </section>
     </>
