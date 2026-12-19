@@ -60,7 +60,7 @@ html {
 
 @utility accent {
   @apply font-serif font-normal italic tracking-normal;
-  background: linear-gradient(100deg, var(--color-primary), var(--color-violet) 60%, #c060d8);
+  background: linear-gradient(100deg, var(--color-primary), var(--color-violet) 60%, #a54bc4);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -241,6 +241,10 @@ html {
 }
 
 @media print {
+  .accent {
+    background: none;
+    color: var(--color-primary);
+  }
   .js [data-reveal]:not([data-in]) .strike {
     background-size: 100% 1.5px !important;
   }

@@ -77,7 +77,7 @@ export function ApprovalDemo() {
           </div>
           <span
             aria-hidden
-            className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-500 ${
+            className={`min-w-[5.5rem] shrink-0 rounded-full px-2.5 py-1 text-center text-xs font-semibold whitespace-nowrap transition-colors duration-500 ${
               approved ? "bg-ok-soft text-ok-ink" : "bg-[#fff4d6] text-[#8a5a00]"
             }`}
           >
@@ -110,7 +110,7 @@ export function ApprovalDemo() {
           <div aria-hidden className="flex gap-2">
             <span className="inline-flex items-center rounded-full bg-bad-soft px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-bad-ink select-none">Tolak</span>
             <span
-              className={`inline-flex items-center rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 select-none ${
+              className={`inline-flex min-w-[7.5rem] items-center justify-center rounded-full px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 select-none ${
                 phase === "approving" ? "scale-95 bg-ok/80" : "bg-ok"
               }`}
             >

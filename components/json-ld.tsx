@@ -54,7 +54,6 @@ function offerLd(cycle: Cycle): Node {
       priceCurrency: "IDR",
       unitText: cycle === "yearly" ? "per karyawan per bulan, ditagih tahunan" : "per karyawan per bulan",
       referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
-      billingDuration: { "@type": "QuantitativeValue", value: plan.months, unitCode: "MON" },
     },
   };
 }

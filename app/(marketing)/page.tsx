@@ -31,7 +31,7 @@ const PAINS = [
 const MORE_FEATURES = [
   { title: "4 jenis cuti", text: "Tahunan, sakit, izin tidak dibayar dan melahirkan, masing-masing dengan aturannya sendiri." },
   { title: "Kelola karyawan", text: "Tambah karyawan, atur atasan dan admin, nonaktifkan yang keluar tanpa menghapus riwayat." },
-  { title: "Siapa cuti bulan ini", text: "Satu kartu di dashboard untuk melihat siapa yang sedang atau akan cuti." },
+  { title: "Siapa yang cuti bulan ini", text: "Satu kartu di dashboard untuk melihat siapa yang sedang atau akan cuti." },
 ];
 
 const STEPS = [
@@ -76,7 +76,7 @@ export default function LandingPage() {
             </Link>
             <Link href="/harga" className="btn-outline min-h-12 rounded-full px-7 text-base">Lihat harga</Link>
           </div>
-          <p className="rise mt-4 text-sm text-[#575b69]" style={d(320)}>Tanpa kartu kredit saat masa coba · Bayar pakai QRIS, VA, e-wallet atau kartu</p>
+          <p className="rise mt-4 text-sm text-[#575b69]" style={d(320)}>Tanpa kartu kredit saat masa coba · Bayar pakai QRIS, virtual account, e-wallet atau kartu</p>
         </div>
         <HeroMocks />
       </section>
@@ -140,7 +140,7 @@ export default function LandingPage() {
 
       <Section className="bg-[#fbfaff]">
         <SectionTitle
-          eyebrow="Produk asli"
+          eyebrow="Tampilan asli"
           title={<>Begini tampilannya di <span className="accent">dashboard</span></>}
           lead="Saldo cuti, siapa yang cuti bulan ini, dan pengajuan terakhir. Langsung terlihat begitu masuk."
           center
@@ -173,7 +173,7 @@ export default function LandingPage() {
           <div data-reveal>
             <Eyebrow>Keamanan</Eyebrow>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
-              Data HR itu <span className="accent">sensitif</span>. Karena itu kami menjaganya ketat.
+              Data HR itu <span className="accent">sensitif</span>. Makanya kami jaga ketat.
             </h2>
             <p className="mt-4 text-lg text-muted">Cuti sakit termasuk data kesehatan. Di dashboard, karyawan lain hanya melihat “Cuti”, bukan jenis cutinya.</p>
           </div>
