@@ -126,7 +126,7 @@ html {
   animation: draw 1.6s var(--ease-out-soft) forwards;
   animation-delay: var(--d, 0ms);
 }
-.ring {
+.ring-draw {
   stroke-dasharray: var(--len) 100;
   stroke-dashoffset: var(--len);
   animation: draw 1.4s var(--ease-out-soft) forwards;

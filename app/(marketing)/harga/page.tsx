@@ -33,14 +33,13 @@ export default function PricingPage() {
           <p className="mt-4 text-lg text-[#575b69]">Satu paket berisi semua fitur. Pilih bulanan atau tahunan. {TRIAL_LINE}</p>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <PlanCard cycle="monthly" as="h2">
-            <Link href="/daftar" className="btn-outline w-full">{TRY_FREE}</Link>
-          </PlanCard>
-          <PlanCard cycle="yearly" highlight as="h2">
-            <Link href="/daftar" className="btn-primary w-full">{TRY_FREE}</Link>
-          </PlanCard>
+          <PlanCard cycle="monthly" as="h2" />
+          <PlanCard cycle="yearly" highlight as="h2" />
         </div>
-        <p className="mt-4 text-center text-sm text-[#575b69]">{PLAN_LATER}</p>
+        <div className="mt-8 text-center">
+          <Link href="/daftar" className="btn-primary min-h-12 rounded-full px-7">{TRY_FREE}</Link>
+          <p className="mt-3 text-sm text-[#575b69]">{PLAN_LATER}</p>
+        </div>
       </Section>
 
       <Section className="bg-white">

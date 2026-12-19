@@ -195,17 +195,16 @@ export default function LandingPage() {
         <SectionTitle eyebrow="Harga" title={<>Harga <span className="accent">sederhana</span>, sesuai jumlah karyawan</>} lead={TRIAL_LINE} center />
         <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
           <div data-reveal>
-            <PlanCard cycle="monthly">
-              <Link href="/daftar" className="btn-outline w-full">{TRY_FREE}</Link>
-            </PlanCard>
+            <PlanCard cycle="monthly" />
           </div>
           <div data-reveal style={d(120)}>
-            <PlanCard cycle="yearly" highlight>
-              <Link href="/daftar" className="btn-primary w-full">{TRY_FREE}</Link>
-            </PlanCard>
+            <PlanCard cycle="yearly" highlight />
           </div>
         </div>
-        <p className="mt-4 text-center text-sm text-[#575b69]">{PLAN_LATER}</p>
+        <div className="mt-8 text-center">
+          <Link href="/daftar" className="btn-primary min-h-12 rounded-full px-7">{TRY_FREE}</Link>
+          <p className="mt-3 text-sm text-[#575b69]">{PLAN_LATER}</p>
+        </div>
         <p className="mt-4 text-center"><Link href="/harga" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary hover:underline">Hitung biaya untuk timmu <span aria-hidden>→</span></Link></p>
       </Section>
 

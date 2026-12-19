@@ -7,7 +7,7 @@ const pd = (ms: number) => ({ "--pd": `${ms}ms` }) as CSSProperties;
 
 function Tile({ title, text, children, className = "", delay = 0 }: { title: string; text: string; children: ReactNode; className?: string; delay?: number }) {
   return (
-    <article data-reveal style={d(delay)} className={`lift flex flex-col overflow-hidden rounded-3xl border border-line bg-white ${className}`}>
+    <div data-reveal style={d(delay)} className={`lift flex flex-col overflow-hidden rounded-3xl border border-line bg-white ${className}`}>
       <div aria-hidden className="relative flex min-h-48 flex-1 items-center justify-center overflow-hidden bg-gradient-to-b from-[#f7f5ff] to-white p-6">
         {children}
       </div>
@@ -15,7 +15,7 @@ function Tile({ title, text, children, className = "", delay = 0 }: { title: str
         <h3 className="text-lg font-semibold">{title}</h3>
         <p className="mt-1.5 text-muted">{text}</p>
       </div>
-    </article>
+    </div>
   );
 }
 
@@ -54,7 +54,7 @@ export function Bento() {
         </div>
       </Tile>
 
-      <Tile className="md:col-span-2" delay={60} title="Anti bentrok" text="Tanggal yang menabrak pengajuanmu sendiri, yang masih menunggu atau sudah disetujui, langsung ditolak.">
+      <Tile className="md:col-span-2" delay={60} title="Anti bentrok" text="Tanggal yang bentrok dengan pengajuanmu yang masih menunggu atau sudah disetujui langsung ditolak sistem.">
         <div className="grid w-full max-w-[15rem] grid-cols-7 gap-1.5 text-center text-[11px]">
           {["S", "S", "R", "K", "J", "S", "M"].map((h, i) => <span key={i} className="text-muted">{h}</span>)}
           {Array.from({ length: 14 }, (_, i) => {

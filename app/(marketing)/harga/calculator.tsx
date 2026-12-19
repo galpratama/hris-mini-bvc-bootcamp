@@ -42,7 +42,7 @@ export function PriceCalculator() {
             value={people}
             onChange={(e) => set(Number(e.target.value))}
             aria-valuetext={`${people} karyawan`}
-            className="h-6 flex-1 cursor-pointer accent-primary"
+            className="h-11 flex-1 cursor-pointer accent-primary"
           />
           <input
             type="number"

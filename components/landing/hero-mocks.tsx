@@ -67,7 +67,7 @@ export function HeroMocks() {
               <circle cx="18" cy="18" r="15.9" fill="none" stroke="#ecebfd" strokeWidth="3.2" />
               <circle
                 cx="18" cy="18" r="15.9" fill="none" stroke="url(#g2)" strokeWidth="3.2" strokeLinecap="round"
-                pathLength={100} className="ring" style={style({ "--len": String((LEFT / ANNUAL_QUOTA) * 100), "--d": "900ms" })}
+                pathLength={100} className="ring-draw" style={style({ "--len": String((LEFT / ANNUAL_QUOTA) * 100), "--d": "900ms" })}
               />
               <defs>
                 <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
